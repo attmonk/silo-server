@@ -295,4 +295,3 @@ with each file's path on the server, for a tool that mirrors the library and
 matches its files. It requires a key owned by an administrator account, like
 the monitoring scopes. It grants nothing else: combine it with
 `admin:monitor:read` for the realtime socket that keeps a mirror current.
-

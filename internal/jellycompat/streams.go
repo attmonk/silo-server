@@ -4192,8 +4192,8 @@ func playedMediaSource(session *PlaybackSession, mediaSourceID string) *Playback
 func mediaSourceByFileID(session *PlaybackSession, fileID int) *PlaybackMediaSource {
 	for _, source := range session.MediaSources {
 		if source.FileID == fileID {
-			copy := source
-			return &copy
+			matchedSource := source
+			return &matchedSource
 		}
 	}
 	return nil
@@ -4221,8 +4221,8 @@ func findMediaSource(session *PlaybackSession, mediaSourceID string) *PlaybackMe
 	}
 	for _, source := range session.MediaSources {
 		if mediaSourceIDsEqual(source.ID, mediaSourceID) {
-			copy := source
-			return &copy
+			matchedSource := source
+			return &matchedSource
 		}
 	}
 	return nil
@@ -4426,8 +4426,6 @@ func compatMasterVideoCodec(video models.VideoTrack) string {
 // profile_idc and constraint flag bytes of the avc1 entry. The intra profiles
 // require constraint_set3_flag. Other profiles (Extended, CAVLC 4:4:4) are
 // left out rather than declared as a profile the stream does not have.
-//
-//nolint:goconst // FFprobe profile names, listed verbatim.
 var compatH264CodecProfiles = map[string]string{
 	"constrained baseline":  "4240",
 	"baseline":              "42E0",

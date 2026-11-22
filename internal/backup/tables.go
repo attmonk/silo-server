@@ -63,8 +63,8 @@ var restoredDataTables = strings.Fields(`
 	media_item_rating_sources media_item_roots media_item_tmdb_collections media_item_work_ids media_items
 	media_request_events media_request_follows media_request_targets media_requests
 	media_root_overrides movie_availability notification_preferences observed_media_locations
-	overlay_images page_sections people plugin_archives plugin_capabilities plugin_installations 
-	 plugin_task_bindings podcast_feeds 
+	overlay_images page_sections people plugin_archives plugin_capabilities plugin_installations
+	 plugin_task_bindings podcast_feeds
 	 profile_series_interest profile_series_notification_mutes request_group_limits
 	request_routes request_routing request_settings request_user_limits scanned_media_groups
 	scanned_media_roots season_localizations seasons server_settings skipped_media_roots

@@ -828,4 +828,3 @@ to the plugin service, so neither package imports the other.
 - **Network.** The host's webhook SSRF guard doesn't cover plugin requests.
   A plugin must not let a destination's settings, which non-administrators
   fill in, pick the host it connects to.
-

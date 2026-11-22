@@ -29,6 +29,8 @@ type userStateEventState struct {
 const (
 	userStateChangedEvent   = "user_state.changed"
 	userStateChangeProgress = "progress"
+	// userStateChangeFavorite is the change a favorites row write reports.
+	userStateChangeFavorite = "favorite"
 )
 
 func publishUserStateEvent(
