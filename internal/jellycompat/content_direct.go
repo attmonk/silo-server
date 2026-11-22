@@ -14,6 +14,7 @@ import (
 	"github.com/Silo-Server/silo-server/internal/artworkurl"
 	"github.com/Silo-Server/silo-server/internal/catalog"
 	"github.com/Silo-Server/silo-server/internal/ctxerr"
+	"github.com/Silo-Server/silo-server/internal/locationpref"
 	"github.com/Silo-Server/silo-server/internal/models"
 	"github.com/Silo-Server/silo-server/internal/userstore"
 )
@@ -1570,6 +1571,18 @@ func itemDetailToUpstream(d *catalog.ItemDetail) upstreamItemDetail {
 		wi, wj := compatPrimaryVideoTrack(versions[i]).Width, compatPrimaryVideoTrack(versions[j]).Width
 		if wi != wj {
 			return wi > wj
+		}
+		// attmonk fork: among equal widths, HDR then preferred storage,
+		// matching the catalog's default-version order. Equal ranks retain
+		// upstream's file-id tie break for video and part order for books.
+		if locationpref.Configured() {
+			if versions[i].HDR != versions[j].HDR {
+				return versions[i].HDR
+			}
+			ri, rj := locationpref.Rank(versions[i].FilePath), locationpref.Rank(versions[j].FilePath)
+			if ri != rj {
+				return ri < rj
+			}
 		}
 		return idTieBreak && versions[i].FileID < versions[j].FileID
 	})

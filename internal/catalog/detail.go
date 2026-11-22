@@ -22,6 +22,7 @@ import (
 	"github.com/Silo-Server/silo-server/internal/fspath"
 	"github.com/Silo-Server/silo-server/internal/imagesize"
 	"github.com/Silo-Server/silo-server/internal/lang"
+	"github.com/Silo-Server/silo-server/internal/locationpref"
 	"github.com/Silo-Server/silo-server/internal/mediatrack"
 	"github.com/Silo-Server/silo-server/internal/models"
 	"github.com/Silo-Server/silo-server/internal/naming"
@@ -5050,6 +5051,9 @@ func sortFileVersions(versions []FileVersion) {
 		}
 		if a.HDR != b.HDR {
 			return a.HDR
+		}
+		if ra, rb := locationpref.Rank(a.FilePath), locationpref.Rank(b.FilePath); ra != rb {
+			return ra < rb
 		}
 		return a.FileSize > b.FileSize
 	})

@@ -33,6 +33,10 @@ type BootstrapConfig struct {
 	// at-rest credential cipher derives its data key. It lives outside Postgres
 	// so encrypted secrets survive a full database compromise/dump.
 	SecretKey []byte
+	// PreferredPathPrefixes is the raw SILO_PREFERRED_PATH_PREFIXES value
+	// (attmonk fork): comma-separated storage prefixes, earliest preferred,
+	// used to choose between copies of equal quality. Empty disables it.
+	PreferredPathPrefixes string
 }
 
 // LoadDatabaseURL loads DATABASE_URL from a .env file (if it exists) and
@@ -107,7 +111,7 @@ func LoadBootstrap(envFile string) (*BootstrapConfig, error) {
 		return nil, err
 	}
 
-	return &BootstrapConfig{
+	cfg := &BootstrapConfig{
 		DatabaseURL: dbURL,
 		RedisURL:    redisURL,
 		Listen:      ":" + port,
@@ -116,5 +120,7 @@ func LoadBootstrap(envFile string) (*BootstrapConfig, error) {
 		Mode:        mode,
 		RedisURLVar: redisURLVar,
 		SecretKey:   []byte(secretKey),
-	}, nil
+	}
+	cfg.PreferredPathPrefixes = os.Getenv("SILO_PREFERRED_PATH_PREFIXES")
+	return cfg, nil
 }
