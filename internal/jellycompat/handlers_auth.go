@@ -180,6 +180,7 @@ type AuthHandler struct {
 	loginResolver loginResolver
 	authenticator *Authenticator
 	storeProvider userstore.UserStoreProvider
+	liveTV        *LiveTV // attmonk fork: sets EnableLiveTvAccess; nil when Live TV is off
 	// avatars decides the PrimaryImageTag; nil reports no user avatars.
 	avatars *compatUserAvatars
 }

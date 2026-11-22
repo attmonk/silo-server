@@ -235,6 +235,13 @@ func NewRouter(deps Dependencies) chi.Router {
 	imagesHandler.userAvatars = userAvatars
 	authHandler.avatars = userAvatars
 	displayPrefsHandler := NewDisplayPreferencesHandler(deps.UserStoreProvider)
+	// attmonk fork: Live TV listings, view, favorites, logos and policy flag; all nil when Live TV is off.
+	liveTV := newLiveTVHandlers(deps.LiveTV, itemsHandler.mapper.serverID, itemsHandler, userDataHandler, playbackHandler)
+	itemsHandler.liveTV = liveTV
+	if liveTV != nil {
+		imagesHandler.liveLogos = liveTV
+	}
+	authHandler.liveTV = deps.LiveTV
 	recsHandler := NewRecommendationsHandler(deps.RecommendationReader, deps.ItemRepo, deps.DetailSvc, deps.UserDataService, deps.IDCodec, deps.Config, deps.AccessFilterFn)
 	recsHandler.mapper.ratings = shownRatings
 
@@ -289,14 +296,14 @@ func NewRouter(deps Dependencies) chi.Router {
 			}
 			r.Get(compatMediaFoldersPath, itemsHandler.HandleMediaFolders)
 			r.Get("/Users/{userId}/Views", itemsHandler.HandleViews)
-			r.Get("/Items", itemsHandler.HandleItems)
-			r.Get("/Users/{id}/Items", itemsHandler.HandleItems)
-			r.Get("/Items/Latest", itemsHandler.HandleLatest)
+			r.Get("/Items", liveTV.wrapItems(itemsHandler.HandleItems))            // attmonk fork: Live TV view children
+			r.Get("/Users/{id}/Items", liveTV.wrapItems(itemsHandler.HandleItems)) // attmonk fork: Live TV view children
+			r.Get("/Items/Latest", liveTV.wrapLatest(itemsHandler.HandleLatest))   // attmonk fork: Live TV views have no latest items
 			r.Get("/Items/Filters", itemsHandler.HandleFiltersStub)
 			r.Get("/Items/Filters2", itemsHandler.HandleFilters2Stub)
 			r.Get("/Items/Counts", itemsHandler.HandleItemCounts)
 			r.Get("/Items/Suggestions", itemsHandler.HandleSuggestions)
-			r.Get("/Users/{id}/Items/Latest", itemsHandler.HandleLatest)
+			r.Get("/Users/{id}/Items/Latest", liveTV.wrapLatest(itemsHandler.HandleLatest)) // attmonk fork: Live TV views have no latest items
 			r.Get("/Items/{id}/Similar", itemsHandler.HandleSimilar)
 			r.Get("/Movies/{id}/Similar", itemsHandler.HandleSimilar)
 			r.Get("/Shows/{id}/Similar", itemsHandler.HandleSimilar)
@@ -315,10 +322,10 @@ func NewRouter(deps Dependencies) chi.Router {
 			r.Get("/Users/{userId}/Items/{id}/SpecialFeatures", itemsHandler.HandleSpecialFeatures)
 			r.Get("/Users/{userId}/Items/{id}/Intros", itemsHandler.HandleItemStub)
 			r.Get("/Users/{userId}/Items/{id}/LocalTrailers", itemsHandler.HandleLocalTrailers)
-			r.Get("/Items/{id}", itemsHandler.HandleItem)
+			r.Get("/Items/{id}", liveTV.wrapItem(itemsHandler.HandleItem)) // attmonk fork: Live TV view and channels
 			r.Get("/Items/{id}/Images", itemsHandler.HandleItemImageInfos)
 			r.Get("/Users/{userId}/Items/Resume", itemsHandler.HandleResume)
-			r.Get("/Users/{userId}/Items/{id}", itemsHandler.HandleItem)
+			r.Get("/Users/{userId}/Items/{id}", liveTV.wrapItem(itemsHandler.HandleItem)) // attmonk fork: Live TV view and channels
 			r.Get("/Studios", itemsHandler.HandleStudios)
 			r.Get("/Genres", itemsHandler.HandleGenres)
 			r.Get("/Genres/{name}", itemsHandler.HandleGenreByName)
@@ -342,12 +349,12 @@ func NewRouter(deps Dependencies) chi.Router {
 			r.Get("/SyncPlay/List", func(w http.ResponseWriter, r *http.Request) {
 				writeJSON(w, http.StatusOK, []struct{}{})
 			})
-			r.Post("/UserFavoriteItems/{itemId}", userDataHandler.HandleAddFavorite)
-			r.Delete("/UserFavoriteItems/{itemId}", userDataHandler.HandleRemoveFavorite)
+			r.Post("/UserFavoriteItems/{itemId}", liveTV.wrapFavorite(userDataHandler.HandleAddFavorite, true))       // attmonk fork: Live TV favorites
+			r.Delete("/UserFavoriteItems/{itemId}", liveTV.wrapFavorite(userDataHandler.HandleRemoveFavorite, false)) // attmonk fork: Live TV favorites
 			r.Post("/UserPlayedItems/{itemId}", userDataHandler.HandleMarkPlayed)
 			r.Delete("/UserPlayedItems/{itemId}", userDataHandler.HandleMarkUnplayed)
-			r.Post("/Users/{userId}/FavoriteItems/{itemId}", userDataHandler.HandleAddFavoriteLegacy)
-			r.Delete("/Users/{userId}/FavoriteItems/{itemId}", userDataHandler.HandleRemoveFavoriteLegacy)
+			r.Post("/Users/{userId}/FavoriteItems/{itemId}", liveTV.wrapFavorite(userDataHandler.HandleAddFavoriteLegacy, true))       // attmonk fork: Live TV favorites
+			r.Delete("/Users/{userId}/FavoriteItems/{itemId}", liveTV.wrapFavorite(userDataHandler.HandleRemoveFavoriteLegacy, false)) // attmonk fork: Live TV favorites
 			r.Post("/Users/{userId}/PlayedItems/{itemId}", userDataHandler.HandleMarkPlayedLegacy)
 			r.Delete("/Users/{userId}/PlayedItems/{itemId}", userDataHandler.HandleMarkUnplayedLegacy)
 			r.Get("/Users/{userId}/Items/{itemId}/UserData", userDataHandler.HandleGetUserDataLegacy)
@@ -364,20 +371,35 @@ func NewRouter(deps Dependencies) chi.Router {
 			r.Get("/Artists", itemsHandler.HandleItemStub)
 			r.Get("/Movies/Recommendations", recsHandler.HandleRecommendations)
 			r.Get("/Sessions", playbackHandler.HandleSessions)
-			r.Post("/Sessions/Playing/Ping", playbackHandler.HandleSessionPlayingPing)
+			r.Post("/Sessions/Playing/Ping", liveTV.wrapPlaybackReport(playbackHandler.HandleSessionPlayingPing, liveReportProgress)) // attmonk fork: Live TV connection slots
 			r.Post("/Sessions/Capabilities", playbackHandler.HandleCapabilitiesFull)
 			r.Post("/Sessions/Capabilities/Full", playbackHandler.HandleCapabilitiesFull)
 			r.Get("/Playback/BitrateTest", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Playback/BitrateTest", playbackHandler.HandleBitrateTest))
-			r.Get("/Items/{id}/PlaybackInfo", playbackHandler.HandlePlaybackInfo)
-			r.Post("/Items/{id}/PlaybackInfo", playbackHandler.HandlePlaybackInfo)
-			r.Get("/Users/{userId}/Items/{id}/PlaybackInfo", playbackHandler.HandlePlaybackInfo)
-			r.Post("/Users/{userId}/Items/{id}/PlaybackInfo", playbackHandler.HandlePlaybackInfo)
-			r.Post("/Sessions/Playing", playbackHandler.HandleSessionPlaying)
-			r.Post("/Sessions/Playing/Progress", playbackHandler.HandleSessionPlayingProgress)
-			r.Post("/Sessions/Playing/Stopped", playbackHandler.HandleSessionPlayingStopped)
+			r.Get("/Items/{id}/PlaybackInfo", liveTV.wrapPlaybackInfo(playbackHandler.HandlePlaybackInfo))                                    // attmonk fork: Live TV playback
+			r.Post("/Items/{id}/PlaybackInfo", liveTV.wrapPlaybackInfo(playbackHandler.HandlePlaybackInfo))                                   // attmonk fork: Live TV playback
+			r.Get("/Users/{userId}/Items/{id}/PlaybackInfo", liveTV.wrapPlaybackInfo(playbackHandler.HandlePlaybackInfo))                     // attmonk fork: Live TV playback
+			r.Post("/Users/{userId}/Items/{id}/PlaybackInfo", liveTV.wrapPlaybackInfo(playbackHandler.HandlePlaybackInfo))                    // attmonk fork: Live TV playback
+			r.Post("/Sessions/Playing", liveTV.wrapPlaybackReport(playbackHandler.HandleSessionPlaying, liveReportStart))                     // attmonk fork: Live TV connection slots
+			r.Post("/Sessions/Playing/Progress", liveTV.wrapPlaybackReport(playbackHandler.HandleSessionPlayingProgress, liveReportProgress)) // attmonk fork: Live TV connection slots
+			r.Post("/Sessions/Playing/Stopped", liveTV.wrapPlaybackReport(playbackHandler.HandleSessionPlayingStopped, liveReportStop))       // attmonk fork: Live TV connection slots
 			r.Delete("/Videos/ActiveEncodings", playbackHandler.HandleDeleteActiveEncodings)
 			r.Post("/Sessions/Logout", authHandler.HandleLogout)
 			r.Post("/ClientLog/Document", HandleClientLogDocument)
+			// attmonk fork: Live TV listing routes, mounted only when Live TV is on.
+			if liveTV != nil {
+				r.Get("/LiveTv/Info", liveTV.HandleInfo)
+				r.Get("/LiveTv/Channels", liveTV.HandleChannels)
+				r.Get("/LiveTv/Channels/{id}", liveTV.HandleChannel)
+				r.Get("/LiveTv/GuideInfo", liveTV.HandleGuideInfo)
+				r.Get("/LiveTv/Programs", liveTV.HandlePrograms)
+				r.Post("/LiveTv/Programs", liveTV.HandlePrograms)
+				r.Get("/LiveTv/Programs/Recommended", liveTV.HandleRecommendedPrograms)
+				r.Get("/LiveTv/Programs/{id}", liveTV.HandleProgram)
+				r.Get("/LiveTv/Recordings", liveTV.HandleEmptyList)
+				r.Get("/LiveTv/Recordings/Series", liveTV.HandleEmptyList)
+				r.Get("/LiveTv/Timers", liveTV.HandleEmptyList)
+				r.Get("/LiveTv/SeriesTimers", liveTV.HandleEmptyList)
+			}
 			r.Get("/socket", NewSocketHandlerWithUserData(deps.SessionStore, adminAPIKeyAuth, deps.UserStateEvents, deps.IDCodec))
 		})
 	}
@@ -388,16 +410,16 @@ func NewRouter(deps Dependencies) chi.Router {
 		r.Use(rateLimit)
 		r.Method(http.MethodHead, "/Items/{id}/Download", observeCompat(deps.StreamTelemetry, http.MethodHead, "/Items/{id}/Download", playbackHandler.HandleDownload))
 		r.Get("/Items/{id}/Download", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Items/{id}/Download", playbackHandler.HandleDownload))
-		r.Method(http.MethodHead, "/Videos/{id}/stream", observeCompat(deps.StreamTelemetry, http.MethodHead, "/Videos/{id}/stream", playbackHandler.HandleVideoStream))
+		r.Method(http.MethodHead, "/Videos/{id}/stream", observeCompat(deps.StreamTelemetry, http.MethodHead, "/Videos/{id}/stream", liveTV.wrapVideoStream(playbackHandler.HandleVideoStream))) // attmonk fork: Live TV streams
 		r.Get("/Audio/{itemId}/stream", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Audio/{itemId}/stream", itemsHandler.HandleThemeAudio))
 		r.Head("/Audio/{itemId}/stream", observeCompat(deps.StreamTelemetry, http.MethodHead, "/Audio/{itemId}/stream", itemsHandler.HandleThemeAudio))
 		r.Get("/Audio/{itemId}/stream.{container}", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Audio/{itemId}/stream.{container}", itemsHandler.HandleThemeAudio))
 		r.Head("/Audio/{itemId}/stream.{container}", observeCompat(deps.StreamTelemetry, http.MethodHead, "/Audio/{itemId}/stream.{container}", itemsHandler.HandleThemeAudio))
 		r.Get("/Audio/{itemId}/universal", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Audio/{itemId}/universal", itemsHandler.HandleThemeAudio))
 		r.Head("/Audio/{itemId}/universal", observeCompat(deps.StreamTelemetry, http.MethodHead, "/Audio/{itemId}/universal", itemsHandler.HandleThemeAudio))
-		r.Get("/Videos/{id}/stream", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Videos/{id}/stream", playbackHandler.HandleVideoStream))
-		r.Method(http.MethodHead, "/Videos/{id}/stream.{container}", observeCompat(deps.StreamTelemetry, http.MethodHead, "/Videos/{id}/stream.{container}", playbackHandler.HandleVideoStream))
-		r.Get("/Videos/{id}/stream.{container}", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Videos/{id}/stream.{container}", playbackHandler.HandleVideoStream))
+		r.Get("/Videos/{id}/stream", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Videos/{id}/stream", liveTV.wrapVideoStream(playbackHandler.HandleVideoStream)))                                              // attmonk fork: Live TV streams
+		r.Method(http.MethodHead, "/Videos/{id}/stream.{container}", observeCompat(deps.StreamTelemetry, http.MethodHead, "/Videos/{id}/stream.{container}", liveTV.wrapVideoStream(playbackHandler.HandleVideoStream))) // attmonk fork: Live TV streams
+		r.Get("/Videos/{id}/stream.{container}", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Videos/{id}/stream.{container}", liveTV.wrapVideoStream(playbackHandler.HandleVideoStream)))                      // attmonk fork: Live TV streams
 		r.Method(http.MethodHead, "/Videos/{id}/audio-v2/stream", observeCompat(deps.StreamTelemetry, http.MethodHead, "/Videos/{id}/audio-v2/stream", playbackHandler.HandleAudioV2VideoStream))
 		r.Get("/Videos/{id}/audio-v2/stream", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Videos/{id}/audio-v2/stream", playbackHandler.HandleAudioV2VideoStream))
 		r.Method(http.MethodHead, "/Videos/{id}/audio-v2/stream.{container}", observeCompat(deps.StreamTelemetry, http.MethodHead, "/Videos/{id}/audio-v2/stream.{container}", playbackHandler.HandleAudioV2VideoStream))
@@ -432,6 +454,12 @@ func NewRouter(deps Dependencies) chi.Router {
 		r.Get("/Videos/{id}/{routeMediaSourceId}/Attachments/{routeIndex}", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Videos/{id}/{routeMediaSourceId}/Attachments/{routeIndex}", playbackHandler.HandleAttachment))
 		// Jellyfin subtitle routes encode the start position in ticks in this component.
 		r.Get("/Videos/{routeItemId}/{routeMediaSourceId}/Subtitles/{routeIndex}/{routeStartPositionTicks}/stream.{routeFormat}", observeCompat(deps.StreamTelemetry, http.MethodGet, "/Videos/{routeItemId}/{routeMediaSourceId}/Subtitles/{routeIndex}/{routeStartPositionTicks}/stream.{routeFormat}", playbackHandler.HandleSubtitleStream))
+		// attmonk fork: Live TV HLS relay, mounted only when Live TV is on. Its
+		// URLs carry MediaSourceId and PlaySessionId, which the auth above grants.
+		if liveTV != nil {
+			r.Get("/Videos/{id}/live.m3u8", liveTV.HandleLivePlaylist)
+			r.Get("/Videos/{id}/live/{token}", liveTV.HandleLiveSegment)
+		}
 	})
 
 	r.Method(http.MethodHead, "/System/Info/Public", http.HandlerFunc(systemHandler.HandlePublicInfo))

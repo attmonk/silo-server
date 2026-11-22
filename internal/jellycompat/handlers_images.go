@@ -69,6 +69,8 @@ type ImagesHandler struct {
 	// served straight from the embedded frontend assets. Without it those paths
 	// have no fetchable origin on the compat surface.
 	frontendFS fs.FS
+	// attmonk fork: liveLogos serves Live TV channel logos; nil when Live TV is off.
+	liveLogos liveLogoServer
 	// artworkStore decides which proxied URLs may reach the local network;
 	// see Dependencies.ArtworkStore.
 	artworkStore blobstore.Store
@@ -164,6 +166,21 @@ func (h *ImagesHandler) HandleItemImage(w http.ResponseWriter, r *http.Request) 
 	}
 	if collectionID, err := h.codec.DecodeStringID(EncodedIDCollection, routeID); err == nil {
 		h.serveCollectionImage(w, r, routeID, imageType, tag, collectionID)
+		return
+	}
+	// attmonk fork: Live TV channel logos and program images, proxied;
+	// never a catalog lookup. A provider with per-user lineups is asked as the
+	// request's session, if it has one.
+	if h.liveLogos != nil && (isLiveChannelID(routeID) || isLiveProgramID(routeID)) {
+		var caller LiveTVCaller
+		if s := h.requestSession(r); s != nil {
+			caller = liveCaller(s)
+		}
+		if isLiveChannelID(routeID) {
+			h.liveLogos.serveLiveLogo(w, r, caller, routeID, imageType)
+		} else {
+			h.liveLogos.serveLiveProgramImage(w, r, caller, routeID, imageType)
+		}
 		return
 	}
 

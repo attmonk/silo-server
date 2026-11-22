@@ -83,6 +83,8 @@ var compatPathSegments = map[string]string{
 	"library":            "Library",
 	"virtualfolders":     "VirtualFolders",
 	"socket":             "socket",
+	liveTVCollectionType: "LiveTv",   // attmonk fork: Live TV bridge routes (info is already mapped above)
+	"channels":           "Channels", // attmonk fork
 }
 
 func normalizeCompatPathMiddleware(next http.Handler) http.Handler {
