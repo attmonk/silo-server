@@ -3,6 +3,7 @@ package pluginhost
 import (
 	"errors"
 	"testing"
+	"time"
 
 	pluginv1 "github.com/Silo-Server/silo-plugin-sdk/pkg/pluginproto/silo/plugin/v1"
 	sdkmanifest "github.com/Silo-Server/silo-plugin-sdk/pkg/pluginsdk/manifest"
@@ -31,7 +32,7 @@ func makeTestClientWithManifest(t *testing.T, manifest *pluginv1.PluginManifest)
 	t.Cleanup(func() { _ = conn.Close() })
 
 	rpc := sdkruntime.NewClient(conn)
-	return newClient(0, rpc, manifest, 0)
+	return newClient(0, rpc, manifest, 0, newActivity(time.Now))
 }
 
 func TestClientConfigurationChecksRequiresDeclarationAndHealthyClient(t *testing.T) {

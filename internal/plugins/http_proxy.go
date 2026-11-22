@@ -19,6 +19,7 @@ import (
 )
 
 type httpRouteClient interface {
+	Retain() (func(), error)
 	Handle(ctx context.Context, req *pluginv1.HandleHTTPRequest) (*pluginv1.HandleHTTPResponse, error)
 }
 
@@ -142,6 +143,13 @@ func (p *HTTPProxy) serveRoute(w http.ResponseWriter, r *http.Request, installat
 		return
 	}
 
+	release, err := client.Retain()
+	if err != nil {
+		http.Error(w, "plugin routes unavailable", http.StatusBadGateway)
+		return
+	}
+	defer release()
+
 	body, status := readPluginRouteBody(w, r)
 	if status != http.StatusOK {
 		http.Error(w, http.StatusText(status), status)
@@ -151,7 +159,7 @@ func (p *HTTPProxy) serveRoute(w http.ResponseWriter, r *http.Request, installat
 	if _, _, userID, contextProfileID := pluginAccessUserFromContext(r.Context()); userID > 0 {
 		headers["X-Silo-User-Id"] = strconv.Itoa(userID)
 		if admin {
-			headers["X-Silo-User-Role"] = "admin"
+			headers["X-Silo-User-Role"] = relayAdminAccess
 		} else {
 			headers["X-Silo-User-Role"] = "user"
 		}
@@ -193,6 +201,18 @@ func (p *HTTPProxy) serveRoute(w http.ResponseWriter, r *http.Request, installat
 		http.Error(w, "plugin route failed", http.StatusBadGateway)
 		return
 	}
+	// attmonk fork: plugins may stream from their local listener without
+	// sending an infinite body through the buffered HTTP-routes RPC.
+	w.Header().Set("X-Silo-Stream-Relay", "1")
+	if target := pluginRelayTarget(response.GetHeaders()); target != "" {
+		if response.GetStatusCode() != 0 && response.GetStatusCode() != http.StatusOK {
+			http.Error(w, "invalid plugin stream response", http.StatusBadGateway)
+			return
+		}
+		servePluginRelay(w, r, target, descriptor.GetAccess(), authenticated, admin)
+		return
+	}
+
 	writePluginRouteResponse(w, r, installationID, response)
 }
 
@@ -434,11 +454,14 @@ const locationHeader = "Location"
 // survives is then unspecified; ambiguousLocation reports that for Location.
 func filteredResponseHeaders(headers map[string]string) (filtered map[string]string, ambiguousLocation bool) {
 	allowed := map[string]struct{}{
-		"content-type":  {},
-		"cache-control": {},
-		"etag":          {},
-		"last-modified": {},
-		"location":      {},
+		"content-type":                 {},
+		"cache-control":                {},
+		"etag":                         {},
+		"last-modified":                {},
+		"location":                     {},
+		"cross-origin-opener-policy":   {},
+		"cross-origin-embedder-policy": {},
+		"cross-origin-resource-policy": {},
 	}
 	filtered = make(map[string]string, len(headers))
 	locations := 0

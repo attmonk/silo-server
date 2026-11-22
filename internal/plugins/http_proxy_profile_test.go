@@ -77,6 +77,7 @@ func TestHTTPProxyUsesLaunchProfileWithoutRequestHeader(t *testing.T) {
 	).WithUserThemeLookup(themes).WithUserIdentityLookup(identities)
 
 	req := httptest.NewRequest(http.MethodGet, "/api/v2/plugin-content/plugins/1/page", nil)
+	req.Header.Set("X-Silo-Profile-Id", "forged-profile")
 	req = req.WithContext(WithPluginAccessUser(req.Context(), true, false, 7, "profile-1"))
 	rec := httptest.NewRecorder()
 	proxy.serveRoute(rec, req, 1, true, false)
@@ -198,3 +199,5 @@ func TestContentHandlerKeepsRenewedCookiesOnStaticPagesOutOfSharedCaches(t *test
 		})
 	}
 }
+
+func (*profileTestRouteClient) Retain() (func(), error) { return func() {}, nil }
