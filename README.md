@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="assets/icon.png" alt="Silo logo" width="112" height="112">
+  <img src="assets/attmonk-mark.svg" alt="ATTMonk Server logo" width="112" height="112">
 </p>
 
-<h1 align="center">Silo</h1>
+<h1 align="center">ATTMonk Server</h1>
+
+<p align="center">An independent fork of <a href="https://github.com/Silo-Server/silo-server">Silo</a>, maintained by ATTMonk.</p>
 
 <p align="center">
   A self-hosted media server for films, series, audiobooks, ebooks, podcasts, and manga.
@@ -18,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a>
+  <a href="#build-attmonk-server">Build ATTMonk Server</a>
   · <a href="https://siloserver.org/docs">Documentation</a>
   · <a href="docs/release-versioning.md">Builds &amp; releases</a>
   · <a href="https://discord.gg/siloserver">Discord</a>
@@ -29,7 +31,7 @@
 ---
 
 > [!WARNING]
-> Silo is pre-release. APIs, configuration, and database migrations may change
+> ATTMonk Server is pre-release. APIs, configuration, and database migrations may change
 > before the first stable release. Back up your deployment before updating.
 
 ## 1.0 release scope
@@ -42,7 +44,7 @@ release date. The broader capabilities below include those beta
 implementations, not a promise that every media type is supported in 1.0.
 Existing library data is preserved when upgrading.
 
-## What Silo does
+## What ATTMonk Server does
 
 <table>
   <tr>
@@ -84,7 +86,63 @@ Existing library data is preserved when upgrading.
   </tr>
 </table>
 
-## Quick start
+## ATTMonk Server web premiere reminders
+
+ATTMonk Server adds metadata-driven reminders with IPTV channel shortcuts to the web
+calendar and series/episode details. It requires a compatible Dispatcharr, XC,
+or HDHomeRun adapter advertising an optional channel `watchPath`.
+
+1. Open **Calendar → Premiere reminders** in the desired profile.
+2. Map a broadcaster to one or more accessible channels and choose an expected
+   window (15–240 minutes; default 60). Series details offer show overrides.
+3. Add a show to favorites/watchlist or complete an episode to establish viewing
+   interest. Existing notification preferences and series mutes still apply.
+
+A profile gets at most one reminder per original episode premiere. During the
+configured window, one mapped channel opens directly and multiple feeds open a
+chooser. Timing uses the catalog's episode date plus series airtime and timezone;
+a date-only entry cannot create a timed action. No EPG episode matching or DVR is
+required. Metadata can change, and the selected regional feed may show something
+else at that instant. The shortcut means “premiere expected,” not verified live.
+
+Mappings, preferences, and notification receipts use the server's existing
+PostgreSQL database and its normal startup migration. The new controls are
+web-only. Older plugins keep working without shortcuts, and the updated adapters
+retain ordinary guide/playback compatibility with servers lacking this extension.
+See [the premiere API and delivery rules](docs/notifications-api.md#metadata-premiere-reminders-attmonk-server-extension)
+for profile scope, timing, deduplication, and capability discovery.
+
+
+## Build ATTMonk Server
+
+The deployed build is maintained on [`feat/web-premiere-deploy`](https://github.com/attmonk/silo-server/tree/feat/web-premiere-deploy);
+`main` tracks upstream integration and can differ from the deployed fork.
+
+The product name is ATTMonk Server; repository, executable, API and plugin IDs
+retain their Silo-compatible names. Build from this fork with the root Dockerfile
+for an existing PostgreSQL/Redis deployment.
+
+The fork publishes `ghcr.io/attmonk/attmonk-server`. `server` is the standalone
+server for existing PostgreSQL/Redis deployments; `latest` bundles PostgreSQL and
+Redis. Immutable tags are `<commit>-base` for the standalone server and `<commit>`
+for the bundled image. CI publishes from `feat/web-premiere-deploy` after its
+checks pass. Do not use the bundled image as a drop-in for the standalone server.
+
+To build the bundled image:
+
+```sh
+git clone --branch feat/web-premiere-deploy https://github.com/attmonk/silo-server.git
+cd silo-server
+docker build -t attmonk-server:base .
+docker build -f omnibus/Dockerfile --build-arg SILO_IMAGE=attmonk-server:base -t attmonk-server:local .
+```
+
+See [ATTMonk Server branding and compatibility](docs/attmonk-server.md).
+
+## Upstream installation reference
+
+The following is the upstream Silo installation reference. For ATTMonk Server,
+build this fork and choose that image in your deployment configuration.
 
 Requires Docker Compose 2.24 or newer. The default Compose file runs the
 omnibus image: Silo with a bundled PostgreSQL (with pgvector) and Redis, plus
@@ -158,44 +216,25 @@ implement and review changes through our own workflow, and pull request volume
 has outgrown what we can review carefully, so a good issue usually helps us
 more than a pull request.
 
-Feature ideas go in
-[Discussions → Ideas](https://github.com/Silo-Server/silo-server/discussions/categories/ideas),
-not issues.
-
 Pull requests are still welcome from contributors who've had one merged in a
-Silo repository, or when a maintainer asks for one; a feature pull request also
-needs an issue in this repository that a maintainer has labeled `accepted`.
-Other pull requests are closed automatically without review; when a maintainer
-asked for one, they reopen it. [CONTRIBUTING.md](CONTRIBUTING.md) explains what
-makes an issue useful.
+Silo repository, or when a maintainer asks for one. We close other pull
+requests without review. [CONTRIBUTING.md](CONTRIBUTING.md) explains what makes
+an issue useful.
 
 ## Supporting Silo
 
-Silo is free and open source, and it will stay that way. It's built in spare
-time and paid for out of pocket.
+Silo is developed in spare time and funded out of pocket, and will stay free and
+open source. [GitHub Sponsors](https://github.com/sponsors/quick104) covers AI
+development tooling (Claude, Codex), push-notification relay infrastructure, and
+future project costs. Bug reports, code, and documentation help just as much.
 
-<p align="center">
-  <a href="https://github.com/sponsors/quick104"><img alt="Sponsor Silo on GitHub" src="https://img.shields.io/badge/sponsor-GitHub%20Sponsors-EA4AAA?style=for-the-badge&amp;logo=githubsponsors&amp;logoColor=white"></a>
-</p>
+Code review is supported by [Macroscope](https://macroscope.com) through its
+open source program.
 
-Sponsorship pays for AI development tooling (Claude, Codex), the
-push-notification relay, and future project costs. You can help just as much
-without spending anything:
-
-- **Report bugs** with steps to reproduce on
-  [GitHub Issues](https://github.com/Silo-Server/silo-server/issues).
-- **Help other users** on [Discord](https://discord.gg/siloserver).
-- **Improve the docs** at [siloserver.org](https://siloserver.org/docs).
-- **Contribute code** by following [CONTRIBUTING.md](CONTRIBUTING.md).
-
-### Sponsors
-
-<p align="center">
+<p>
   <a href="https://macroscope.com">
     <img alt="Sponsored by Macroscope" src="assets/macroscope-banner.png" width="400">
   </a>
-  <br>
-  <sub>Code review is supported by <a href="https://macroscope.com">Macroscope</a> through its open source program.</sub>
 </p>
 
 ## License and trademarks
