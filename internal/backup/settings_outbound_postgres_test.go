@@ -38,20 +38,8 @@ func checkOutboundSettings(t *testing.T, loader PGLoader, pool *pgxpool.Pool, ds
 		return v
 	}
 	keys := []string{settingSMTPHost, settingSMTPPassword, mail.SettingSMTPUsername, settingEmailEnabled, settingAIBaseURL, settingAIKey}
-	var saved []string
-	for _, key := range keys {
-		var v *string
-		_ = pool.QueryRow(ctx, `SELECT value FROM server_settings WHERE key = $1`, key).Scan(&v)
-		if v != nil {
-			saved = append(saved, key, *v)
-		}
-	}
-	t.Cleanup(func() {
-		_, _ = pool.Exec(context.Background(), `DELETE FROM server_settings WHERE key = ANY($1)`, keys)
-		for i := 0; i+1 < len(saved); i += 2 {
-			_, _ = pool.Exec(context.Background(), `INSERT INTO server_settings (key, value) VALUES ($1, $2)`, saved[i], saved[i+1])
-		}
-	})
+	preserveOutboundSettings(t, pool, keys)
+
 	set(restored, map[string]string{settingSMTPHost: "smtp.then.invalid", settingSMTPPassword: "then", mail.SettingSMTPUsername: "then-user", settingEmailEnabled: "true",
 		settingAIBaseURL: "https://ai.then.invalid", settingAIKey: "then-key",
 		config.AIProvidersSettingKey:    `{"version":2,"providers":[{"id":"custom-then","type":"custom","name":"Then","base_url":"http://ai.then.invalid/v1","api_key":"then-key","capabilities":["chat","embeddings"]}]}`,
@@ -128,4 +116,23 @@ func checkOutboundSettings(t *testing.T, loader PGLoader, pool *pgxpool.Pool, ds
 	if _, cleared, err := loader.CarryOutboundSettings(ctx, into, "", nil); err != nil || slices.Contains(cleared, "AI providers") {
 		t.Fatalf("carrying none with no AI configured (%v): cleared %v, want the AI providers left alone", err, cleared)
 	}
+}
+
+func preserveOutboundSettings(t *testing.T, pool *pgxpool.Pool, keys []string) {
+	t.Helper()
+	ctx := t.Context()
+	var saved []string
+	for _, key := range keys {
+		var v *string
+		_ = pool.QueryRow(ctx, `SELECT value FROM server_settings WHERE key = $1`, key).Scan(&v)
+		if v != nil {
+			saved = append(saved, key, *v)
+		}
+	}
+	t.Cleanup(func() {
+		_, _ = pool.Exec(context.Background(), `DELETE FROM server_settings WHERE key = ANY($1)`, keys)
+		for i := 0; i+1 < len(saved); i += 2 {
+			_, _ = pool.Exec(context.Background(), `INSERT INTO server_settings (key, value) VALUES ($1, $2)`, saved[i], saved[i+1])
+		}
+	})
 }

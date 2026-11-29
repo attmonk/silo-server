@@ -491,6 +491,25 @@ func (s *InstallationStore) update(ctx context.Context, id int, input UpdateInst
 		}
 	}
 
+	if err := s.applyInstallationPackage(ctx, tx, id, input, provisioning); err != nil {
+		return err
+	}
+
+	if touchesBindings && !provisioning {
+		if err := guard.finish(ctx, tx); err != nil {
+			return err
+		}
+	}
+
+	if err := tx.Commit(ctx); err != nil {
+		return fmt.Errorf("commit update installation transaction: %w", err)
+	}
+	return nil
+}
+
+// applyInstallationPackage writes package declarations inside the admitted,
+// locked installation transaction before the sign-in guard is finished.
+func (s *InstallationStore) applyInstallationPackage(ctx context.Context, tx pgx.Tx, id int, input UpdateInstallationInput, provisioning bool) error {
 	if a := input.Archive; a != nil {
 		if err := saveArchive(ctx, tx, id, a.ManifestJSON, a.Checksum, a.Bytes); err != nil {
 			return err
@@ -507,15 +526,6 @@ func (s *InstallationStore) update(ctx context.Context, id int, input UpdateInst
 		if err := validateInstallationAuthBindings(ctx, tx, id); err != nil {
 			return err
 		}
-	}
-	if touchesBindings && !provisioning {
-		if err := guard.finish(ctx, tx); err != nil {
-			return err
-		}
-	}
-
-	if err := tx.Commit(ctx); err != nil {
-		return fmt.Errorf("commit update installation transaction: %w", err)
 	}
 	return nil
 }

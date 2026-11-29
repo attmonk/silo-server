@@ -3343,6 +3343,8 @@ func main() {
 		}); err != nil {
 			slog.WarnContext(appCtx, "direct connections: settings subscription failed", "component", "directconn", "error", err)
 		}
+	}
+	if apiHost {
 		if err := directConn.SettingsChanged(appCtx); err != nil {
 			slog.WarnContext(appCtx, "direct connections: initial settings read failed", "component", "directconn", "error", err)
 		}

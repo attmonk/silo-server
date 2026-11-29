@@ -318,23 +318,24 @@ func (c *ArchiveCache) installed(ctx context.Context, installation *Installation
 	if trustVerified && c.stillVerified(installation.ID, binaryPath, manifest) {
 		return manifest, nil
 	}
-	if info, err := c.validateInstalledFiles(binaryPath, manifest); err == nil {
-		if c.checksPlatform(trustVerified) {
-			if err := checkBinaryPlatform(binaryPath); err != nil {
-				if c.platforms == nil {
-					return nil, fmt.Errorf("cached plugin for installation %d: %w; %s", installation.ID, err, proxyPlatformNote)
-				}
-				// Rehydrate this host's build in its place.
-				delete(c.verified, installation.ID)
-				return nil, nil
-			}
-		}
-		c.markVerified(installation.ID, binaryPath, manifest, info)
-		return manifest, nil
+	info, err := c.validateInstalledFiles(binaryPath, manifest)
+	if err != nil {
+		// The installed files failed the check; forget any earlier verification.
+		delete(c.verified, installation.ID)
+		return nil, nil //nolint:nilerr // Cache misses are rehydrated from the verified archive.
 	}
-	// The installed files failed the check; forget any earlier verification.
-	delete(c.verified, installation.ID)
-	return nil, nil
+	if c.checksPlatform(trustVerified) {
+		if err := checkBinaryPlatform(binaryPath); err != nil {
+			if c.platforms == nil {
+				return nil, fmt.Errorf("cached plugin for installation %d: %w; %s", installation.ID, err, proxyPlatformNote)
+			}
+			// Rehydrate this host's build in its place.
+			delete(c.verified, installation.ID)
+			return nil, nil
+		}
+	}
+	c.markVerified(installation.ID, binaryPath, manifest, info)
+	return manifest, nil
 }
 
 // rehydratedMeanwhile returns the installed manifest when another caller
