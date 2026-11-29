@@ -1,9 +1,8 @@
 # Stopping idle plugin processes
 
-A plugin that is not resident starts on its first RPC. The host stops it again
-once nothing has used it for 30 minutes, and the next RPC starts it as the first
-one did. A server whose libraries never call a plugin (an audiobook metadata
-provider on a Movies and Series server) does not keep that process in memory.
+A non-resident plugin starts on its first RPC. Unless its manifest declares
+`stay_running: true`, the host stops it after 30 unused minutes; the next RPC
+starts it again. Unused metadata providers therefore consume no process memory.
 
 The period is fixed (`pluginhost.IdleStopAfter`). Thirty minutes covers a burst
 of calls, and a plugin that caches responses for up to half an hour keeps that
@@ -34,8 +33,10 @@ reads (`Host.Running`, which backs the admin `runtime.state`) are not use.
 ## What is never stopped
 
 - Resident plugins (`network_access_provider.v1`). The supervisor owns them and
-  their RPCs do not start a process. `Service.start` asks for an idle stop only
-  when the manifest is not resident; the host never decides this by itself.
+  their RPCs do not start a process.
+- Plugins declaring `stay_running: true`. They still start lazily and receive no
+  resident crash supervision. `Service.start` passes this idle policy to the
+  host; the host does not infer it from capability types or activity.
 - Config test runs (negative installation IDs), which their caller stops.
 - A process that opened a `silo.plugin.v1` stream. Every capability RPC is
   unary. A streaming one has to count as in flight until it closes

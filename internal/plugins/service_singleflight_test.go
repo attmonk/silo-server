@@ -227,11 +227,7 @@ func (h *ctxCaptureHost) Running(id int) bool {
 	return err == nil
 }
 
-// The host stops an idle plugin only when its start asked for that. An RPC
-// that finds no client, as after an idle stop, starts a lazy plugin with the
-// request set and reports the stopped plugin without an error; a resident is
-// the supervisor's and is never started with it.
-func TestOnlyLazyPluginsAreStartedWithStopWhenIdle(t *testing.T) {
+func TestPluginStartRespectsIdlePolicy(t *testing.T) {
 	manifest := testPluginManifest(t, "silo.metadb", "0.0.36")
 	store := installedPluginStore(t, 7, manifest)
 	host := &fakeServiceHost{clientErr: pluginhost.ErrClientNotFound}
@@ -249,6 +245,21 @@ func TestOnlyLazyPluginsAreStartedWithStopWhenIdle(t *testing.T) {
 	}
 	if !host.started[0].StopWhenIdle {
 		t.Fatal("a lazily started plugin was not started with StopWhenIdle")
+	}
+
+	kept := testPluginManifest(t, "silo.session-test", "1.0.0")
+	kept.StayRunning = true
+	keptStore := installedPluginStore(t, 9, kept)
+	keptHost := &fakeServiceHost{clientErr: pluginhost.ErrClientNotFound}
+	keptService := &Service{installations: keptStore, host: keptHost}
+	if _, err := keptService.ensureClient(context.Background(), 9); err != nil {
+		t.Fatalf("ensureClient for stay_running plugin: %v", err)
+	}
+	if len(keptHost.started) != 1 || keptHost.started[0].StopWhenIdle {
+		t.Fatalf("stay_running start requests = %+v, want no idle stop", keptHost.started)
+	}
+	if keptService.RuntimeStateOf(keptStore.byID[9]).Resident {
+		t.Fatal("stay_running changed a lazy plugin into a supervised resident")
 	}
 
 	resident := testPluginManifest(t, "silo.overlay", "1.0.0")
