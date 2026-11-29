@@ -1941,8 +1941,10 @@ func (r *PostgresRepository) ListOpenScrobbleSessions(ctx context.Context) ([]Sc
 		SELECT playback_session_id, connection_id::text, media_item_id, provider_item_key, kind,
 			imdb_id, tmdb_id, tvdb_id, series_imdb_id, series_tmdb_id, series_tvdb_id,
 			season_number, episode_number, history_id, started_at, last_progress,
-			duration_seconds, completed, last_action, stop_sent_at, last_error
-		FROM watch_provider_scrobble_sessions
+			duration_seconds, completed, last_action, stop_sent_at, last_error,
+			(SELECT export.watched_at FROM watch_provider_history_exports AS export
+			 WHERE export.connection_id = scrobble.connection_id AND export.history_id = scrobble.history_id)
+		FROM watch_provider_scrobble_sessions AS scrobble
 		WHERE stop_sent_at IS NULL
 			AND last_action NOT IN ('stop_confirming', 'stop_retry')
 		ORDER BY started_at ASC
@@ -1976,6 +1978,7 @@ func (r *PostgresRepository) ListOpenScrobbleSessions(ctx context.Context) ([]Sc
 			&session.LastAction,
 			&session.StopSentAt,
 			&session.LastError,
+			&session.HistoryWatchedAt,
 		); err != nil {
 			return nil, fmt.Errorf("scan open scrobble session: %w", err)
 		}

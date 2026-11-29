@@ -2726,7 +2726,14 @@ func (s *Service) SweepOpenScrobbles(ctx context.Context) error {
 			_ = s.repo.UpdateScrobbleSession(ctx, session.PlaybackSessionID, session.ConnectionID, "stop", session.LastProgress, session.HistoryID, err.Error(), nil)
 			continue
 		}
-		event := scrobbleWithTitles(scrobbleEventFromSession(session, conn, s.now()), titles)
+		// A completed stop may already have reached the provider. Retry with
+		// the durable export's watch time so remote history reconciliation sees
+		// the same logical play after a delay or process restart.
+		occurredAt := s.now()
+		if session.Completed && session.HistoryWatchedAt != nil {
+			occurredAt = *session.HistoryWatchedAt
+		}
+		event := scrobbleWithTitles(scrobbleEventFromSession(session, conn, occurredAt), titles)
 		_ = s.dispatchScrobble(ctx, scrobbler, cfg, conn, event, "stop", nil)
 	}
 	return reconciliationErr

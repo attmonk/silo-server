@@ -733,6 +733,8 @@ type ScrobbleSession struct {
 	StopSentAt          *time.Time
 	HistoryReconciledAt *time.Time
 	LastError           string
+	// HistoryWatchedAt is the original watch time saved before provider I/O.
+	HistoryWatchedAt *time.Time
 }
 
 type ExportResult struct {
