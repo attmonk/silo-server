@@ -1,4 +1,5 @@
 import { useRootHeightProperty } from "@/hooks/useRootHeightProperty";
+import { airDateWithTitle, episodeAirDateLabel } from "@/lib/episodeCardLabels";
 import {
   consumeAutomaticStart,
   expectAutomaticStart,
@@ -90,7 +91,7 @@ import {
 } from "@/pages/watchRouteHelpers";
 import { canEditMarkers as canEditMarkersForUser } from "@/lib/permissions";
 import { markPlaybackIntent } from "@/player/first-frame";
-import { onMeteredConnection } from "@/player/bandwidth-probe";
+import { usePlaybackNetworkTier } from "@/hooks/queries/qualityPreference";
 import { isInNextUpPromptWindow } from "./nextUpPrompt";
 import { playbackQualitySettings } from "./playbackQualitySettings";
 
@@ -141,10 +142,19 @@ function buildPlaybackSubtitle(
     series_title?: string;
     season_number?: number;
     episode_number?: number;
+    episode_labels?: string;
+    air_date?: string | null;
   },
 ) {
   if (!item) {
     return undefined;
+  }
+
+  const airDateLabel = item.series_title
+    ? episodeAirDateLabel(item.episode_labels, item.air_date)
+    : null;
+  if (airDateLabel) {
+    return airDateWithTitle(airDateLabel, item.title);
   }
 
   if (item.series_title && item.season_number != null && item.episode_number != null) {
@@ -618,6 +628,7 @@ function WatchPlaybackHostContent() {
   const navigate = useViewTransitionNavigate();
   const { profile: currentProfile } = useCurrentProfile();
   const playbackProfileId = currentProfile?.id ?? null;
+  const networkTier = usePlaybackNetworkTier();
   const canEditMarkers = canEditMarkersForUser(user, currentProfile);
   const settingsCapabilities = useSettingsCapabilities({ enabled: signedIn });
   // Three answers, not two: the connected server defines the enum, it provably
@@ -1224,7 +1235,7 @@ function WatchPlaybackHostContent() {
 
   const { qualityPreference: canonicalQuality, maxBitrateKbps } = playbackQualitySettings(
     effectivePlaybackSettings,
-    onMeteredConnection(),
+    networkTier,
   );
   const watchPageProps = buildWatchPageProps({
     request: activeRequest,
@@ -1297,6 +1308,7 @@ function WatchPlaybackHostContent() {
         <WatchPage
           {...watchPageProps}
           maxBitrateKbps={maxBitrateKbps ?? null}
+          networkTier={networkTier}
           introSkipMode={introSkipMode}
           showMarkerConfidence={showMarkerConfidence}
           showMarkerSource={showMarkerSource}
@@ -1334,6 +1346,7 @@ function WatchPlaybackHostContent() {
               <PlayingNextScreen
                 seriesId={activeItem.series_id}
                 seriesTitle={activeItem.series_title}
+                episodeLabels={activeItem.episode_labels}
                 nextEpisode={nextEpisodeRef ?? undefined}
                 continueWatchingItems={continueWatchingItems}
                 videoEnded={postRollVideoEnded}
@@ -1409,7 +1422,7 @@ export function WatchPlaybackBar() {
                 </div>
               </div>
               {state.pictureInPictureActive && (
-                <div className="hidden shrink-0 items-center gap-1 rounded-full bg-white/8 px-2.5 py-1 text-[11px] font-medium text-white/75 sm:flex">
+                <div className="hidden shrink-0 items-center gap-1 rounded-full bg-white/8 px-2.5 py-1 text-[0.6875rem] font-medium text-white/75 sm:flex">
                   <PictureInPicture2 className="h-3.5 w-3.5" />
                   {t("web.player.bar.pip")}
                 </div>
@@ -1448,7 +1461,7 @@ export function WatchPlaybackBar() {
                   transport?.seekTo(nextValue);
                 }}
               />
-              <div className="flex items-center justify-between text-[11px] text-white/55 tabular-nums">
+              <div className="flex items-center justify-between text-[0.6875rem] text-white/55 tabular-nums">
                 <span>{formatTime(displayedTime)}</span>
                 <span>{formatTime(snapshot ? snapshot.duration : 0)}</span>
               </div>

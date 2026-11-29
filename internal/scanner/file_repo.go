@@ -959,6 +959,41 @@ func (r *FileRepository) MarkProbeFailed(ctx context.Context, fileID int, probed
 	return nil
 }
 
+// ShortenDuration lowers a file's stored duration from from, the duration the
+// transcode was planned with, to seconds, where it found the media ends, and
+// reports whether it did. A row whose duration is no longer from, or that was
+// probed at or after probedBefore (when the measuring run started reading the
+// file), keeps it: the file may have been replaced since, even by one with
+// the same duration. A row with no probe time keeps it too. It never
+// lengthens one and leaves probe_updated_at alone: the probe itself did not
+// change, and live recipes key their source revision on it. A later probe of
+// a changed file stores its own duration again. A file with more than one
+// audio track keeps its duration: the transcode read one of them, and another
+// can run longer.
+func (r *FileRepository) ShortenDuration(ctx context.Context, fileID, from, seconds int, probedBefore time.Time) (bool, error) {
+	if seconds <= 0 {
+		return false, nil
+	}
+	tag, err := r.pool.Exec(ctx, `
+		UPDATE media_files
+		SET duration = $2,
+		    updated_at = NOW()
+		WHERE id = $1
+		  AND duration = $3
+		  AND duration > $2
+		  AND probe_updated_at < $4
+		  AND COALESCE(jsonb_array_length(audio_tracks), 0) <= 1`,
+		fileID,
+		seconds,
+		from,
+		probedBefore,
+	)
+	if err != nil {
+		return false, fmt.Errorf("shortening media file duration: %w", err)
+	}
+	return tag.RowsAffected() > 0, nil
+}
+
 // UpdateMultiplePPS records the H.264 multi-PPS copy-safety verdict together
 // with the size and mtime it was computed from, so a later read can tell
 // whether the file has been rewritten since. A nil scanMtime records a verdict
@@ -1059,8 +1094,11 @@ func applySegmentRanges(
 			return false, fmt.Errorf("%s marker end %.3f exceeds duration %.3f", segmentName, segment.EndSeconds, duration)
 		}
 	}
-	sort.SliceStable(ranges, func(i, j int) bool { return ranges[i].StartSeconds < ranges[j].StartSeconds })
-	incoming := markers.SegmentPayload{Start: &ranges[0].StartSeconds, End: &ranges[0].EndSeconds, Ranges: ranges,
+	// placedCredits has already dropped misplaced credits, so the credits
+	// singular names the end credits.
+	models.SortMarkerSegments(ranges)
+	singular := models.SingularMarkerSegment(segmentName, ranges)
+	incoming := markers.SegmentPayload{Start: &singular.StartSeconds, End: &singular.EndSeconds, Ranges: ranges,
 		Source: source, Provider: provider, Confidence: confidence, Algorithm: algorithm}
 	if !markers.CanWriteMarkerUpdate(existingSegmentPayload(*state, legacySharedSource), incoming) {
 		return false, nil

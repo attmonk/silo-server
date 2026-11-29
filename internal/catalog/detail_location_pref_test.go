@@ -88,7 +88,7 @@ func TestBuildPlaybackInfo_DefaultsToPreferredLocation(t *testing.T) {
 	_, variants, _, _, _, _, _ := (&DetailService{}).buildPlaybackInfo(context.Background(), []*models.MediaFile{
 		{ID: 1, ContentID: "movie-1", FilePath: "/mnt/cloud/movies/a.2020.mkv", Resolution: "1080p", FileSize: 9_000},
 		{ID: 2, ContentID: "movie-1", FilePath: "/mnt/ceph/Movies/A (2020)/A.mkv", Resolution: "1080p", FileSize: 1_000},
-	}, AccessFilter{}, "movie-1")
+	}, AccessFilter{}, "movie-1", nil)
 
 	if len(variants) != 1 {
 		t.Fatalf("len(variants) = %d, want 1", len(variants))
