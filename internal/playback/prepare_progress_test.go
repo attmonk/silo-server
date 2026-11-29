@@ -60,7 +60,8 @@ func (s *recordingFFmpegLogSink) WriteEvent(_ context.Context, sessionID string,
 //
 // Only FFmpeg 8.x (Silo ships jellyfin-ffmpeg 8) holds out_time at 0 here, so
 // only there does this test tell fixed from unfixed code. FFmpeg 9 moves
-// out_time ahead of the video for this source, and the test passes either way.
+// out_time ahead of the video for this source, so the test also checks that
+// progress never falls back when out_time returns to the video timeline.
 func TestPrepareFileProgressRisesBeforeASparseSubtitleCue(t *testing.T) {
 	if testing.Short() {
 		t.Skip("real FFmpeg integration test")

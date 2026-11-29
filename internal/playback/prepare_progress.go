@@ -74,6 +74,7 @@ type prepareProgressWriter struct {
 	current   PrepareProgress
 	frames    int64
 	fps       float64
+	reported  float64
 }
 
 func newPrepareProgressWriter(sink PrepareProgressSink, duration, frameRate float64) *prepareProgressWriter {
@@ -138,6 +139,13 @@ func (w *prepareProgressWriter) line(line string) {
 		if strings.TrimSpace(value) == "end" && reading.DurationSeconds > 0 {
 			reading.EncodedSeconds = reading.DurationSeconds
 		}
+		// Muxed subtitle timestamps can move out_time ahead of the video and
+		// then back. Report completed work monotonically across those blocks.
+		reading.EncodedSeconds = max(w.reported, reading.EncodedSeconds)
+		if reading.DurationSeconds > 0 {
+			reading.EncodedSeconds = min(reading.EncodedSeconds, reading.DurationSeconds)
+		}
+		w.reported = reading.EncodedSeconds
 		w.sink.PrepareProgress(reading)
 	}
 }
