@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"sync"
+	"syscall"
 	"testing"
 	"time"
 
@@ -348,6 +349,9 @@ func TestExecuteSyncsSidecarWithNonUTF8Name(t *testing.T) {
 	data := f.svc.content.(*fakeSubtitles).data
 	raw := filepath.Join(t.TempDir(), "B\xe5rd.en.srt")
 	if err := os.WriteFile(raw, data, 0o600); err != nil {
+		if errors.Is(err, syscall.EILSEQ) {
+			t.Skip("filesystem does not support non-UTF-8 filenames")
+		}
 		t.Fatal(err)
 	}
 	sidecar := models.ExternalSubtitle{Path: fspath.Encode(raw), Language: "en", Format: "srt"}

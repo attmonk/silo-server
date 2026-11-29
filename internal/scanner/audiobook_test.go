@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strings"
 	"sync/atomic"
+	"syscall"
 	"testing"
 	"testing/synctest"
 	"time"
@@ -414,6 +415,9 @@ func TestCollectAudiobookRootScansTreatsVanishedBookFolderAsEmpty(t *testing.T) 
 	// The encoded scope must also decode its parent before checking it.
 	author := filepath.Join(library, "A\xe5thor")
 	if err := os.MkdirAll(author, 0o755); err != nil {
+		if errors.Is(err, syscall.EILSEQ) {
+			t.Skip("filesystem does not support non-UTF-8 filenames")
+		}
 		t.Fatal(err)
 	}
 	missingLibrary := filepath.Join(t.TempDir(), "unmounted")

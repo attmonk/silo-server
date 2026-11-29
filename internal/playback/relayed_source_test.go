@@ -197,6 +197,13 @@ func TestRelayedSourceMatchesTheFileRealFFmpeg(t *testing.T) {
 	})
 
 	t.Run("text burn-in from the staged track", func(t *testing.T) {
+		filters, err := exec.CommandContext(t.Context(), ffmpeg, "-hide_banner", "-filters").Output()
+		if err != nil {
+			t.Fatalf("list FFmpeg filters: %v", err)
+		}
+		if !strings.Contains(string(filters), " subtitles ") {
+			t.Skip("FFmpeg was built without the subtitles filter (libass)")
+		}
 		stage := func(input string) TranscodeOpts {
 			opts := burnInTestOpts(t, ffmpeg, input)
 			if err := prepareSubtitleFilterInput(t.Context(), &opts); err != nil {
