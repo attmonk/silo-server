@@ -140,3 +140,44 @@ func TestHTTPProxyRelayRejectsUntrustedTargetsAndPublicRoutes(t *testing.T) {
 		t.Fatal("a refused target received a request")
 	}
 }
+
+// Browser retries and seeks need the producer's media status and safe hints,
+// without exposing upstream response bodies or unrelated headers.
+func TestHTTPProxyRelayPreservesMediaFailures(t *testing.T) {
+	for _, tc := range []struct {
+		name       string
+		status     int
+		retryAfter string
+		byteRange  string
+		wantRetry  string
+		wantRange  string
+	}{
+		{"busy", http.StatusTooManyRequests, "2", "", "2", ""},
+		{"temporarily unavailable", http.StatusServiceUnavailable, "Wed, 02 Dec 2026 12:00:00 GMT", "", "Wed, 02 Dec 2026 12:00:00 GMT", ""},
+		{"invalid retry hint", http.StatusTooManyRequests, "provider-secret", "", "", ""},
+		{"unsatisfied seek", http.StatusRequestedRangeNotSatisfiable, "", "bytes */99", "", "bytes */99"},
+		{"invalid range hint", http.StatusRequestedRangeNotSatisfiable, "", "provider-secret", "", ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			producer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+				w.Header().Set("Retry-After", tc.retryAfter)
+				w.Header().Set("Content-Range", tc.byteRange)
+				w.Header().Set("Set-Cookie", "provider-secret=1")
+				w.Header().Set("Location", "https://provider.invalid/provider-secret")
+				w.WriteHeader(tc.status)
+				_, _ = fmt.Fprint(w, "provider-secret")
+			}))
+			defer producer.Close()
+			proxy := NewHTTPProxy(relayTestService{client: relayTestClient{target: producer.URL}, access: "authenticated"}, profileTestInstallationStore{})
+			rec := httptest.NewRecorder()
+			req := httptest.NewRequest("GET", "/api/v2/plugin-content/plugins/1/media", nil)
+			proxy.serveRoute(rec, req, 1, true, false)
+			if rec.Code != tc.status || rec.Header().Get("Retry-After") != tc.wantRetry || rec.Header().Get("Content-Range") != tc.wantRange {
+				t.Fatalf("status=%d headers=%v; want status=%d retry=%q range=%q", rec.Code, rec.Header(), tc.status, tc.wantRetry, tc.wantRange)
+			}
+			if strings.Contains(rec.Body.String(), "provider-secret") || rec.Header().Get("Set-Cookie") != "" || rec.Header().Get("Location") != "" {
+				t.Fatalf("upstream details escaped: headers=%v body=%q", rec.Header(), rec.Body.String())
+			}
+		})
+	}
+}

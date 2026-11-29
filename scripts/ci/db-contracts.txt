@@ -932,6 +932,9 @@
 # cleared, and a connection disconnected meanwhile is not restored.
 ./internal/watchsync TestConnectionSyncStateUpdatesDB
 
+# A delayed scrobble recovery uses its saved watch time across retries and restarts.
+./internal/watchsync TestSweepScrobbleKeepsPersistedWatchTimeDB
+
 # Plugin event deliveries: a claim takes at most its limit, never shares a row,
 # and only the latest claim records the outcome.
 ./internal/plugins TestEventDeliveryOutboxPostgres
