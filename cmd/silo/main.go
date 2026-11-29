@@ -2730,6 +2730,7 @@ func main() {
 				deps.FolderRepo,
 				deps.FileRepo,
 			)
+			itemRefreshResolver.SetResetGuard(metadataService.CheckChildReset)
 			libraryRefreshExecutor = adminjob.NewLibraryRefreshExecutor(
 				adminjob.NewPGLibraryRefreshItemLister(deps.DB),
 				deps.FolderRepo,
