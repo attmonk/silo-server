@@ -183,6 +183,9 @@ type AuthHandler struct {
 	liveTV        *LiveTV // attmonk fork: sets EnableLiveTvAccess; nil when Live TV is off
 	// avatars decides the PrimaryImageTag; nil reports no user avatars.
 	avatars *compatUserAvatars
+	// playbackLimits reports the account's transcoding policy; nil reports
+	// transcoding allowed.
+	playbackLimits playbackLimitsReader
 }
 
 // NewAuthHandler creates a new auth handler. The config provider is invoked

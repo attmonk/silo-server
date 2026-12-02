@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"strings"
 
@@ -33,6 +34,14 @@ func configurationKey(profileID string) string { return "jellycompat:configurati
 func (h *AuthHandler) resolvedUserDTO(ctx context.Context, session *Session) (userDTOResponse, error) {
 	dto := h.userDTO(session)
 	dto.Policy.EnableLiveTVAccess = h.liveTV != nil && h.liveTV.Active(ctx) // attmonk fork: Live TV policy flag
+	// Admission refuses an audio transcode only when video transcoding is off
+	// too. The policy is informational, so a failed lookup reports the defaults.
+	limits, err := compatPlaybackLimits(ctx, h.playbackLimits, session.StreamAppUserID)
+	if err != nil {
+		slog.WarnContext(ctx, "jellycompat could not load playback limits for the user policy", "component", "jellycompat", "error", err)
+	}
+	dto.Policy.EnableVideoPlaybackTranscoding = !limits.TranscodingDisabled
+	dto.Policy.EnableAudioPlaybackTranscoding = !limits.TranscodingDisabled || !limits.AudioTranscodingDisabled
 	if h.storeProvider == nil {
 		return dto, nil
 	}
