@@ -149,13 +149,29 @@ func TestAdminHouseholdOpsRequireAnAdministrator(t *testing.T) {
 func TestAdminHouseholdOpsActOnTheTarget(t *testing.T) {
 	deps, avatars, allowances, dismissals := adminHouseholdDeps()
 	h := NewHandler(deps)
-	targetFilter := func(t *testing.T, f catalogsvc.AccessFilter) {
-		t.Helper()
-		if f.UserID != 7 || f.ProfileID != "p-kid" || !slices.Equal(f.AllowedLibraryIDs, []int{3}) {
-			t.Fatalf("filter for %d/%s with libraries %v, want account 7's p-kid with library 3", f.UserID, f.ProfileID, f.AllowedLibraryIDs)
-		}
-	}
+	testAdminAvatarTarget(t, h, avatars)
+	testAdminAllowanceTarget(t, h, allowances)
+	testAdminDismissalTarget(t, h, dismissals)
 
+	// A profile that is not on the account is not found, before any service.
+	allowanceCalls, dismissalCalls := allowances.calls, dismissals.calls
+	requireProblem(t, do(t, h, http.MethodPut, adminHouseholdBase+"/profiles/p-elsewhere/allowed-titles/movie:heat-1995", "", actingRequestAdmin), TypeNotFound)
+	requireProblem(t, do(t, h, http.MethodPut, adminHouseholdBase+"/profiles/p-elsewhere/home/dismissals/next_up/episode:x-1x1", `{"series_id":"series:x"}`, actingRequestAdmin), TypeNotFound)
+	if allowances.calls != allowanceCalls || dismissals.calls != dismissalCalls {
+		t.Fatal("a profile of another account reached a service")
+	}
+	requireProblem(t, do(t, h, http.MethodDelete, adminHouseholdBase+"/profiles/p-elsewhere/avatar", "", actingRequestAdmin), TypeNotFound)
+}
+
+func requireAdminTargetFilter(t *testing.T, f catalogsvc.AccessFilter) {
+	t.Helper()
+	if f.UserID != 7 || f.ProfileID != "p-kid" || !slices.Equal(f.AllowedLibraryIDs, []int{3}) {
+		t.Fatalf("filter for %d/%s with libraries %v, want account 7's p-kid with library 3", f.UserID, f.ProfileID, f.AllowedLibraryIDs)
+	}
+}
+
+func testAdminAvatarTarget(t *testing.T, h http.Handler, avatars *accountAvatars) {
+	t.Helper()
 	body, ct := avatarForm("image/png", "png-bytes")
 	if rec := do(t, h, http.MethodPut, adminHouseholdBase+"/profiles/p-owner/avatar", body, with(actingRequestAdmin, "Content-Type", ct)); rec.Code != http.StatusOK {
 		t.Fatalf("upload: %d %s", rec.Code, rec.Body)
@@ -166,18 +182,21 @@ func TestAdminHouseholdOpsActOnTheTarget(t *testing.T) {
 	if rec := do(t, h, http.MethodDelete, adminHouseholdBase+"/profiles/p-owner/avatar", "", actingRequestAdmin); rec.Code != http.StatusNoContent || avatars.deleteUser != 7 || avatars.lastAvatarDelete != "p-owner" {
 		t.Fatalf("delete avatar: %d %s, reached %d/%s", rec.Code, rec.Body, avatars.deleteUser, avatars.lastAvatarDelete)
 	}
+}
 
+func testAdminAllowanceTarget(t *testing.T, h http.Handler, allowances *recordingAllowances) {
+	t.Helper()
 	if rec := do(t, h, http.MethodPut, adminHouseholdBase+"/profiles/p-kid/allowed-titles/movie:heat-1995", "", actingRequestAdmin); rec.Code != http.StatusNoContent {
 		t.Fatalf("allow: %d %s", rec.Code, rec.Body)
 	}
 	if a := allowances.actor; allowances.profileID != "p-kid" || !allowances.allowed || a.UserID != 7 || !a.AccountAdmin || a.ActiveProfileID != "" || a.VerifyProfile != nil {
 		t.Fatalf("allow reached %s with actor %+v", allowances.profileID, a)
 	}
-	targetFilter(t, allowances.actor.Viewer.Access)
+	requireAdminTargetFilter(t, allowances.actor.Viewer.Access)
 	if rec := do(t, h, http.MethodGet, adminHouseholdBase+"/profiles/p-kid/allowed-titles", "", actingRequestAdmin); rec.Code != http.StatusOK {
 		t.Fatalf("list: %d %s", rec.Code, rec.Body)
 	}
-	targetFilter(t, allowances.actor.Viewer.Access)
+	requireAdminTargetFilter(t, allowances.actor.Viewer.Access)
 	if rec := do(t, h, http.MethodPut, adminHouseholdBase+"/profiles/p-kid/allowed-server-collections/srv-1", "", actingRequestAdmin); rec.Code != http.StatusNoContent {
 		t.Fatalf("allow server collection: %d %s", rec.Code, rec.Body)
 	}
@@ -193,7 +212,10 @@ func TestAdminHouseholdOpsActOnTheTarget(t *testing.T) {
 	if rec := do(t, h, http.MethodGet, adminHouseholdBase+"/catalog/items/movie:heat-1995/title-allowances", "", actingRequestAdmin); rec.Code != http.StatusOK || allowances.actor.UserID != 7 || !allowances.actor.AccountAdmin {
 		t.Fatalf("states: %d %s, actor %+v", rec.Code, rec.Body, allowances.actor)
 	}
+}
 
+func testAdminDismissalTarget(t *testing.T, h http.Handler, dismissals *recordingDismissals) {
+	t.Helper()
 	dismissal := adminHouseholdBase + "/profiles/p-kid/home/dismissals/next_up/episode:x-1x1"
 	if rec := do(t, h, http.MethodPut, dismissal, `{"series_id":"series:x"}`, actingRequestAdmin); rec.Code != http.StatusNoContent {
 		t.Fatalf("dismiss: %d %s", rec.Code, rec.Body)
@@ -201,19 +223,10 @@ func TestAdminHouseholdOpsActOnTheTarget(t *testing.T) {
 	if c := dismissals.dismiss; c.UserID != 7 || c.ProfileID != "p-kid" || c.SeriesID != "series:x" || c.Access == nil {
 		t.Fatalf("dismiss command = %+v", c)
 	}
-	targetFilter(t, *dismissals.dismiss.Access)
+	requireAdminTargetFilter(t, *dismissals.dismiss.Access)
 	if rec := do(t, h, http.MethodDelete, dismissal, "", actingRequestAdmin); rec.Code != http.StatusNoContent || dismissals.undo != "7 p-kid next_up episode:x-1x1" {
 		t.Fatalf("undismiss: %d %s, reached %q", rec.Code, rec.Body, dismissals.undo)
 	}
-
-	// A profile that is not on the account is not found, before any service.
-	allowanceCalls, dismissalCalls := allowances.calls, dismissals.calls
-	requireProblem(t, do(t, h, http.MethodPut, adminHouseholdBase+"/profiles/p-elsewhere/allowed-titles/movie:heat-1995", "", actingRequestAdmin), TypeNotFound)
-	requireProblem(t, do(t, h, http.MethodPut, adminHouseholdBase+"/profiles/p-elsewhere/home/dismissals/next_up/episode:x-1x1", `{"series_id":"series:x"}`, actingRequestAdmin), TypeNotFound)
-	if allowances.calls != allowanceCalls || dismissals.calls != dismissalCalls {
-		t.Fatal("a profile of another account reached a service")
-	}
-	requireProblem(t, do(t, h, http.MethodDelete, adminHouseholdBase+"/profiles/p-elsewhere/avatar", "", actingRequestAdmin), TypeNotFound)
 }
 
 // Only the server Owner may change another admin account's profiles; reads

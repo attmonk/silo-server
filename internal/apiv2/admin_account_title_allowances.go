@@ -142,6 +142,29 @@ func registerAdminTitleAllowances(reg *Registry) {
 		return svc.SetCollectionAllowance(ctx, actor, profileID, string(in.CollectionID), false)
 	})
 
+	registerAdminServerCollectionAllowances(reg)
+
+	states := adminAccountOperation(http.MethodGet, "/{id}/catalog/items/{item_id}/title-allowances", "listAdminUserTitleAllowanceProfiles", false)
+	states.Summary = "For a movie or series, every profile on an account and its standing."
+	states.Description = "As listTitleAllowanceProfiles answers it for the household manager, but for every profile on the account, the primary profile included: within its limits, allowed, allowed by a collection, above its limits and allowable, or without access to the title's library. A title outside the account's libraries is 404 not_found; the administrator's own library access does not count. 404 not_found when the account does not exist."
+	Register(reg, states, func(ctx context.Context, in *AdminTitleAllowanceStatesInput) (*TitleAllowanceProfileCollectionOutput, error) {
+		if reg.deps.TitleAllowances == nil {
+			return nil, unavailable("title allowances")
+		}
+		view, p := reg.adminTargetAccount(ctx, in.ID, false)
+		if p != nil {
+			return nil, p
+		}
+		actor := handlers.AllowanceActor{UserID: view.User.ID, AccountAdmin: true}
+		rows, err := reg.deps.TitleAllowances.TitleAllowanceStates(ctx, actor, string(in.ItemID))
+		if err != nil {
+			return nil, allowanceProblemFor(err, "", "", "path.item_id")
+		}
+		return titleAllowanceProfilesOutput(rows), nil
+	})
+}
+
+func registerAdminServerCollectionAllowances(reg *Registry) {
 	listServerCollections := adminAccountOperation(http.MethodGet, adminAllowedServerCollectionsPath, "listAdminUserProfileAllowedServerCollections", false)
 	listServerCollections.Summary = "List the server collections allowed for one profile."
 	listServerCollections.Description = "Newest first, as listAllowedServerCollections answers them for the household. 404 not_found when the profile does not belong to the account."
@@ -169,25 +192,6 @@ func registerAdminTitleAllowances(reg *Registry) {
 	disallowServerCollection.Description = "As disallowServerCollection does for the household: an absent allowance succeeds and changes nothing. 404 not_found when the profile does not belong to the account." + adminAllowanceOwnerRule
 	registerAdminAllowanceWrite(reg, disallowServerCollection, "", adminAllowedServerCollectionTarget, func(ctx context.Context, svc TitleAllowanceService, actor handlers.AllowanceActor, profileID string, in *AdminAllowedServerCollectionInput) error {
 		return svc.SetServerCollectionAllowance(ctx, actor, profileID, string(in.CollectionID), false)
-	})
-
-	states := adminAccountOperation(http.MethodGet, "/{id}/catalog/items/{item_id}/title-allowances", "listAdminUserTitleAllowanceProfiles", false)
-	states.Summary = "For a movie or series, every profile on an account and its standing."
-	states.Description = "As listTitleAllowanceProfiles answers it for the household manager, but for every profile on the account, the primary profile included: within its limits, allowed, allowed by a collection, above its limits and allowable, or without access to the title's library. A title outside the account's libraries is 404 not_found; the administrator's own library access does not count. 404 not_found when the account does not exist."
-	Register(reg, states, func(ctx context.Context, in *AdminTitleAllowanceStatesInput) (*TitleAllowanceProfileCollectionOutput, error) {
-		if reg.deps.TitleAllowances == nil {
-			return nil, unavailable("title allowances")
-		}
-		view, p := reg.adminTargetAccount(ctx, in.ID, false)
-		if p != nil {
-			return nil, p
-		}
-		actor := handlers.AllowanceActor{UserID: view.User.ID, AccountAdmin: true}
-		rows, err := reg.deps.TitleAllowances.TitleAllowanceStates(ctx, actor, string(in.ItemID))
-		if err != nil {
-			return nil, allowanceProblemFor(err, "", "", "path.item_id")
-		}
-		return titleAllowanceProfilesOutput(rows), nil
 	})
 }
 
