@@ -29,7 +29,9 @@ type QueryBuilder struct {
 	libraryIDs  []int
 	mediaScope  string
 	// titleNotNull records that the relation behind alias is media_items,
-	// whose title and sort_title are NOT NULL, so its title key never is.
+	// whose title and sort_title are NOT NULL, so its title key never is;
+	// nor is its created_at, so an added_at continuation without a join reads
+	// (type, created_at) from its cursor onward.
 	titleNotNull bool
 	// requireUserHistoryCTE is set when an emitted clause references the
 	// per-user history aggregate (audit 2026-05-01 §3.1 Pattern B). The
@@ -290,7 +292,9 @@ func (qb *QueryBuilder) BuildSortPlan(sortConfig QuerySort) (result QuerySortPla
 		plan.Joins = joins
 		plan.Args = args
 		plan.OrderBy = qb.orderByExpr(expr, dir, nullsLast, titleExpr)
-		qb.cursorTerms[0].notNull = notNull
+		// Without a join the key is media_items.created_at, which is never
+		// NULL either.
+		qb.cursorTerms[0].notNull = notNull || (qb.titleNotNull && len(joins) == 0)
 		return plan, nil
 	case "content_rating":
 		rankExpr := qb.contentRatingRankExpr()
@@ -470,11 +474,9 @@ func (qb *QueryBuilder) buildRule(rule QueryRule) (string, error) {
 		if !isEpisodeCatalogScope(qb.mediaScope) {
 			return "FALSE", nil //nolint:goconst // Keep the SQL predicate literal beside the scope guard.
 		}
-		match, err := qb.buildTextRuleClause("show_title.title", rule)
-		if err != nil {
-			return "", err
-		}
-		return fmt.Sprintf("EXISTS (SELECT 1 FROM media_items show_title WHERE show_title.content_id = %s.episode_series_id AND %s)", qb.alias, match), nil
+		// The episode relation joins the parent series, so its title is a
+		// projected column.
+		return qb.buildTextRuleClause(qb.alias+".episode_series_title", rule)
 	case ruleFieldDecade:
 		return qb.buildDecadeClause(rule)
 	case querySortRuntime, querySortRatingTMDb, querySortRatingRTCritic, querySortRatingRTAudience:
@@ -1214,37 +1216,51 @@ func (qb *QueryBuilder) buildNumericRuleClause(column string, rule QueryRule) (s
 	}
 }
 
-// buildTextRuleClause matches text case-insensitively, whole or in part.
-// The partial operators escape LIKE wildcards, so "100%" matches literally.
+// buildTextRuleClause renders a text rule on column and binds its argument.
 func (qb *QueryBuilder) buildTextRuleClause(column string, rule QueryRule) (string, error) {
+	clause, arg, err := textRuleClause(column, rule, qb.argIdx)
+	if err != nil {
+		return "", err
+	}
+	qb.args = append(qb.args, arg)
+	qb.argIdx++
+	return clause, nil
+}
+
+// textRuleClause matches text case-insensitively, whole or in part, binding
+// the rule's one argument at $argIdx; the caller appends the returned argument
+// at that position. The partial operators escape LIKE wildcards, so "100%"
+// matches literally. Every path that renders a title rule uses it, so the
+// paths cannot disagree on trimming, case or escaping.
+func textRuleClause(column string, rule QueryRule, argIdx int) (string, any, error) {
 	value, ok := rule.Value.(string)
 	if !ok {
-		return "", fmt.Errorf("%s requires a string value", rule.Field)
+		return "", nil, fmt.Errorf("%s requires a string value", rule.Field)
 	}
 	value = strings.TrimSpace(value)
 	escaped := pathscope.EscapeLike(value)
 	var clause string
+	var arg any
 	switch rule.Op {
 	case "is", "is_not":
-		qb.args = append(qb.args, value)
-		clause = fmt.Sprintf("LOWER(BTRIM(%s)) = LOWER($%d)", column, qb.argIdx)
+		arg = value
+		clause = fmt.Sprintf("LOWER(BTRIM(%s)) = LOWER($%d)", column, argIdx)
 	case "contains", ruleOpNotContains:
-		qb.args = append(qb.args, "%"+escaped+"%")
-		clause = fmt.Sprintf(`%s ILIKE $%d ESCAPE '\'`, column, qb.argIdx)
+		arg = "%" + escaped + "%"
+		clause = fmt.Sprintf(`%s ILIKE $%d ESCAPE '\'`, column, argIdx)
 	case ruleOpBeginsWith:
-		qb.args = append(qb.args, escaped+"%")
-		clause = fmt.Sprintf(`BTRIM(%s) ILIKE $%d ESCAPE '\'`, column, qb.argIdx)
+		arg = escaped + "%"
+		clause = fmt.Sprintf(`BTRIM(%s) ILIKE $%d ESCAPE '\'`, column, argIdx)
 	case ruleOpEndsWith:
-		qb.args = append(qb.args, "%"+escaped)
-		clause = fmt.Sprintf(`BTRIM(%s) ILIKE $%d ESCAPE '\'`, column, qb.argIdx)
+		arg = "%" + escaped
+		clause = fmt.Sprintf(`BTRIM(%s) ILIKE $%d ESCAPE '\'`, column, argIdx)
 	default:
-		return "", fmt.Errorf("unsupported operator %q for %s", rule.Op, rule.Field)
+		return "", nil, fmt.Errorf("unsupported operator %q for %s", rule.Op, rule.Field)
 	}
-	qb.argIdx++
 	if rule.Op == "is_not" || rule.Op == ruleOpNotContains {
-		return "NOT (" + clause + ")", nil
+		return "NOT (" + clause + ")", arg, nil
 	}
-	return clause, nil
+	return clause, arg, nil
 }
 
 // buildDecadeClause matches a year within the decade the value starts

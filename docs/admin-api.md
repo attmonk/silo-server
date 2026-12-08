@@ -2191,9 +2191,9 @@ Connect to `/api/v2/admin/logs/ws` offering exactly `silo.admin-logs.v2` then
 selection (`stream=app|audit`, required) and the same filters as `GET /admin/logs/app` and
 `GET /admin/logs/audit` (`limit`, `cursor`, `level`, `component`, `node_id`, `q`, `method`,
 `path_prefix`, `status_code`, `client_ip`, `request_id`, `user_id`, `session_id`,
-`playback_session_id`, `from`, `to`); a `token` or `ticket` query, a request body, a foreign
-Origin, a missing protocol, an invalid stream or filter, or a malformed upgrade is refused
-before the credential is consumed. After consumption the login session, account, profile
+`playback_session_id`, `from`, `to`); any Origin is accepted, since the ticket authorizes. A
+`token` or `ticket` query, a request body, a missing protocol, an invalid stream or filter, or
+a malformed upgrade is refused before the credential is consumed. After consumption the login session, account, profile
 proof and administrator role are validated again before 101.
 
 The connection ends at the earlier of five minutes or access-token expiry, and the handler
@@ -2401,8 +2401,8 @@ window. The implementation and its edge cases are documented in
 - `GET /api/v2/admin/insights/capabilities` (`getAdminInsightsCapabilities`) advertises
   whether Insights and its long-term per-node egress archive are configured (`available`,
   `node_egress_daily`), the Titles reads (`titles`), the `profile_id` filter
-  (`profile_filter`), the Library read (`library`), and the breakdown fields listed below
-  (`breakdowns`).
+  (`profile_filter`), the Library read (`library`), the breakdown fields listed below
+  (`breakdowns`), and the AI usage read (`ai_usage`).
 - `GET /api/v2/admin/insights/activity` (`getAdminInsightsActivity`) accepts optional
   `library_id`, `user_id` and `profile_id` filters and returns window totals (`plays`,
   `sessions`, completion and play-method counts over plays), auto-bucketed local-timezone
@@ -2462,6 +2462,19 @@ window. The implementation and its edge cases are documented in
   historical totals or peaks) to report multi-year egress volume, API vs. node totals, peak
   throughput, per-node daily breakdown, and remote vs. local session share. Activity's
   `peak_streams` series uses the same UTC-day daily rollup union.
+- `GET /api/v2/admin/insights/ai` (`getAdminInsightsAI`) reads `ai_usage_daily`: one row per
+  UTC day, AI provider, model and feature, which every API replica adds to as provider
+  requests are answered (`internal/ai/usage`). A request counts once per answered attempt, so
+  a retried reply Silo could not use counts twice when the provider reported usage for it.
+  Refusals do not count: a 4xx, or an error object or failed stream event inside a 200 that
+  reports no usage. Tokens are what the provider reports: `input_tokens` includes
+  `cached_input_tokens`, `output_tokens` includes reasoning, and a usable reply from a server
+  that reports none still counts the request. Speech models report `audio_seconds` instead of
+  tokens; a Gemini embedding response without `usageMetadata` counts zero tokens.
+  `models[].provider_name` and `provider_type` come from the current provider registry
+  (`chatgpt` for a connected ChatGPT plan) and are empty once a provider is removed.
+  `tracking_since` is a UTC date: the earlier of the day the usage table was installed and
+  the first recorded day; usage before it was not recorded.
 - `GET /api/v2/admin/insights/library` (`getAdminInsightsLibrary`) accepts optional
   `library_id`, `user_id` and `profile_id` and reads the catalog against the window's plays.
   Titles are movies and series; a series is played when any of its episodes has a play.
@@ -2508,8 +2521,9 @@ token or an explicit empty-string clear. Source and mapping deletes, including t
 clear, return 204. Mapping labels and import timestamps are not canonical editor fields.
 
 Lists return `items` and `page`; follow the opaque `next_cursor`. Limits default to 50
-and cannot exceed 200. Mapping lists require `source_id`; run lists optionally filter
-by it. Source and mapping configuration sets and upstream user discovery are read as
+and cannot exceed 200. Mapping and run lists optionally filter by `source_id`; without
+it they are not filtered by source, so the run list also includes personal runs that have
+no source. Source and mapping configuration sets and upstream user discovery are read as
 sets and exposed in bounded ID-ordered pages. Run history uses database keyset paging.
 Cursors are bound to the acting account, profile, operation, and filter. IDs are strings
 and run timestamps are UTC instants.
@@ -2534,8 +2548,16 @@ omitted or `null`, a run imports the full history; any other body must be
 imports only items last played in the N hours before the run was queued: the
 cutoff is fixed at admission and stored with the run, so a run that waits in the
 queue still reads its window, and a bulk start gives every run one cutoff.
-Resume positions and favorites are still read in full. A lookback never removes
-or un-marks anything: items outside the window are left as they are. Because
+Resume positions, favorites, and liked items (Jellyfin likes, rated 6.5 or more) are
+still read in full, and every item read brings its rating, so a rating below 6.5 still
+arrives on a favorite, an item in progress, or an item played inside the window. Only the
+read of every movie and show that finds the other ratings below 6.5 is skipped; a full
+import brings those in. Silo keeps movie and show ratings only, so no episode rating is
+written, liked or not. A lookback never removes or un-marks anything. Outside the window
+it adds only what those full reads bring: favorites, ratings, and each resume item's state
+as Jellyfin reports it, including a played mark Jellyfin keeps on an item with a leftover
+position. Other plays outside the window come in only when the run falls back to the full
+played history (below). Because
 favorites are read in full, an item un-favorited in Silo but still a favorite in
 Jellyfin is favorited again by every run, as a full import already does;
 scheduled lookback runs make that more noticeable. If Jellyfin does not return
@@ -2559,7 +2581,8 @@ captured execution configuration rather than retargeting its run. A stale or int
 execution with a checkpoint returns to `queued` and resumes near where it stopped, with its
 counts so far; one without a checkpoint, or past five restarts without progress, fails.
 While a run is active, `fetched` counts the source items read so far, not the listing's
-total. See [History import execution](architecture/history-import-execution.md)
+total. `ratings_imported` counts the movie and show ratings a run added; a title the
+profile had already rated keeps its rating (see [Ratings](architecture/history-import-execution.md#ratings)). See [History import execution](architecture/history-import-execution.md)
 for the persistence and cancellation boundaries. Run monitor errors and warnings use safe summaries; stored source
 credentials are never returned. The explicit Plex login exchange returns its newly
 issued token so the administrator can assign it to a source.
@@ -3554,17 +3577,14 @@ uncertain persistence before another explicit submission.
 debounce_seconds is the window in which autoscan drops repeat reports of a path.
 A report is dropped only when the same reported path in the same library was
 claimed within the window and still looks as it did at that claim: still missing,
-or a regular file with the same size, modification time and, on Unix, inode. A
-deleted file, or one whose size, modification time or inode changed, queues a
-scan. A rewrite that keeps the size and inode within the filesystem's timestamp
-resolution, or that a network mount's attribute cache hides, can still be
-dropped, as can a same-size, same-time replacement on filesystems that derive
-inode numbers from the path. Reports of existing directories are never dropped.
-Repeats do not extend the window, and 0 disables it. Claims live in Redis and
-are shared by all nodes; on mounts where each node assigns its own inode numbers
-(some FUSE and SMB setups), a repeat handled by a different node does not match
-and scans again. Without Redis, or when a Redis call fails, every report is
-processed.
+or a regular file with the same size and the same modification time to the
+microsecond. A deleted file, or one whose size or modification time changed,
+queues a scan. A same-size replacement that keeps the modification time is
+dropped too, as is a rewrite that keeps the size and the modification time
+within the microsecond, or that a network mount's attribute cache hides.
+Reports of existing directories are never dropped. Repeats do not extend the
+window, and 0 disables it. Claims live in Redis and are shared by all nodes.
+Without Redis, or when a Redis call fails, every report is processed.
 
 The web enable switch and advanced form capture body and authority, disable retry
 and authentication replay, and invalidate the canonical reader only for the active
@@ -4012,7 +4032,7 @@ identifies the acting administrator. Actor filters use
 | `user.login_sessions_revoked` | `deleteAdminUserLoginSessions` | `revoked_login_sessions` count; recorded when the call ended any login session or Audiobookshelf, Jellyfin-compatible or device sign-in |
 | `api_key.created`, `api_key.updated`, `api_key.deleted` | `createAdminAPIKey`, `updateAdminAPIKeyTier`, `deleteAdminAPIKey`, `createPersonalAPIKey`, `revokePersonalAPIKey` | `user_id` (owner), `label`, `rate_tier`, `scopes` (an empty list is an unscoped key with its owner's full access) |
 | `profile.created`, `profile.updated`, `profile.deleted` | `createProfile`, `updateProfile`, `deleteProfile` | `name`, `is_child`, `is_primary`, `max_content_rating`, `max_advisory_age`, `require_advisory_age`, `library_restrictions_enabled`, `allowed_library_ids`, `max_playback_quality`, `pin` |
-| `profile.updated` | `allowTitle`, `disallowTitle`, `allowCollection`, `disallowCollection`, `allowCollectionTitles`; target is the profile the allowance is for | `allowed_title` or `allowed_collection` (the item or collection ID, after when allowed, before when removed); `allowed_titles_added` count for a copy |
+| `profile.updated` | `allowTitle`, `disallowTitle`, `allowCollection`, `disallowCollection`, `allowServerCollection`, `disallowServerCollection`, `allowCollectionTitles`; target is the profile the allowance is for | `allowed_title`, `allowed_collection`, or `allowed_server_collection` (the item or collection ID, after when allowed, before when removed); `allowed_titles_added` count for a copy |
 | `direct_connection.enrolled` | `enrollDirectConnectionDevice`; target is the device ID; recorded for the first enrollment of a node key for a device (a key replacement included), not for a renewal of the same key | `device_id`, `node_key` (after); never the signaling ticket |
 
 `changes` lists changed allowlisted fields. `before` and `after` are optional

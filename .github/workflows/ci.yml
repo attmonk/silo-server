@@ -40,6 +40,6 @@ jobs:
       actions: write
       contents: read
     # attmonk fork: pinned to the synced upstream commit; bump on each upstream sync.
-    uses: Silo-Server/silo-server/.github/workflows/trusted-linux-ci.yml@66459f947b6014f6ceb6e5bc165fabef9d6bc3fa
+    uses: Silo-Server/silo-server/.github/workflows/trusted-linux-ci.yml@7d7e0b0ce87492549db97a7d49523144c6320244
     with:
       self_hosted: false
