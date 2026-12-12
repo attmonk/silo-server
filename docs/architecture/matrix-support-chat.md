@@ -119,15 +119,38 @@ queued work even if the same profile is selected again.
 
 The client renders original text messages from the canonical encrypted room;
 message edits are not displayed. It verifies full room privacy and membership,
-refuses plaintext room sends, and limits
-outbound device messages to the linked user and configured bot. Sending requires
-a verified local device and a verified bot cross-signing identity. Verification
-advertises SAS only. The browser never marks a device trusted merely because it appeared in a room. Restoring
-history reads existing secret storage and key backup; it does not reset an
-account's cross-signing keys or create a new backup.
+refuses plaintext room sends, and limits outbound device messages to the linked
+user and configured bot. Sending requires a verified local device and a verified
+bot cross-signing identity. Verification advertises SAS only. The browser never
+marks a device trusted merely because it appeared in a room. Restoring history
+reads existing secret storage and key backup; it does not reset an account's
+cross-signing keys or create a new backup.
 
 The standalone Element client keeps its own device and recovery flow. Actual
 Element/Silo interoperability, account and device provisioning, independent
 trust enrollment, and bot cross-signing remain staging gates. Local fixtures
 cover identity exchange, profile changes, persistent encryption keys and room
 rejection; they do not establish production readiness.
+
+## Bot identity enrollment
+
+Signing the worker device proves that it belongs to the bot identity. It does
+not prove that the user has verified that identity. Own-device SAS verifies the
+user's browser device, not the bot. The bot's master identity must also become
+verified through a supported interactive exchange.
+
+[Element Web 1.12.36](https://github.com/element-hq/element-web/blob/v1.12.36/apps/web/src/components/views/right_panel/EncryptionPanel.tsx#L117)
+initiates verification in the DM and requires SAS or QR participation. Its manual device dialog signs the account's own
+devices; it provides no fingerprint-only flow for signing another user. The
+worker's pinned Node crypto SDK 0.7.0 has no SAS responder. A proposed staging companion uses a
+separate verified Element device on the dedicated SupportBot account. It can
+cross-sign the worker device after an independent fingerprint comparison and
+participate in human-confirmed SAS with approved users in the canonical room.
+
+That companion can access support conversations and belongs to the trusted
+chat boundary. Stock Element does not enforce Silo admission, so operators must
+check the current authorized binding before staging enrollment; no automatic
+invitation acceptance or verification confirmation is allowed. This is not an
+unattended production enrollment flow. Public use still needs a compatible
+responder and independently confirmed trust workflow, with no weakening of the
+browser gate. No live companion or delivery is enabled by this design.
