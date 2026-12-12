@@ -154,3 +154,9 @@ invitation acceptance or verification confirmation is allowed. This is not an
 unattended production enrollment flow. Public use still needs a compatible
 responder and independently confirmed trust workflow, with no weakening of the
 browser gate. No live companion or delivery is enabled by this design.
+
+The offline interoperability proof exercises native worker signatures against
+the browser's real Rust crypto checks. It verifies both the device-to-bot and
+bot-to-user trust requirements. It injects the final user signature as fixture
+state; it does not perform SAS, live sync or history recovery. Passing that
+proof does not complete interactive enrollment or real cross-client staging.
