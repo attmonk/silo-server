@@ -394,7 +394,7 @@ func TestLivePlaybackInfoBrowserGetsHLSRelay(t *testing.T) {
 
 	rec = serveLiveMedia(t, env.router, http.MethodGet, src.TranscodingURL)
 	if rec.Code != http.StatusOK || rec.Header().Get("Content-Type") != "application/vnd.apple.mpegurl" ||
-		rec.Header().Get("Cache-Control") != "no-store" || rec.Header().Get("Content-Encoding") != "" {
+		rec.Header().Get("Cache-Control") != "private, no-store" || rec.Header().Get("Content-Encoding") != "" {
 		t.Fatalf("playlist = %d %v %s", rec.Code, rec.Header(), rec.Body.String())
 	}
 	assertNoProviderURL(t, p, "playlist", rec.Body.String())
