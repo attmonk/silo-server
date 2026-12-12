@@ -129,6 +129,7 @@ const AdminUsers = lazyWithExtraMessages(() => import("@/pages/AdminUsers"));
 const AdminRequests = lazyWithExtraMessages(() => import("@/pages/AdminRequests"));
 const AdminIssues = lazyWithExtraMessages(() => import("@/pages/AdminIssues"));
 const Issues = lazyWithExtraMessages(() => import("@/pages/Issues"));
+const SupportChat = lazyWithExtraMessages(() => import("@/pages/SupportChat"));
 const IssueDetail = lazyWithExtraMessages(() => import("@/pages/IssueDetail"));
 const AdminDevices = lazyWithExtraMessages(() => import("@/pages/AdminDevices"));
 const AdminLibraries = lazyWithExtraMessages(() => import("@/pages/AdminLibraries"));
@@ -869,6 +870,7 @@ function AppRoutes() {
                             path="/recommendations/section/:kind/:key"
                             element={<RecommendationsSection />}
                           />
+                          <Route path="/support" element={<SupportChat />} />
                           <Route path="/calendar" element={<Calendar />} />
                           <Route path="/notifications" element={<Notifications />} />
                           <Route

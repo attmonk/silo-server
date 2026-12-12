@@ -6,6 +6,7 @@ import { randomUUID } from "../lib/uuid";
 import { appLanguage } from "../lib/appLocale";
 import { problemId } from "./v2/problemId";
 import { API_READ_TIMEOUT_MS, startRequestDeadline } from "./requestDeadline";
+import { forgetSupportChat } from "@/support/storage";
 
 type ProfileUnverifiedListener = () => void;
 let profileUnverifiedListener: ProfileUnverifiedListener | null = null;
@@ -103,7 +104,10 @@ let pendingRefresh: {
 let sessionRestore: Promise<boolean> | null = null;
 
 export function setAccessToken(token: string | null) {
-  if (accessToken !== token) authContextVersion += 1;
+  if (accessToken !== token) {
+    if (accessToken !== null || token === null) forgetSupportChat();
+    authContextVersion += 1;
+  }
   accessToken = token;
 }
 
@@ -135,6 +139,7 @@ function getProfileId(): string | null {
 }
 
 export function setProfileId(id: string | null) {
+  if (getProfileId() !== id) forgetSupportChat();
   if (id) {
     storage.set(storage.KEYS.PROFILE_ID, id);
   } else {

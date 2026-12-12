@@ -105,3 +105,28 @@ credential carry creates the replay ledger before startup applies the matching
 idempotent migration. The configuration and service credentials remain paired with
 the live server's approved endpoints. Conversation retention and encrypted
 device recovery belong to Matrix and the isolated agent deployment.
+
+## Browser client
+
+The Support route loads the Matrix SDK and Rust crypto only when opened. Native
+OAuth2 authorization uses PKCE and a single-use, ten-minute state bound to the
+current Silo login session, origin and profile. Only a limited Matrix OpenID
+proof reaches Silo. Matrix access and refresh tokens remain in tab session
+storage; the encryption database has a random storage key kept with that tab's
+credentials. An exclusive browser lock prevents concurrent use of a device
+store. Account/profile changes discard credentials, stop sync and invalidate
+queued work even if the same profile is selected again.
+
+The client renders text messages from the canonical encrypted room. It verifies
+full room privacy and membership, refuses plaintext room sends, and limits
+outbound device messages to the linked user and configured bot. Sending requires
+a verified local device and a verified bot cross-signing identity. The browser
+never marks a device trusted merely because it appeared in a room. Restoring
+history reads existing secret storage and key backup; it does not reset an
+account's cross-signing keys or create a new backup.
+
+The standalone Element client keeps its own device and recovery flow. Actual
+Element/Silo interoperability, account and device provisioning, independent
+trust enrollment, and bot cross-signing remain staging gates. Local fixtures
+cover identity exchange, profile changes, persistent encryption keys and room
+rejection; they do not establish production readiness.
