@@ -88220,6 +88220,222 @@
       "value": "Underteksten er opdateret"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Nøgle fra worker til Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Konto til supportbot"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Brug en dedikeret Matrix-konto på denne server."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Disse indstillinger er blevet ændret i en anden session. Genindlæs, før du gemmer."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Forbindelse"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Nøgle kopieret"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Kopiér nøgle"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Kunne ikke kopiere nøglen. Markér og kopiér den manuelt."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Legitimationsoplysninger til worker"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Forbind din Matrix-server og supportagent."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "Element-URL"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "Den HTTPS-oprindelse, som brugerne åbner for selvstændig chat."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Aktivér supportchat"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Aktivér, når workeren og de krypterede enheder er forbundet og verificeret."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Gem dine genererede nøgler"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Opbevar disse nøgler sikkert til worker-forbindelsen. De vises ikke igen."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "URL til Matrix-homeserver"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "HTTPS-oprindelsen for din Matrix-server, uden sti."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Hvis du ændrer Matrix-serveren, botkontoen eller worker-URL’en, fjernes eksisterende chatlinks, og der kræves ny tilmelding."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Lad feltet stå tomt for at beholde en gemt nøgle. En manglende nøgle genereres, når du gemmer. Brug en forskellig nøgle til hver retning."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Jeg har gemt disse nøgler"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Kunne ikke indlæse indstillingerne for supportchat."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Åbn Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Genindlæs indstillinger"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Kunne ikke bekræfte, at der blev gemt. Genindlæs indstillingerne, før du prøver igen."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Indstillingerne for supportchat er gemt."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Matrix-servernavn"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Delen efter kolonet i dine Matrix-bruger-id’er."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix og agent-workeren kører som separate tjenester. Deres fælles forbindelsesindstillinger administreres her."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Nøgle gemt"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Supportchat"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Verificering af krypterede enheder"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Verificer din browser med Element, og verificer supportbotten i den private samtale. En signeret botenhed alene verificerer ikke botkontoen."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "URL til supportworker"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "HTTPS-oprindelsen for den supportworker, der er forbundet til din agent."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Nøgle fra Silo til worker"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

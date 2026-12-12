@@ -45,6 +45,7 @@ type SupportChatRoomAuthorization struct {
 type SupportChatRoomAuthorizationOutput struct{ Body SupportChatRoomAuthorization }
 
 func registerSupportChatService(reg *Registry) {
+	registerSupportChatWorkerConfiguration(reg)
 	serviceOp := func(path, id, summary string) Operation {
 		op := Operation{Operation: humaOp(http.MethodPost, Prefix+"/support-chat"+path, id, "support-chat", summary), Class: ClassPublic, ServiceBacked: true, RetrySafety: RetrySafetyNaturalIdempotent}
 		op.MaxBodyBytes = 4096
@@ -80,5 +81,36 @@ func registerSupportChatService(reg *Registry) {
 			return nil, supportChatProblem(err)
 		}
 		return nil, nil
+	})
+}
+
+type SupportChatWorkerConfigurationInput struct {
+	ServiceKey string `header:"X-Silo-Support-Key" doc:"Dedicated worker credential; ordinary Silo logins do not substitute for it"`
+}
+
+type SupportChatWorkerConfiguration struct {
+	Enabled       bool   `json:"enabled"`
+	Revision      string `json:"revision,omitempty" format:"uuid"`
+	HomeserverURL string `json:"homeserver_url,omitempty" format:"uri"`
+	ServerName    string `json:"server_name,omitempty"`
+	BotUserID     string `json:"bot_user_id,omitempty"`
+	ElementURL    string `json:"element_url,omitempty" format:"uri"`
+}
+
+type SupportChatWorkerConfigurationOutput struct {
+	Body SupportChatWorkerConfiguration
+}
+
+func registerSupportChatWorkerConfiguration(reg *Registry) {
+	op := Operation{Operation: humaOp(http.MethodGet, Prefix+"/support-chat/worker-configuration", "getSupportChatWorkerConfiguration", "support-chat", "Authenticate the dedicated support worker and read the current administrator-approved public Matrix identity. Configured fields remain present while disabled so offline enrollment can be prepared; enabled=false forbids runtime processing. Recheck before processing and hold on revision or identity changes. No credentials are returned. Never cache this response."), Class: ClassPublic, ServiceBacked: true}
+	Register(reg, op, func(ctx context.Context, in *SupportChatWorkerConfigurationInput) (*SupportChatWorkerConfigurationOutput, error) {
+		if reg.deps.MatrixSupport == nil {
+			return nil, unavailable("Matrix support chat")
+		}
+		config, err := reg.deps.MatrixSupport.WorkerConfiguration(ctx, in.ServiceKey)
+		if err != nil {
+			return nil, supportChatProblem(err)
+		}
+		return &SupportChatWorkerConfigurationOutput{Body: SupportChatWorkerConfiguration{Enabled: config.Enabled, Revision: config.Revision, HomeserverURL: config.HomeserverURL, ServerName: config.ServerName, BotUserID: config.BotUserID, ElementURL: config.ElementURL}}, nil
 	})
 }

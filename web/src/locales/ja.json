@@ -80853,6 +80853,222 @@
       "value": "字幕を更新しました"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "ワーカーからSiloへのキー"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "サポートボットのアカウント"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "このサーバー上の専用のMatrixアカウントを使用してください。"
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "これらの設定は別のセッションで変更されました。保存する前に再読み込みしてください。"
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "接続"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "キーをコピーしました"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "キーをコピー"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "キーをコピーできませんでした。選択して手動でコピーしてください。"
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "ワーカーの認証情報"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Matrixサーバーとサポートエージェントを接続します。"
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "ElementのURL"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "ユーザーがスタンドアロンのチャットを開くHTTPSオリジンです。"
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "サポートチャットを有効にする"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "ワーカーと暗号化されたデバイスを接続して検証してから有効にしてください。"
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "生成されたキーを保存してください"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "ワーカーの接続用に、これらのキーを安全に保管してください。再度表示されることはありません。"
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "MatrixホームサーバーのURL"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "MatrixサーバーのHTTPSオリジンです（パスは含めません）。"
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Matrixサーバー、ボットのアカウント、またはワーカーのURLを変更すると、既存のチャットのリンクが削除され、再登録が必要になります。"
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "保存済みのキーを維持するには空欄のままにしてください。未設定のキーは保存時に生成されます。方向ごとに異なるキーを使用してください。"
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "キーを保存しました"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "サポートチャットの設定を読み込めませんでした。"
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Elementを開く"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "設定を再読み込み"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "保存を確認できませんでした。もう一度お試しになる前に、設定を再読み込みしてください。"
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "サポートチャットの設定を保存しました。"
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Matrixサーバー名"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "MatrixユーザーIDのコロンより後の部分です。"
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrixとエージェントのワーカーは別々のサービスとして動作します。共通の接続設定はここで管理します。"
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "キー保存済み"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "サポートチャット"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "暗号化デバイスの検証"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Elementでブラウザーを検証し、プライベートな会話でサポートボットを検証してください。ボットのデバイスが署名済みであるだけでは、ボットのアカウントは検証されません。"
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "サポートワーカーのURL"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "エージェントに接続されたサポートワーカーのHTTPSオリジンです。"
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Siloからワーカーへのキー"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

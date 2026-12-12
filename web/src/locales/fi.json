@@ -88364,6 +88364,222 @@
       "value": "Tekstitys päivitetty"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Workerin avain Silolle"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Tukibotin tili"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Käytä erillistä Matrix-tiliä tällä palvelimella."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Näitä asetuksia muutettiin toisessa istunnossa. Lataa ne uudelleen ennen tallentamista."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Yhteys"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Avain kopioitu"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Kopioi avain"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Avaimen kopiointi epäonnistui. Valitse ja kopioi se itse."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Workerin tunnistetiedot"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Yhdistä Matrix-palvelimesi ja tukiagenttisi."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "Elementin URL-osoite"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "HTTPS-alkuperä, jonka käyttäjät avaavat erillistä chattia varten."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Ota tukichat käyttöön"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Ota käyttöön, kun worker ja salatut laitteet on yhdistetty ja vahvistettu."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Tallenna luodut avaimet"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Säilytä nämä avaimet turvallisesti workerin yhteyttä varten. Niitä ei näytetä uudelleen."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "Matrix-kotipalvelimen URL-osoite"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Matrix-palvelimesi HTTPS-alkuperä ilman polkua."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Matrix-palvelimen, tukibotin tilin tai workerin URL-osoitteen vaihtaminen poistaa nykyiset chat-linkit ja edellyttää uutta rekisteröintiä."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Jätä tyhjäksi, jos haluat säilyttää tallennetun avaimen. Puuttuva avain luodaan tallennettaessa. Käytä eri avainta kumpaankin suuntaan."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Tallensin nämä avaimet"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Tukichatin asetusten lataaminen epäonnistui."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Avaa Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Lataa asetukset uudelleen"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Tallennusta ei voitu vahvistaa. Lataa asetukset uudelleen ennen uutta yritystä."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Tukichatin asetukset tallennettu."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Matrix-palvelimen nimi"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Matrix-käyttäjätunnustesi kaksoispisteen jälkeinen osa."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix ja agentin worker toimivat erillisinä palveluina. Niiden yhteisiä yhteysasetuksia hallitaan täällä."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Avain tallennettu"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Tukichat"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Salatun laitteen vahvistus"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Vahvista selaimesi Elementillä ja vahvista tukibotti yksityisessä keskustelussa. Pelkkä allekirjoitettu bottilaite ei vahvista bottitiliä."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "Tukipalvelun workerin URL-osoite"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Agenttiisi yhdistetyn tukipalvelun workerin HTTPS-alkuperä."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Silon avain workerille"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

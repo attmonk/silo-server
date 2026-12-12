@@ -96004,6 +96004,222 @@
       "value": "Legenda atualizada"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Chave do worker para o Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Conta do bot de suporte"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Use uma conta Matrix dedicada neste servidor."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Estas configurações foram alteradas em outra sessão. Recarregue antes de salvar."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Conexão"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Chave copiada"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Copiar chave"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Não foi possível copiar a chave. Selecione e copie manualmente."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Credenciais do worker"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Conecte seu servidor Matrix e o agente de suporte."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "URL do Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "A origem HTTPS que os usuários abrem para o chat independente."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Ativar chat de suporte"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Ative depois que o worker e os dispositivos criptografados estiverem conectados e verificados."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Salve as chaves geradas"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Guarde estas chaves com segurança para a conexão do worker. Elas não serão mostradas novamente."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "URL do homeserver Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "A origem HTTPS do seu servidor Matrix, sem caminho."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Alterar o servidor Matrix, a conta do bot ou a URL do worker remove os vínculos de chat existentes e exige um novo registro."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Deixe em branco para manter uma chave salva. Uma chave ausente é gerada quando você salva. Use uma chave diferente para cada direção."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Salvei estas chaves"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Não foi possível carregar as configurações do chat de suporte."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Abrir o Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Recarregar configurações"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Não foi possível confirmar o salvamento. Recarregue as configurações antes de tentar novamente."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Configurações do chat de suporte salvas."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Nome do servidor Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "A parte após os dois-pontos nos IDs de usuário do Matrix."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "O Matrix e o worker do agente são executados como serviços separados. As configurações de conexão compartilhadas entre eles são gerenciadas aqui."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Chave armazenada"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Chat de suporte"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Verificação de dispositivos criptografados"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Verifique seu navegador com o Element e verifique o bot de suporte na conversa privada. Um dispositivo do bot assinado, por si só, não verifica a conta do bot."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "URL do worker de suporte"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "A origem HTTPS do worker de suporte conectado ao seu agente."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Chave do Silo para o worker"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

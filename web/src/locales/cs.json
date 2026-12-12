@@ -104012,6 +104012,222 @@
       "value": "Titulky aktualizovány"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Klíč worker → Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Účet bota podpory"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Použijte vyhrazený účet Matrix na tomto serveru."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Tato nastavení se změnila v jiné relaci. Před uložením je načtěte znovu."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Připojení"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Klíč zkopírován"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Kopírovat klíč"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Klíč se nepodařilo zkopírovat. Vyberte ho a zkopírujte ručně."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Přihlašovací údaje workeru"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Připojte svůj server Matrix a agenta podpory."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "URL klienta Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "Adresa HTTPS, kterou uživatelé otevírají pro samostatný chat."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Zapnout chat podpory"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Zapněte až po připojení a ověření workeru a šifrovaných zařízení."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Uložte si vygenerované klíče"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Bezpečně si tyto klíče uložte pro připojení workeru. Znovu se už nezobrazí."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "URL domovského serveru Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Adresa HTTPS vašeho serveru Matrix, bez cesty."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Změna serveru Matrix, účtu bota nebo URL workeru odstraní stávající propojení chatu a vyžaduje novou registraci."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Ponecháte-li pole prázdné, uložený klíč zůstane zachován. Chybějící klíč se vygeneruje při uložení. Pro každý směr použijte jiný klíč."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Klíče mám uložené"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Nastavení chatu podpory se nepodařilo načíst."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Otevřít Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Znovu načíst nastavení"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Uložení se nepodařilo potvrdit. Před dalším pokusem nastavení znovu načtěte."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Nastavení chatu podpory bylo uloženo."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Název serveru Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Část za dvojtečkou ve vašich ID uživatelů Matrix."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix a worker agenta běží jako samostatné služby. Jejich sdílené nastavení připojení se spravuje zde."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Klíč uložen"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Chat podpory"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Ověření šifrovaných zařízení"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Ověřte svůj prohlížeč v aplikaci Element a ověřte bota podpory v soukromé konverzaci. Samotné podepsané zařízení bota účet bota neověřuje."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "URL workeru podpory"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Adresa HTTPS workeru podpory připojeného k vašemu agentovi."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Klíč Silo → worker"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

@@ -81341,6 +81341,222 @@
       "value": "자막을 업데이트했어요"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "워커 → Silo 키"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "지원 봇 계정"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "이 서버의 전용 Matrix 계정을 사용하세요."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "다른 세션에서 이 설정이 변경됐어요. 저장하기 전에 새로고침하세요."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "연결"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "키 복사됨"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "키 복사"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "키를 복사할 수 없어요. 직접 선택해서 복사하세요."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "워커 자격 증명"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Matrix 서버와 지원 에이전트를 연결하세요."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "Element URL"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "사용자가 독립형 채팅을 열 때 사용하는 HTTPS 오리진이에요."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "지원 채팅 사용"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "워커와 암호화된 기기를 연결하고 인증한 후에 사용하세요."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "생성된 키를 저장하세요"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "워커 연결에 사용할 이 키를 안전하게 보관하세요. 다시 표시되지 않아요."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "Matrix 홈서버 URL"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "경로를 제외한 Matrix 서버의 HTTPS 오리진이에요."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Matrix 서버, 봇 계정 또는 워커 URL을 변경하면 기존 채팅 연결이 제거되고 다시 등록해야 해요."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "저장된 키를 유지하려면 비워 두세요. 키가 없으면 저장할 때 생성돼요. 방향마다 다른 키를 사용하세요."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "키를 저장했어요"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "지원 채팅 설정을 불러올 수 없어요."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Element 열기"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "설정 새로고침"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "저장 여부를 확인할 수 없어요. 다시 시도하기 전에 설정을 새로고침하세요."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "지원 채팅 설정을 저장했어요."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Matrix 서버 이름"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Matrix 사용자 ID에서 콜론 뒤의 부분이에요."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix와 에이전트 워커는 별도 서비스로 실행돼요. 공유 연결 설정은 여기에서 관리해요."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "키 저장됨"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "지원 채팅"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "암호화된 기기 인증"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Element에서 브라우저를 인증하고, 비공개 대화에서 지원 봇을 인증하세요. 봇 기기가 서명됐다고 해서 봇 계정이 인증되는 것은 아니에요."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "지원 워커 URL"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "에이전트에 연결된 지원 워커의 HTTPS 오리진이에요."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Silo → 워커 키"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

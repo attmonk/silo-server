@@ -116990,6 +116990,222 @@
       "value": "تم تحديث الترجمة"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "مفتاح العامل إلى Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "حساب روبوت الدعم"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "استخدم حساب Matrix مخصصًا على هذا الخادم."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "تغيّرت هذه الإعدادات في جلسة أخرى. أعد التحميل قبل الحفظ."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "الاتصال"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "تم نسخ المفتاح"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "نسخ المفتاح"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر نسخ المفتاح. حدّده وانسخه يدويًا."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "بيانات اعتماد العامل"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "اربط خادم Matrix ووكيل الدعم."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "عنوان URL لـ Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "أصل HTTPS الذي يفتحه المستخدمون للدردشة المستقلة."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "تفعيل دردشة الدعم"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "فعّلها بعد ربط العامل والأجهزة المشفرة والتحقق منها."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "احفظ المفاتيح المُنشأة"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "خزّن هذه المفاتيح بأمان لاتصال العامل. لن تُعرض مرة أخرى."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "عنوان URL لخادم Matrix الرئيسي"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "أصل HTTPS لخادم Matrix، بدون مسار."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "يؤدي تغيير خادم Matrix أو حساب الروبوت أو عنوان URL للعامل إلى إزالة روابط الدردشة الحالية ويتطلب تسجيلًا جديدًا."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "اترك الحقل فارغًا للاحتفاظ بمفتاح محفوظ. يُنشأ المفتاح المفقود عند الحفظ. استخدم مفتاحًا مختلفًا لكل اتجاه."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "حفظتُ هذه المفاتيح"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل إعدادات دردشة الدعم."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "فتح Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "إعادة تحميل الإعدادات"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تأكيد الحفظ. أعد تحميل الإعدادات قبل المحاولة مرة أخرى."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "تم حفظ إعدادات دردشة الدعم."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "اسم خادم Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "الجزء الذي يلي النقطتين في معرّفات مستخدمي Matrix."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "يعمل Matrix وعامل الوكيل كخدمتين منفصلتين. تُدار إعدادات الاتصال المشتركة بينهما هنا."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "المفتاح مخزّن"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "دردشة الدعم"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "التحقق من الأجهزة المشفرة"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "تحقّق من متصفحك باستخدام Element، وتحقّق من روبوت الدعم في المحادثة الخاصة. لا يكفي جهاز روبوت موقّع وحده للتحقق من حساب الروبوت."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "عنوان URL لعامل الدعم"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "أصل HTTPS لعامل الدعم المتصل بوكيلك."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "مفتاح Silo إلى العامل"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

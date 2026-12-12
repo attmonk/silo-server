@@ -80697,6 +80697,222 @@
       "value": "Subtitel diperbarui"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Kunci worker ke Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Akun bot dukungan"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Gunakan akun Matrix khusus di server ini."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Pengaturan ini diubah di sesi lain. Muat ulang sebelum menyimpan."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Koneksi"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Kunci disalin"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Salin kunci"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Tidak dapat menyalin kunci. Pilih dan salin kunci secara manual."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Kredensial worker"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Hubungkan server Matrix dan agen dukungan Anda."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "URL Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "Origin HTTPS yang dibuka pengguna untuk chat mandiri."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Aktifkan chat dukungan"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Aktifkan setelah worker dan perangkat terenkripsi terhubung dan diverifikasi."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Simpan kunci yang dibuat"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Simpan kunci ini dengan aman untuk koneksi worker. Kunci ini tidak akan ditampilkan lagi."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "URL homeserver Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Origin HTTPS server Matrix Anda, tanpa path."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Mengubah server Matrix, akun bot, atau URL worker akan menghapus tautan chat yang ada dan memerlukan pendaftaran ulang."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Biarkan kosong untuk mempertahankan kunci yang tersimpan. Kunci yang belum ada akan dibuat saat Anda menyimpan. Gunakan kunci yang berbeda untuk setiap arah."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Saya sudah menyimpan kunci ini"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Tidak dapat memuat pengaturan chat dukungan."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Buka Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Muat ulang pengaturan"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Tidak dapat mengonfirmasi penyimpanan. Muat ulang pengaturan sebelum mencoba lagi."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Pengaturan chat dukungan disimpan."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Nama server Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Bagian setelah titik dua dalam ID pengguna Matrix Anda."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix dan worker agen berjalan sebagai layanan terpisah. Pengaturan koneksi bersama keduanya dikelola di sini."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Kunci tersimpan"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Chat dukungan"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Verifikasi perangkat terenkripsi"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Verifikasi browser Anda dengan Element dan verifikasi bot dukungan di percakapan pribadi. Perangkat bot yang ditandatangani saja tidak memverifikasi akun bot."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "URL worker dukungan"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Origin HTTPS worker dukungan yang terhubung ke agen Anda."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Kunci Silo ke worker"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

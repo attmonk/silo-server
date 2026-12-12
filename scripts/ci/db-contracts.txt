@@ -2127,3 +2127,5 @@
 ./internal/metadata TestLocalArtworkReplayAfterDrainDB
 ./internal/metadata TestExplicitRereadStartsFreshCopyDB
 ./internal/worker TestHeartbeatWritesBuildRevisionDB
+# Admin setup preserves service secrets and rejects stale configuration saves.
+./internal/apiv2 TestSupportChatAdminSetupAndWorkerConfigurationDB

@@ -88616,6 +88616,222 @@
       "value": "Đã cập nhật phụ đề"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Khóa từ worker đến Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Tài khoản bot hỗ trợ"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Dùng một tài khoản Matrix riêng trên máy chủ này."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Các cài đặt này đã thay đổi trong một phiên khác. Tải lại trước khi lưu."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Kết nối"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Đã sao chép khóa"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Sao chép khóa"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Không thể sao chép khóa. Chọn và sao chép thủ công."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Thông tin xác thực worker"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Kết nối máy chủ Matrix và tác nhân hỗ trợ của bạn."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "URL Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "Địa chỉ gốc HTTPS mà người dùng mở để trò chuyện trong ứng dụng độc lập."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Bật trò chuyện hỗ trợ"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Bật sau khi đã kết nối và xác minh worker cùng các thiết bị mã hóa."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Lưu các khóa đã tạo"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Lưu trữ an toàn các khóa này cho kết nối worker. Các khóa sẽ không hiển thị lại."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "URL homeserver Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Địa chỉ gốc HTTPS của máy chủ Matrix của bạn, không kèm đường dẫn."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Việc thay đổi máy chủ Matrix, tài khoản bot hoặc URL worker sẽ gỡ các liên kết trò chuyện hiện có và cần đăng ký lại."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Để trống để giữ khóa đã lưu. Khóa còn thiếu sẽ được tạo khi bạn lưu. Dùng một khóa khác nhau cho mỗi chiều."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Tôi đã lưu các khóa này"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Không thể tải cài đặt trò chuyện hỗ trợ."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Mở Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Tải lại cài đặt"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Không thể xác nhận việc lưu. Tải lại cài đặt trước khi thử lại."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Đã lưu cài đặt trò chuyện hỗ trợ."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Tên máy chủ Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Phần sau dấu hai chấm trong ID người dùng Matrix của bạn."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix và worker tác nhân chạy dưới dạng các dịch vụ riêng. Cài đặt kết nối dùng chung của chúng được quản lý tại đây."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Đã lưu trữ khóa"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Trò chuyện hỗ trợ"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Xác minh thiết bị mã hóa"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Xác minh trình duyệt của bạn bằng Element và xác minh bot hỗ trợ trong cuộc trò chuyện riêng tư. Chỉ riêng thiết bị bot đã ký không xác minh được tài khoản bot."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "URL worker hỗ trợ"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Địa chỉ gốc HTTPS của worker hỗ trợ được kết nối với tác nhân của bạn."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Khóa từ Silo đến worker"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

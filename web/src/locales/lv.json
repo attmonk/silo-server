@@ -97257,6 +97257,222 @@
       "value": "Subtitri atjaunināti"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Atslēga no darba procesa uz Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Atbalsta robota konts"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Izmantojiet atsevišķu Matrix kontu šajā serverī."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Šie iestatījumi tika mainīti citā sesijā. Pirms saglabāšanas ielādējiet tos vēlreiz."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Savienojums"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Atslēga nokopēta"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Kopēt atslēgu"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Neizdevās nokopēt atslēgu. Atlasiet un nokopējiet to manuāli."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Darba procesa akreditācijas dati"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Pievienojiet savu Matrix serveri un atbalsta aģentu."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "Element URL"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "HTTPS izcelsme, ko lietotāji atver atsevišķai tērzēšanai."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Iespējot atbalsta tērzēšanu"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Iespējojiet pēc tam, kad ir izveidots savienojums ar darba procesu un šifrētajām ierīcēm un veikta to verifikācija."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Saglabājiet ģenerētās atslēgas"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Droši saglabājiet šīs atslēgas savienojumam ar darba procesu. Tās vairs netiks rādītas."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "Matrix mājas servera URL"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Jūsu Matrix servera HTTPS izcelsme bez ceļa."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Mainot Matrix serveri, robota kontu vai darba procesa URL, esošās tērzēšanas saites tiek noņemtas un ir nepieciešama jauna reģistrācija."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Atstājiet tukšu, lai paturētu saglabāto atslēgu. Trūkstošā atslēga tiek ģenerēta saglabāšanas laikā. Katram virzienam izmantojiet citu atslēgu."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Es saglabāju šīs atslēgas"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Neizdevās ielādēt atbalsta tērzēšanas iestatījumus."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Atvērt Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Ielādēt iestatījumus vēlreiz"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Neizdevās apstiprināt saglabāšanu. Pirms atkārtota mēģinājuma ielādējiet iestatījumus vēlreiz."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Atbalsta tērzēšanas iestatījumi saglabāti."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Matrix servera nosaukums"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Daļa pēc kola jūsu Matrix lietotāju ID."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix un aģenta darba process darbojas kā atsevišķi pakalpojumi. To kopīgie savienojuma iestatījumi tiek pārvaldīti šeit."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Atslēga saglabāta"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Atbalsta tērzēšana"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Šifrēto ierīču verifikācija"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Verificējiet savu pārlūkprogrammu ar Element un verificējiet atbalsta robotu privātajā sarunā. Ar parakstītu robota ierīci vien nepietiek, lai verificētu robota kontu."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "Atbalsta darba procesa URL"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Ar jūsu aģentu savienotā atbalsta darba procesa HTTPS izcelsme."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Atslēga no Silo uz darba procesu"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

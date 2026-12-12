@@ -92732,6 +92732,222 @@
       "value": "\u200F\u202ESubtitle updated\u202C"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EWorker-to-Silo key\u202C"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESupport bot account\u202C"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EUse a dedicated Matrix account on this server.\u202C"
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThese settings changed in another session. Reload before saving.\u202C"
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EConnection\u202C"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EKey copied\u202C"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ECopy key\u202C"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ECould not copy the key. Select and copy it manually.\u202C"
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EWorker credentials\u202C"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EConnect your Matrix server and support agent.\u202C"
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EElement URL\u202C"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThe HTTPS origin users open for standalone chat.\u202C"
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EEnable support chat\u202C"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EEnable after the worker and encrypted devices are connected and verified.\u202C"
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESave your generated keys\u202C"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EStore these keys securely for the worker connection. They will not be shown again.\u202C"
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EMatrix homeserver URL\u202C"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThe HTTPS origin of your Matrix server, without a path.\u202C"
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EChanging the Matrix server, bot account or worker URL removes existing chat links and requires new enrollment.\u202C"
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ELeave blank to keep a saved key. A missing key is generated when you save. Use a different key for each direction.\u202C"
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EI saved these keys\u202C"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ECould not load support chat settings.\u202C"
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EOpen Element\u202C"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EReload settings\u202C"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ECould not confirm the save. Reload the settings before trying again.\u202C"
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESupport chat settings saved.\u202C"
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EMatrix server name\u202C"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThe part after the colon in your Matrix user IDs.\u202C"
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EMatrix and the agent worker run as separate services. Their shared connection settings are managed here.\u202C"
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EKey stored\u202C"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESupport chat\u202C"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EEncrypted device verification\u202C"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EVerify your browser with Element and verify the support bot in the private conversation. A signed bot device alone does not verify the bot account.\u202C"
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESupport worker URL\u202C"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThe HTTPS origin of the support worker connected to your agent.\u202C"
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESilo-to-worker key\u202C"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

@@ -86,6 +86,25 @@ save. Reads expose presence flags. Changing the homeserver, Matrix server name,
 bot or worker origin creates a new configuration revision; rotating only service
 keys preserves room identity and immediately changes accepted credentials.
 
+Administrators configure these values in Settings → Support chat. The editor
+reads `GET /api/v2/admin/support-chat/configuration` and saves with `PUT` and
+the read's strong `If-Match` validator. The check and settings update share a
+transaction lock, so a second administrator cannot overwrite a newer save.
+Generated credentials stay in component memory until acknowledged; they never
+enter query caches. An uncertain save requires an explicit reload before retry.
+
+The worker reads `GET /api/v2/support-chat/worker-configuration` using
+`X-Silo-Support-Key`. Its uncached response includes enabled, revision,
+homeserver URL, Matrix server name, bot ID and Element URL. Configured identity
+fields remain available while disabled for enrollment preparation. The response
+contains no service keys, worker URL or Matrix credentials. The worker pins this
+public configuration during reviewed enrollment and requires a fresh enabled
+match before using its Matrix token, processing work or delivering a reply.
+Configuration loss or drift stops it; a changed identity requires reviewed
+enrollment rather than silently reusing an existing device store. Device tokens,
+private keys, private account policy and inference credentials remain local to
+the external worker deployment.
+
 The native v2 capability endpoint reports configuration availability, not worker
 health or launch readiness. Account operations use the normal profile and login
 gates; worker operations use the separate service credential. All user linking

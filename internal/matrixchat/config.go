@@ -7,12 +7,16 @@ import (
 	"crypto/subtle"
 	"encoding/json"
 	"errors"
+	"net"
 	"net/http"
+	"net/netip"
 	"net/url"
+	"strconv"
 	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
+	"golang.org/x/net/idna"
 )
 
 const ConfigKey = "support.matrix.config"
@@ -67,8 +71,8 @@ func (c Config) validate() error {
 		return nil
 	}
 	for _, origin := range []string{c.HomeserverURL, c.WorkerURL, c.ElementURL} {
-		u, err := url.Parse(origin)
-		if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil || origin != "https://"+u.Host {
+		canonical, err := canonicalOrigin(origin)
+		if err != nil || origin == "" || origin != canonical {
 			return ErrInvalidConfig
 		}
 	}
@@ -76,10 +80,55 @@ func (c Config) validate() error {
 	if err != nil || u.Host != c.ServerName || u.User != nil || u.Path != "" || u.RawQuery != "" || u.Fragment != "" || !validUserID(c.BotUserID, c.ServerName) {
 		return ErrInvalidConfig
 	}
-	if len(c.WorkerKey) < 32 || len(c.AdmissionKey) < 32 || c.WorkerKey == c.AdmissionKey {
+	if !validServiceKey(c.WorkerKey) || !validServiceKey(c.AdmissionKey) || c.WorkerKey == c.AdmissionKey {
 		return ErrInvalidConfig
 	}
 	return nil
+}
+
+func canonicalOrigin(value string) (string, error) {
+	if value == "" {
+		return "", nil
+	}
+	u, err := url.Parse(value)
+	if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil || u.Path != "" && u.Path != "/" || u.RawQuery != "" || u.ForceQuery || u.Fragment != "" || strings.Contains(value, "#") {
+		return "", ErrInvalidConfig
+	}
+	var host string
+	if address, parseErr := netip.ParseAddr(u.Hostname()); parseErr == nil {
+		host = address.String()
+		if address.Is6() {
+			host = "[" + host + "]"
+		}
+	} else {
+		host, err = idna.Lookup.ToASCII(u.Hostname())
+		if err != nil {
+			return "", ErrInvalidConfig
+		}
+		host = strings.ToLower(host)
+	}
+	if port := u.Port(); port != "" {
+		number, parseErr := strconv.Atoi(port)
+		if parseErr != nil || number < 1 || number > 65535 {
+			return "", ErrInvalidConfig
+		}
+		if number != 443 {
+			host = net.JoinHostPort(strings.Trim(host, "[]"), strconv.Itoa(number))
+		}
+	}
+	return "https://" + host, nil
+}
+
+func validServiceKey(value string) bool {
+	if len(value) < 32 || len(value) > 256 {
+		return false
+	}
+	for _, character := range value {
+		if character < '!' || character > '~' {
+			return false
+		}
+	}
+	return true
 }
 
 func validUserID(value, server string) bool {

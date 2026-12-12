@@ -95290,6 +95290,222 @@
       "value": "הכתובית עודכנה"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "מפתח מ-worker ל-Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "חשבון בוט התמיכה"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "יש להשתמש בחשבון Matrix ייעודי בשרת הזה."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "ההגדרות האלה שונו בסשן אחר. יש לרענן לפני השמירה."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "חיבור"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "המפתח הועתק"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "העתקת המפתח"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "לא ניתן היה להעתיק את המפתח. יש לבחור ולהעתיק אותו ידנית."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "פרטי הגישה של ה-worker"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "חיבור שרת ה-Matrix שלך וסוכן התמיכה."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "כתובת URL של Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "מקור ה-HTTPS שהמשתמשים פותחים לצ׳אט עצמאי."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "הפעלת צ׳אט התמיכה"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "יש להפעיל אחרי שה-worker והמכשירים המוצפנים מחוברים ומאומתים."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "יש לשמור את המפתחות שנוצרו"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "יש לאחסן את המפתחות האלה במקום מאובטח לחיבור ה-worker. הם לא יוצגו שוב."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "כתובת URL של שרת הבית ב-Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "מקור ה-HTTPS של שרת ה-Matrix שלך, בלי נתיב."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "שינוי של שרת ה-Matrix, של חשבון הבוט או של כתובת ה-URL של ה-worker מסיר את הקישורים הקיימים לצ׳אט ומחייב רישום מחדש."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "אפשר להשאיר ריק כדי לא לשנות מפתח שמור. מפתח חסר נוצר בזמן השמירה. יש להשתמש במפתח שונה לכל כיוון."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "שמרתי את המפתחות"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "לא ניתן היה לטעון את הגדרות צ׳אט התמיכה."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "פתיחת Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "רענון ההגדרות"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "לא ניתן היה לאשר את השמירה. יש לרענן את ההגדרות לפני ניסיון נוסף."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "הגדרות צ׳אט התמיכה נשמרו."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "שם השרת ב-Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "החלק שאחרי הנקודתיים במזהי המשתמשים שלך ב-Matrix."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "שרת Matrix וה-worker של הסוכן פועלים כשירותים נפרדים. הגדרות החיבור המשותפות שלהם מנוהלות כאן."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "המפתח מאוחסן"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "צ׳אט תמיכה"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "אימות מכשירים מוצפנים"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "יש לאמת את הדפדפן שלך באמצעות Element ולאמת את בוט התמיכה בשיחה הפרטית. מכשיר בוט חתום לבדו לא מאמת את חשבון הבוט."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "כתובת URL של ה-worker לתמיכה"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "מקור ה-HTTPS של ה-worker לתמיכה שמחובר לסוכן שלך."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "מפתח מ-Silo ל-worker"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

@@ -34,6 +34,10 @@ func (s *Service) Configuration(ctx context.Context) (Config, error) {
 }
 
 func (s *Service) Configure(ctx context.Context, config Config) (Config, error) {
+	return s.ConfigureGuarded(ctx, config, nil)
+}
+
+func (s *Service) ConfigureGuarded(ctx context.Context, config Config, guard func(Config) error) (Config, error) {
 	config.IssuedWorkerKey, config.IssuedAdmissionKey = "", ""
 	err := s.settings.UpdateAtomicInTransaction(ctx, func(values map[string]string, tx pgx.Tx) (map[string]string, error) {
 		if tx == nil {
@@ -42,6 +46,11 @@ func (s *Service) Configure(ctx context.Context, config Config) (Config, error) 
 		previous, err := decodeConfig(values[ConfigKey])
 		if err != nil {
 			return nil, err
+		}
+		if guard != nil {
+			if err := guard(previous); err != nil {
+				return nil, err
+			}
 		}
 		if config.WorkerKey == "" {
 			config.WorkerKey = previous.WorkerKey
@@ -57,9 +66,12 @@ func (s *Service) Configure(ctx context.Context, config Config) (Config, error) 
 			config.AdmissionKey = randomToken()
 			config.IssuedAdmissionKey = config.AdmissionKey
 		}
-		config.HomeserverURL = strings.TrimRight(config.HomeserverURL, "/")
-		config.WorkerURL = strings.TrimRight(config.WorkerURL, "/")
-		config.ElementURL = strings.TrimRight(config.ElementURL, "/")
+		for _, origin := range []*string{&config.HomeserverURL, &config.WorkerURL, &config.ElementURL} {
+			*origin, err = canonicalOrigin(*origin)
+			if err != nil {
+				return nil, err
+			}
+		}
 		if err := config.validate(); err != nil {
 			return nil, err
 		}
@@ -71,6 +83,21 @@ func (s *Service) Configure(ctx context.Context, config Config) (Config, error) 
 		return map[string]string{ConfigKey: string(data)}, err
 	})
 	return config, err
+}
+
+func (s *Service) WorkerConfiguration(ctx context.Context, key string) (Config, error) {
+	config, err := s.Configuration(ctx)
+	if err != nil {
+		return Config{}, err
+	}
+	if !equalSecret(key, config.AdmissionKey) {
+		return Config{}, ErrDenied
+	}
+	if err := config.validate(); err != nil {
+		return Config{}, ErrUnavailable
+	}
+	config.WorkerKey, config.AdmissionKey = "", ""
+	return config, nil
 }
 
 func (s *Service) active(ctx context.Context) (Config, error) {

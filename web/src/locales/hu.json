@@ -88088,6 +88088,222 @@
       "value": "Felirat frissítve"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Worker → Silo kulcs"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Támogatási botfiók"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Használjon erre a célra külön Matrix-fiókot ezen a szerveren."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Ezek a beállítások egy másik munkamenetben módosultak. Mentés előtt töltse be őket újra."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Kapcsolat"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Kulcs másolva"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Kulcs másolása"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Nem sikerült másolni a kulcsot. Jelölje ki, és másolja ki kézzel."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Worker hitelesítő adatai"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Csatlakoztassa a Matrix szervert és a támogatási ügynököt."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "Element URL-je"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "A HTTPS-forrás (origin), amelyet a felhasználók az önálló csevegéshez megnyitnak."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Támogatási csevegés engedélyezése"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Akkor engedélyezze, ha a worker és a titkosított eszközök csatlakoztatva és ellenőrizve vannak."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Mentse a létrehozott kulcsokat"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Tárolja biztonságosan ezeket a kulcsokat a worker kapcsolatához. Többé nem jelennek meg."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "Matrix-homeserver URL-je"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "A Matrix szerver HTTPS-forrása (origin), elérési út nélkül."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "A Matrix szerver, a botfiók vagy a worker URL-jének módosítása eltávolítja a meglévő csevegési kapcsolatokat, és új regisztrációt tesz szükségessé."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Hagyja üresen, ha meg szeretné tartani a mentett kulcsot. A hiányzó kulcs mentéskor jön létre. Mindkét irányhoz más kulcsot használjon."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Mentettem a kulcsokat"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Nem sikerült betölteni a támogatási csevegés beállításait."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Element megnyitása"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Beállítások újratöltése"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Nem sikerült megerősíteni a mentést. Mielőtt újra próbálkozna, töltse be újra a beállításokat."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "A támogatási csevegés beállításai mentve."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Matrix szerver neve"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "A Matrix-felhasználóazonosítókban a kettőspont utáni rész."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "A Matrix és az ügynök workere külön szolgáltatásként fut. Közös kapcsolati beállításaikat itt kezelheti."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Kulcs tárolva"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Támogatási csevegés"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Titkosított eszköz ellenőrzése"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Ellenőrizze a böngészőjét az Elementtel, és ellenőrizze a támogatási botot a privát beszélgetésben. Egy aláírt boteszköz önmagában nem ellenőrzi a botfiókot."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "Támogatási worker URL-je"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Az ügynökhöz csatlakoztatott támogatási worker HTTPS-forrása (origin)."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Silo → worker kulcs"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

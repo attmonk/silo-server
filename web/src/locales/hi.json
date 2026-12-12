@@ -87948,6 +87948,222 @@
       "value": "सबटाइटल अपडेट किया गया"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "वर्कर-से-Silo कुंजी"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "सपोर्ट बॉट खाता"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "इस सर्वर पर एक अलग Matrix खाते का इस्तेमाल करें।"
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "ये सेटिंग किसी दूसरे सेशन में बदल दी गई हैं। सेव करने से पहले फिर से लोड करें।"
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "कनेक्शन"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "कुंजी कॉपी की गई"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "कुंजी कॉपी करें"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "कुंजी कॉपी नहीं की जा सकी। उसे चुनकर खुद कॉपी करें।"
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "वर्कर क्रेडेंशियल"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "अपना Matrix सर्वर और सपोर्ट एजेंट कनेक्ट करें।"
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "Element URL"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "वह HTTPS ऑरिजिन जिसे उपयोगकर्ता स्टैंडअलोन चैट के लिए खोलते हैं।"
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "सपोर्ट चैट चालू करें"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "वर्कर और एन्क्रिप्ट किए गए डिवाइसों के कनेक्ट और वेरिफ़ाई हो जाने के बाद चालू करें।"
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "अपनी जनरेट की गई कुंजियाँ सेव करें"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "वर्कर कनेक्शन के लिए इन कुंजियों को सुरक्षित रूप से रखें। ये दोबारा नहीं दिखाई जाएँगी।"
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "Matrix होमसर्वर URL"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "आपके Matrix सर्वर का HTTPS ऑरिजिन, पाथ के बिना।"
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Matrix सर्वर, बॉट खाता या वर्कर URL बदलने से मौजूदा चैट लिंक हट जाते हैं और नए सिरे से एनरोलमेंट करना ज़रूरी होता है।"
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "सेव की गई कुंजी को बनाए रखने के लिए खाली छोड़ें। जो कुंजी मौजूद नहीं है, वह सेव करने पर जनरेट हो जाती है। हर दिशा के लिए अलग कुंजी का इस्तेमाल करें।"
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "मैंने ये कुंजियाँ सेव कर ली हैं"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "सपोर्ट चैट की सेटिंग लोड नहीं की जा सकीं।"
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Element खोलें"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "सेटिंग फिर से लोड करें"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "सेव होने की पुष्टि नहीं की जा सकी। फिर से कोशिश करने से पहले सेटिंग फिर से लोड करें।"
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "सपोर्ट चैट की सेटिंग सेव हो गईं।"
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Matrix सर्वर का नाम"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "आपके Matrix उपयोगकर्ता ID में कोलन के बाद वाला हिस्सा।"
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix और एजेंट वर्कर अलग-अलग सेवाओं के रूप में चलते हैं। उनकी साझा कनेक्शन सेटिंग यहाँ मैनेज की जाती हैं।"
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "कुंजी सेव है"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "सपोर्ट चैट"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "एन्क्रिप्ट किए गए डिवाइस का वेरिफ़िकेशन"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Element से अपने ब्राउज़र को वेरिफ़ाई करें और निजी बातचीत में सपोर्ट बॉट को वेरिफ़ाई करें। सिर्फ़ बॉट डिवाइस के साइन होने से बॉट खाता वेरिफ़ाई नहीं हो जाता।"
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "सपोर्ट वर्कर URL"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "आपके एजेंट से कनेक्ट किए गए सपोर्ट वर्कर का HTTPS ऑरिजिन।"
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Silo-से-वर्कर कुंजी"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

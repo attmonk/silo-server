@@ -81833,6 +81833,222 @@
       "value": "อัปเดตคำบรรยายแล้ว"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "คีย์จากเวิร์กเกอร์ถึง Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "บัญชีบอตฝ่ายสนับสนุน"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "ใช้บัญชี Matrix ที่แยกไว้โดยเฉพาะบนเซิร์ฟเวอร์นี้"
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "การตั้งค่าเหล่านี้มีการเปลี่ยนแปลงในเซสชันอื่น โปรดโหลดซ้ำก่อนบันทึก"
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "การเชื่อมต่อ"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "คัดลอกคีย์แล้ว"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "คัดลอกคีย์"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "คัดลอกคีย์ไม่ได้ โปรดเลือกและคัดลอกด้วยตนเอง"
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "ข้อมูลรับรองของเวิร์กเกอร์"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "เชื่อมต่อเซิร์ฟเวอร์ Matrix และเอเจนต์ฝ่ายสนับสนุน"
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "URL ของ Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "ต้นทาง HTTPS ที่ผู้ใช้เปิดเพื่อใช้แชตแบบแยกต่างหาก"
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "เปิดใช้แชตฝ่ายสนับสนุน"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "เปิดใช้หลังจากเชื่อมต่อและยืนยันเวิร์กเกอร์และอุปกรณ์ที่เข้ารหัสแล้ว"
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "เก็บคีย์ที่สร้างขึ้นไว้"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "เก็บคีย์เหล่านี้ไว้อย่างปลอดภัยสำหรับการเชื่อมต่อเวิร์กเกอร์ คีย์จะไม่แสดงอีก"
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "URL ของโฮมเซิร์ฟเวอร์ Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "ต้นทาง HTTPS ของเซิร์ฟเวอร์ Matrix โดยไม่มีพาธ"
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "การเปลี่ยนเซิร์ฟเวอร์ Matrix บัญชีบอต หรือ URL ของเวิร์กเกอร์จะนำลิงก์แชตที่มีอยู่ออกและต้องลงทะเบียนใหม่"
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "เว้นว่างไว้เพื่อใช้คีย์ที่บันทึกไว้ต่อไป ระบบจะสร้างคีย์ที่ขาดหายไปเมื่อคุณบันทึก ใช้คีย์ที่แตกต่างกันสำหรับแต่ละทิศทาง"
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "เก็บคีย์เหล่านี้ไว้แล้ว"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "โหลดการตั้งค่าแชตฝ่ายสนับสนุนไม่ได้"
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "เปิด Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "โหลดการตั้งค่าซ้ำ"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "ยืนยันการบันทึกไม่ได้ โปรดโหลดการตั้งค่าซ้ำก่อนลองอีกครั้ง"
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "บันทึกการตั้งค่าแชตฝ่ายสนับสนุนแล้ว"
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "ชื่อเซิร์ฟเวอร์ Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "ส่วนหลังเครื่องหมายทวิภาคใน ID ผู้ใช้ Matrix"
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix และเวิร์กเกอร์ของเอเจนต์ทำงานเป็นบริการแยกกัน การตั้งค่าการเชื่อมต่อที่ใช้ร่วมกันจัดการได้ที่นี่"
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "จัดเก็บคีย์แล้ว"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "แชตฝ่ายสนับสนุน"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "การยืนยันอุปกรณ์ที่เข้ารหัส"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "ยืนยันเบราว์เซอร์ของคุณด้วย Element และยืนยันบอตฝ่ายสนับสนุนในการสนทนาส่วนตัว อุปกรณ์บอตที่ลงนามแล้วเพียงอย่างเดียวไม่ได้ยืนยันบัญชีบอต"
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "URL ของเวิร์กเกอร์ฝ่ายสนับสนุน"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "ต้นทาง HTTPS ของเวิร์กเกอร์ฝ่ายสนับสนุนที่เชื่อมต่อกับเอเจนต์ของคุณ"
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "คีย์จาก Silo ถึงเวิร์กเกอร์"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

@@ -104829,6 +104829,222 @@
       "value": "Subtitrai atnaujinti"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Raktas iš darbinio proceso į „Silo“"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Pagalbos boto paskyra"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Naudokite atskirą „Matrix“ paskyrą šiame serveryje."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Šie nustatymai buvo pakeisti kitame seanse. Prieš išsaugodami įkelkite juos iš naujo."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Ryšys"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Raktas nukopijuotas"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Kopijuoti raktą"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Nepavyko nukopijuoti rakto. Pažymėkite ir nukopijuokite jį rankiniu būdu."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Darbinio proceso prisijungimo duomenys"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Prijunkite savo „Matrix“ serverį ir pagalbos agentą."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "„Element“ URL"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "HTTPS kilmės adresas, kurį naudotojai atidaro pokalbiams atskirame kliente."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Įjungti pagalbos pokalbius"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Įjunkite, kai darbinis procesas ir šifruoti įrenginiai bus prijungti ir patvirtinti."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Išsaugokite sugeneruotus raktus"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Saugiai išsaugokite šiuos raktus darbinio proceso ryšiui. Jie daugiau nebus rodomi."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "„Matrix“ namų serverio URL"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Jūsų „Matrix“ serverio HTTPS kilmės adresas be kelio."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Pakeitus „Matrix“ serverį, boto paskyrą ar darbinio proceso URL, esami pokalbių susiejimai pašalinami ir reikia užsiregistruoti iš naujo."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Palikite tuščią, kad liktų išsaugotas raktas. Trūkstamas raktas sugeneruojamas, kai išsaugote. Kiekvienai krypčiai naudokite skirtingą raktą."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Išsaugojau šiuos raktus"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Nepavyko įkelti pagalbos pokalbių nustatymų."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Atidaryti „Element“"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Įkelti nustatymus iš naujo"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Nepavyko patvirtinti išsaugojimo. Prieš bandydami dar kartą, įkelkite nustatymus iš naujo."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Pagalbos pokalbių nustatymai išsaugoti."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "„Matrix“ serverio pavadinimas"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Dalis po dvitaškio jūsų „Matrix“ naudotojų ID."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "„Matrix“ ir agento darbinis procesas veikia kaip atskiros paslaugos. Jų bendri ryšio nustatymai tvarkomi čia."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Raktas išsaugotas"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Pagalbos pokalbiai"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Šifruotų įrenginių patvirtinimas"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Patvirtinkite savo naršyklę per „Element“ ir patvirtinkite pagalbos botą privačiame pokalbyje. Vien pasirašytas boto įrenginys nepatvirtina boto paskyros."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "Pagalbos darbinio proceso URL"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Pagalbos darbinio proceso, prijungto prie jūsų agento, HTTPS kilmės adresas."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Raktas iš „Silo“ į darbinį procesą"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

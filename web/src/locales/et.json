@@ -88960,6 +88960,222 @@
       "value": "Subtiiter uuendatud"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Tööprotsessi võti Silo jaoks"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Tugiroboti konto"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Kasutage selles serveris eraldi Matrixi kontot."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Neid seadeid muudeti teises seansis. Enne salvestamist laadige need uuesti."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Ühendus"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Võti kopeeritud"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Kopeeri võti"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Võtit ei õnnestunud kopeerida. Valige ja kopeerige see käsitsi."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Tööprotsessi mandaadid"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Ühendage oma Matrixi server ja tugiagent."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "Elementi URL"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "HTTPS-päritolu, mille kasutajad eraldiseisva vestluse jaoks avavad."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Luba tugivestlus"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Lubage see pärast seda, kui tööprotsess ja krüptitud seadmed on ühendatud ja kinnitatud."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Salvestage loodud võtmed"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Hoidke neid tööprotsessi ühenduse võtmeid turvalises kohas. Neid ei näidata enam uuesti."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "Matrixi koduserveri URL"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Teie Matrixi serveri HTTPS-päritolu ilma teeta."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Matrixi serveri, robotikonto või tööprotsessi URL-i muutmine eemaldab olemasolevad vestluslingid ja nõuab uut registreerimist."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Salvestatud võtme säilitamiseks jätke väli tühjaks. Puuduv võti luuakse salvestamisel. Kasutage kummagi suuna jaoks erinevat võtit."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Salvestasin need võtmed"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Tugivestluse seadete laadimine ebaõnnestus."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Ava Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Laadi seaded uuesti"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Salvestamist ei õnnestunud kinnitada. Enne uuesti proovimist laadige seaded uuesti."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Tugivestluse seaded salvestati."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Matrixi serveri nimi"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Osa pärast koolonit teie Matrixi kasutaja-ID-des."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix ja agendi tööprotsess töötavad eraldi teenustena. Nende ühiseid ühenduse seadeid hallatakse siin."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Võti salvestatud"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Tugivestlus"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Krüptitud seadme kinnitamine"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Kinnitage oma brauser Elementiga ja kinnitage tugirobot privaatses vestluses. Roboti allkirjastatud seade üksi ei kinnita robotikontot."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "Tugiteenuse tööprotsessi URL"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Teie agendiga ühendatud tugiteenuse tööprotsessi HTTPS-päritolu."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Silo võti tööprotsessi jaoks"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

@@ -88636,6 +88636,222 @@
       "value": "Ο υπότιτλος ενημερώθηκε"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Κλειδί από worker προς Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Λογαριασμός bot υποστήριξης"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Χρησιμοποιήστε έναν αποκλειστικό λογαριασμό Matrix σε αυτόν τον διακομιστή."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Αυτές οι ρυθμίσεις άλλαξαν σε άλλη περίοδο σύνδεσης. Ανανεώστε τις πριν από την αποθήκευση."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Σύνδεση"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Το κλειδί αντιγράφηκε"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Αντιγραφή κλειδιού"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Δεν ήταν δυνατή η αντιγραφή του κλειδιού. Επιλέξτε το και αντιγράψτε το χειροκίνητα."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Διαπιστευτήρια worker"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Συνδέστε τον διακομιστή Matrix σας και τον πράκτορα υποστήριξης."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "URL του Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "Η προέλευση HTTPS που ανοίγουν οι χρήστες για αυτόνομη συνομιλία."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Ενεργοποίηση συνομιλίας υποστήριξης"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Ενεργοποιήστε τη μετά τη σύνδεση και την επαλήθευση του worker και των κρυπτογραφημένων συσκευών."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Αποθηκεύστε τα κλειδιά που δημιουργήθηκαν"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Φυλάξτε αυτά τα κλειδιά με ασφάλεια για τη σύνδεση του worker. Δεν θα εμφανιστούν ξανά."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "URL του homeserver Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Η προέλευση HTTPS του διακομιστή Matrix σας, χωρίς διαδρομή."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Η αλλαγή του διακομιστή Matrix, του λογαριασμού bot ή του URL του worker καταργεί τις υπάρχουσες συνδέσεις συνομιλίας και απαιτεί νέα εγγραφή."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Αφήστε το πεδίο κενό για να διατηρήσετε ένα αποθηκευμένο κλειδί. Όποιο κλειδί λείπει δημιουργείται κατά την αποθήκευση. Χρησιμοποιήστε διαφορετικό κλειδί για κάθε κατεύθυνση."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Αποθήκευσα αυτά τα κλειδιά"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων συνομιλίας υποστήριξης."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Άνοιγμα του Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Ανανέωση ρυθμίσεων"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Δεν ήταν δυνατή η επιβεβαίωση της αποθήκευσης. Ανανεώστε τις ρυθμίσεις πριν δοκιμάσετε ξανά."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Οι ρυθμίσεις συνομιλίας υποστήριξης αποθηκεύτηκαν."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Όνομα διακομιστή Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Το τμήμα μετά την άνω και κάτω τελεία στα αναγνωριστικά χρηστών Matrix σας."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Το Matrix και το worker του πράκτορα εκτελούνται ως ξεχωριστές υπηρεσίες. Η διαχείριση των κοινών ρυθμίσεων σύνδεσής τους γίνεται εδώ."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Το κλειδί έχει αποθηκευτεί"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Συνομιλία υποστήριξης"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Επαλήθευση κρυπτογραφημένων συσκευών"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Επαληθεύστε το πρόγραμμα περιήγησής σας με το Element και επαληθεύστε το bot υποστήριξης στην ιδιωτική συνομιλία. Μια υπογεγραμμένη συσκευή του bot δεν αρκεί για την επαλήθευση του λογαριασμού bot."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "URL του worker υποστήριξης"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Η προέλευση HTTPS του worker υποστήριξης που είναι συνδεδεμένο με τον πράκτορά σας."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Κλειδί από Silo προς worker"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

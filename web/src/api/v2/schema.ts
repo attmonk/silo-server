@@ -6289,9 +6289,9 @@ export interface paths {
     };
     /** Read the Matrix support configuration without disclosing service credentials. */
     get: operations["getAdminSupportChatConfiguration"];
-    put?: never;
     /** Save the administrator-approved Matrix origins and bot identity. Credentials are encrypted at rest. Empty credentials preserve existing values; missing credentials are generated and shown once. Identity or worker-origin changes invalidate previous links. Do not retry automatically after an uncertain response: read configuration state and explicitly replace service keys if their first response was lost. */
-    post: operations["configureSupportChat"];
+    put: operations["configureSupportChat"];
+    post?: never;
     delete?: never;
     options?: never;
     head?: never;
@@ -14829,6 +14829,23 @@ export interface paths {
     put?: never;
     /** Authenticate the support worker and consume the expiring room challenge. Exact callback replay converges on the existing room; it cannot replace a room, restore a removed link or bind against an old configuration. */
     post: operations["completeSupportChatRoomBinding"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v2/support-chat/worker-configuration": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Authenticate the dedicated support worker and read the current administrator-approved public Matrix identity. Configured fields remain present while disabled so offline enrollment can be prepared; enabled=false forbids runtime processing. Recheck before processing and hold on revision or identity changes. No credentials are returned. Never cache this response. */
+    get: operations["getSupportChatWorkerConfiguration"];
+    put?: never;
+    post?: never;
     delete?: never;
     options?: never;
     head?: never;
@@ -42228,6 +42245,17 @@ export interface components {
       binding_id: string;
       challenge: string;
       room_id: string;
+    };
+    SupportChatWorkerConfiguration: {
+      bot_user_id?: string;
+      /** Format: uri */
+      element_url?: string;
+      enabled: boolean;
+      /** Format: uri */
+      homeserver_url?: string;
+      /** Format: uuid */
+      revision?: string;
+      server_name?: string;
     };
     SystemInfo: {
       /**
@@ -101755,6 +101783,7 @@ export interface operations {
       /** @description OK */
       200: {
         headers: {
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -101847,7 +101876,11 @@ export interface operations {
   configureSupportChat: {
     parameters: {
       query?: never;
-      header?: {
+      header: {
+        /** @description The resource's current ETag, or "*" to overwrite deliberately. A missing field is 428 precondition_required; a stale tag is 412 precondition_failed with the current ETag. */
+        "If-Match": string;
+        /** @description Optional second precondition, evaluated after If-Match succeeds: "*" or any tag matching the current representation is 412 precondition_failed with the current ETag. */
+        "If-None-Match"?: string;
         /** @description Optional. When present, it must name the authenticated account's primary profile; an absent header is accepted. */
         "X-Profile-Id"?: string;
         /** @description Verification proof for a PIN-locked profile, issued by POST /api/v2/profiles/{id}/verify-pin; required only when the declared profile is locked */
@@ -101865,6 +101898,8 @@ export interface operations {
       /** @description OK */
       200: {
         headers: {
+          /** @description The strong, opaque validator of the representation; send it back in If-Match on a guarded mutation or If-None-Match on a conditional read. */
+          ETag?: string;
           [name: string]: unknown;
         };
         content: {
@@ -101925,6 +101960,17 @@ export interface operations {
           "application/problem+json": components["schemas"]["Problem"];
         };
       };
+      /** @description Precondition Failed */
+      412: {
+        headers: {
+          /** @description The strong, opaque validator of the representation; send it back in If-Match on a guarded mutation or If-None-Match on a conditional read. */
+          ETag?: string;
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
       /** @description Request Entity Too Large */
       413: {
         headers: {
@@ -101945,6 +101991,15 @@ export interface operations {
       };
       /** @description Unprocessable Entity */
       422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Precondition Required */
+      428: {
         headers: {
           [name: string]: unknown;
         };
@@ -174719,6 +174774,74 @@ export interface operations {
       };
       /** @description Unsupported Media Type */
       415: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Internal Server Error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+    };
+  };
+  getSupportChatWorkerConfiguration: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description Dedicated worker credential; ordinary Silo logins do not substitute for it */
+        "X-Silo-Support-Key"?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SupportChatWorkerConfiguration"];
+        };
+      };
+      /** @description Bad Request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/problem+json": components["schemas"]["Problem"];
+        };
+      };
+      /** @description Not Acceptable */
+      406: {
         headers: {
           [name: string]: unknown;
         };

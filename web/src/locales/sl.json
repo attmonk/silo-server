@@ -103865,6 +103865,222 @@
       "value": "Podnapis je posodobljen"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Ključ worker → Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Račun bota za podporo"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Uporabite namenski račun Matrix na tem strežniku."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Te nastavitve so bile spremenjene v drugi seji. Pred shranjevanjem jih znova naložite."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Povezava"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Ključ je kopiran"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Kopiraj ključ"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Ključa ni bilo mogoče kopirati. Izberite ga in ga kopirajte ročno."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Poverilnice workerja"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Povežite svoj strežnik Matrix in agenta za podporo."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "URL odjemalca Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "Izvor HTTPS, ki ga uporabniki odprejo za samostojni klepet."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Omogoči klepet s podporo"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Omogočite, ko so worker in šifrirane naprave povezani in preverjeni."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Shranite ustvarjene ključe"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Te ključe varno shranite za povezavo z workerjem. Znova ne bodo prikazani."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "URL domačega strežnika Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Izvor HTTPS vašega strežnika Matrix, brez poti."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Sprememba strežnika Matrix, računa bota ali URL-ja workerja odstrani obstoječe povezave klepeta in zahteva novo registracijo."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Pustite prazno, da ohranite shranjeni ključ. Manjkajoči ključ se ustvari ob shranjevanju. Za vsako smer uporabite drug ključ."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Ključi so shranjeni"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Nastavitev klepeta s podporo ni bilo mogoče naložiti."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Odpri Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Znova naloži nastavitve"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Shranjevanja ni bilo mogoče potrditi. Pred ponovnim poskusom znova naložite nastavitve."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Nastavitve klepeta s podporo so shranjene."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Ime strežnika Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Del za dvopičjem v vaših ID-jih uporabnikov Matrix."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix in worker agenta delujeta kot ločeni storitvi. Njune skupne nastavitve povezave upravljate tukaj."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Ključ je shranjen"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Klepet s podporo"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Preverjanje šifriranih naprav"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Preverite svoj brskalnik z Elementom in preverite bota za podporo v zasebnem pogovoru. Podpisana naprava bota sama po sebi ne preveri računa bota."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "URL workerja za podporo"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Izvor HTTPS workerja za podporo, ki je povezan z vašim agentom."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Ključ Silo → worker"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,

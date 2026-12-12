@@ -15,6 +15,7 @@ export const ADMIN_SETTINGS_IMPORTS: Record<string, AdminSettingsPageImport> = {
   issues: () => import("./IssuesSettings"),
   providers: () => import("./ProvidersSettings"),
   ai: () => import("./AISettings"),
+  "support-chat": () => import("./SupportChatSettings"),
   notifications: () => import("./NotificationsAdminSettings"),
   compatibility: () => import("./CompatibilityProxiesSettings"),
   "network-access": () => import("./NetworkAccessSettings"),

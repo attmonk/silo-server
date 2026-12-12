@@ -87628,6 +87628,222 @@
       "value": "Altyazı güncellendi"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Worker → Silo anahtarı"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Destek botu hesabı"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Bu sunucuda yalnızca bu iş için ayrılmış bir Matrix hesabı kullanın."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Bu ayarlar başka bir oturumda değiştirildi. Kaydetmeden önce yeniden yükleyin."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Bağlantı"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Anahtar kopyalandı"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Anahtarı kopyala"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Anahtar kopyalanamadı. Anahtarı seçip elle kopyalayın."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Worker kimlik bilgileri"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Matrix sunucunuzu ve destek ajanınızı bağlayın."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "Element URL’si"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "Kullanıcıların bağımsız sohbet için açtığı HTTPS adresi."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Destek sohbetini etkinleştir"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Worker ve şifreli cihazlar bağlanıp doğrulandıktan sonra etkinleştirin."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Oluşturulan anahtarlarınızı kaydedin"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Worker bağlantısı için bu anahtarları güvenli bir yerde saklayın. Bir daha gösterilmeyecekler."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "Matrix ana sunucu URL’si"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Matrix sunucunuzun yol içermeyen HTTPS adresi."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Matrix sunucusunu, bot hesabını veya worker URL’sini değiştirmek mevcut sohbet bağlantılarını kaldırır ve yeniden kayıt gerektirir."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Kayıtlı bir anahtarı korumak için boş bırakın. Eksik bir anahtar, kaydettiğinizde oluşturulur. Her yön için farklı bir anahtar kullanın."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Bu anahtarları kaydettim"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Destek sohbeti ayarları yüklenemedi."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Element’i aç"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Ayarları yeniden yükle"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Kaydetme işlemi onaylanamadı. Tekrar denemeden önce ayarları yeniden yükleyin."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Destek sohbeti ayarları kaydedildi."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Matrix sunucu adı"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Matrix kullanıcı kimliklerinizde iki noktadan sonra gelen kısım."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix ve ajan worker’ı ayrı hizmetler olarak çalışır. Ortak bağlantı ayarları burada yönetilir."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Anahtar kayıtlı"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Destek sohbeti"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Şifreli cihaz doğrulaması"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Tarayıcınızı Element ile doğrulayın ve destek botunu özel sohbette doğrulayın. İmzalı bir bot cihazı tek başına bot hesabını doğrulamaz."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "Destek worker’ı URL’si"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Ajanınıza bağlı destek worker’ının HTTPS adresi."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Silo → worker anahtarı"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
