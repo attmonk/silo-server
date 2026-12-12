@@ -565,6 +565,7 @@ func registerAll(reg *Registry) {
 	registerEmailVerification(reg)
 	registerEventsCapability(reg)
 	registerNetworkAccess(reg)
+	registerSupportChat(reg)
 	registerDirectConnections(reg)
 	registerEventsSocket(reg)
 	registerAdminLogsSocket(reg)

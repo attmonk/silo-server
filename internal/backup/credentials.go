@@ -203,6 +203,12 @@ const (
 // the ones its owner condition reads. TestSecretTablesAreClassifiedDB scans
 // the schema for secret-like columns and fails on a table missing here.
 var secretTables = []secretTable{
+	{name: "support_matrix_link_challenges", handling: secretLeftOut, why: "Matrix account linking in progress"},
+	{name: "support_matrix_links", handling: secretLeftOut, why: "Matrix support admission grants must be linked again after restore"},
+	{name: "support_matrix_used_proofs", handling: secretCarried, why: "consumed Matrix proofs must not become reusable after restore", carry: &carrySpec{
+		key: "proof_hash", same: []string{"proof_hash"}, credential: everyRow,
+		owned: "true", describe: "'consumed Matrix identity proof'",
+	}},
 	{name: "auth_sessions", handling: secretLeftOut, why: "web and native sign-ins and their refresh tokens"},
 	{name: "device_login_requests", handling: secretLeftOut, why: "device-code sign-ins, which name auth_sessions"},
 	{name: "node_pairings", handling: secretLeftOut, why: "Mac transcode node pairings in progress, whose secret creates a node and its key"},

@@ -1,0 +1,98 @@
+# Matrix support chat
+
+This fork's support chat uses Matrix rooms and client authentication. Element
+and the Silo web client use independent Matrix devices for the same personal
+account and canonical room. The server never stores a user's Matrix session
+token, encryption keys or message bodies. This does not add chat screens to
+unchanged Apple, Android, Roku or Jellyfin clients.
+
+## Identity and admission
+
+Linking requires a personal Silo login and a verified household profile. The
+five-minute challenge is bound to that account, profile, login session and
+configuration revision. A Matrix OpenID proof is exchanged only at the approved
+homeserver. Successful proofs are retained as digests to prevent replay. No
+display name, email address or client-supplied requester ID establishes identity.
+One Matrix account can belong to only one active profile binding.
+
+A new link receives an opaque binding ID. The worker isolates agent context by
+that ID. Unlinking, relinking, a changed profile PIN revision, account disablement
+or a changed Matrix/worker identity stops admission. No positive decision may be
+cached. Admission grants chat access; it does not grant catalog or operator
+permissions. Any later application action needs its own current authorization.
+
+The worker independently checks full current room state, membership continuity,
+encryption and the actual sender device before processing and again before
+replying. Silo's identity lookup cannot substitute for those checks. In particular,
+an invitation's stripped state is insufficient. The worker requires the linked
+person and configured bot, with no other joined or invited members, invite-only
+access, joined history visibility, forbidden guest access and Megolm encryption.
+Device enrollment and recovery are client responsibilities; login alone does not
+recover encrypted history.
+
+## Room bootstrap protocol
+
+`POST /api/v2/support-chat/room` persists a pending challenge before contacting
+the administrator-approved worker. The worker receives:
+
+```json
+{
+  "binding_id": "<opaque UUID>",
+  "matrix_user_id": "@person:example.test",
+  "challenge": "<URL-safe random value>",
+  "expires_at": "<RFC3339 UTC instant>"
+}
+```
+
+The request goes to `POST /room-bindings` with
+`X-Silo-Support-Worker-Key`. The worker acknowledges durable acceptance with 202,
+creates a fresh encrypted private room, and invites exactly the linked identity.
+It completes the binding with `POST /api/v2/support-chat/room-bindings/complete`,
+using the separate `X-Silo-Support-Key` credential and the binding ID, challenge
+and room ID. Completion returns 204. Concurrent requests coalesce; an expired
+challenge can be renewed for the same binding. The worker must reconcile an
+ambiguous room creation rather than create another room.
+
+Silo atomically checks challenge expiry and configuration revision. An identical
+completed callback is harmless, but cannot replace the room or restore an
+unlinked account. Room IDs are unique across bindings. After the user joins and
+device checks pass, `POST /api/v2/support-chat/admission` takes `sender`, `bot`
+and `room_id`, authenticated with `X-Silo-Support-Key`. It returns `admitted`
+and, only when admitted, `binding_id`. Both success and denial are uncached.
+The service credentials never enter model context.
+
+Before claiming queued room work or creating an invitation, the worker calls
+`POST /api/v2/support-chat/room-bindings/check` with the binding ID and challenge,
+authenticated by `X-Silo-Support-Key`. It requires a fresh, uncached `allowed`
+decision for the exact binding and Matrix user. A pending response omits
+`room_id`; a completed binding returns its canonical room for reconciliation.
+Unlinking or revoked account/profile authority invalidates queued bootstrap
+work as well as messages. Completion rechecks authority before committing the
+room. Matrix side effects and Silo transactions are not one atomic operation.
+
+## Configuration, persistence and transport
+
+Configuration is disabled by default and stored as one encrypted value under
+`support.matrix.config`. Origins must use HTTPS. The two directional service
+keys are distinct; missing keys are generated once and returned only by that
+save. Reads expose presence flags. Changing the homeserver, Matrix server name,
+bot or worker origin creates a new configuration revision; rotating only service
+keys preserves room identity and immediately changes accepted credentials.
+
+The native v2 capability endpoint reports configuration availability, not worker
+health or launch readiness. Account operations use the normal profile and login
+gates; worker operations use the separate service credential. All user linking
+and room operations require the declared verified profile, and mutations reject
+demo mode. OpenID challenges and proof-bearing submissions are non-retryable;
+clients read connection state after an uncertain response.
+
+Matrix client sync and encryption do not travel through the plugin HTTP RPC.
+The Silo server mediates identity and room admission, while clients use the
+approved Matrix API. Account/profile changes must stop the previous client and
+hide its messages before another identity renders.
+
+Backup restore discards links and pending challenges, requiring new consent.
+Consumed proof digests are carried from the live server so restore cannot make
+them reusable. The configuration and service credentials remain paired with
+the live server's approved endpoints. Conversation retention and encrypted
+device recovery belong to Matrix and the isolated agent deployment.

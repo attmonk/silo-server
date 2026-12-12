@@ -81,6 +81,7 @@ var outboundBundles = func() []outboundBundle {
 		outboundBundle{name: "the Discord application", keys: []string{"discord.client_id", "discord.client_secret", "discord.bot_token"},
 			secrets: []string{"discord.client_secret", "discord.bot_token"}},
 		whole("tmdb.api_key"), whole("mdblist.api_key"), whole("introdb.api_key"),
+		whole("support.matrix.config"),
 		whole("requests.radarr.api_key"), whole("requests.sonarr.api_key"),
 		whole("watchsync.trakt.client_secret"), outboundBundle{name: settingSimklSecret, keys: []string{settingSimklID, settingSimklSecret}, secrets: []string{settingSimklID, settingSimklSecret}},
 		whole("watchsync.healthy.client_secret"), whole("watchsync.slow.client_secret"),

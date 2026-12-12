@@ -68,6 +68,8 @@ const (
 // table with a user_id or profile_id column that is neither claimed by a
 // data type or the account and profile fields nor listed here.
 var excludedUserTables = map[string]string{
+	"support_matrix_link_challenges": "Matrix linking challenges must not transfer between accounts",
+	"support_matrix_links":           "Matrix support admission grants require a fresh account link after restore",
 	// Sessions, credentials, devices, and links to outside accounts.
 	"auth_sessions":                    "login sessions",
 	tableAPIKeys:                       "API keys",
