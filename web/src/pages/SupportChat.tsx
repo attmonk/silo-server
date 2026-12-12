@@ -314,7 +314,8 @@ function PersonalChat() {
   const client = state?.client;
   const session = state?.session;
   const room = connection?.room_id;
-  const linked = !!connection?.binding_id && connection.matrix_user_id === session?.userId;
+  const hasBinding = !!connection?.binding_id;
+  const linked = hasBinding && connection?.matrix_user_id === session?.userId;
   const element = connection
     ? `${connection.element_url}/#/${room ? `room/${encodeURIComponent(room)}` : ""}`
     : null;
@@ -337,7 +338,7 @@ function PersonalChat() {
         <>
           <div className="flex flex-wrap items-center gap-3">
             {session ? (
-              <p className="min-w-0 text-sm" dir="auto">
+              <p className="min-w-0 text-sm">
                 {t("web.attmonk.supportChat.signedIn", { user: session.userId })}
               </p>
             ) : (
@@ -411,9 +412,9 @@ function PersonalChat() {
               </Button>
             </div>
           ) : null}
-          {linked ? (
+          {hasBinding ? (
             <div className="flex flex-wrap items-center gap-3">
-              {!room ? (
+              {linked && !room ? (
                 <Button
                   disabled={busy || connection?.room_pending}
                   onClick={() =>
@@ -465,10 +466,10 @@ function PersonalChat() {
           ) : null}
           {client ? (
             <div className="border-border space-y-3 rounded-xl border p-5">
-              <p className="text-muted-foreground text-xs" dir="ltr">
+              <p className="text-muted-foreground text-xs">
                 {t("web.attmonk.supportChat.device", { device: session!.deviceId })}
               </p>
-              <p className="text-muted-foreground text-xs break-all" dir="ltr">
+              <p className="text-muted-foreground text-xs break-all">
                 {t("web.attmonk.supportChat.deviceKey", { key: deviceKey })}
               </p>
               {trusted ? (

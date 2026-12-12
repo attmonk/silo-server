@@ -3,6 +3,8 @@ import * as fakeIDB from "fake-indexeddb";
 import { afterEach, expect, test, vi } from "vitest";
 import { SupportMatrixClient } from "./client";
 import type { MatrixSession } from "./auth";
+import { MatrixEvent, EventType, EventStatus, Room, RelationType } from "matrix-js-sdk";
+import { Relations } from "matrix-js-sdk/lib/models/relations";
 
 const opened: SupportMatrixClient[] = [];
 afterEach(() => {
@@ -10,7 +12,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test("encrypted browser device persists its keys, rejects a second tab and refuses an unsafe room", async () => {
+test("encrypted chat keeps one browser device and original authenticated messages", async () => {
   vi.stubGlobal("crypto", webcrypto);
   for (const [name, value] of Object.entries(fakeIDB)) {
     if (name === "indexedDB" || name.startsWith("IDB")) vi.stubGlobal(name, value);
@@ -36,6 +38,7 @@ test("encrypted browser device persists its keys, rejects a second tab and refus
   });
   let syncs = 0;
   let sends = 0;
+  let state: object[] = [];
   vi.stubGlobal(
     "fetch",
     vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -76,7 +79,7 @@ test("encrypted browser device persists its keys, rejects a second tab and refus
           });
         });
       }
-      if (path.endsWith("/state")) return Response.json([]);
+      if (path.endsWith("/state")) return Response.json(state);
       if (path.includes("/send/")) {
         sends++;
         throw new Error("plaintext must never be sent");
@@ -114,6 +117,54 @@ test("encrypted browser device persists its keys, rejects a second tab and refus
     first.send("!room:example.org", "private text", async () => {}),
   ).rejects.toMatchObject({ reason: "unsafeRoom" });
   expect(sends).toBe(0);
+  const roomId = "!room:example.org";
+  state = [
+    { type: "m.room.encryption", state_key: "", content: { algorithm: "m.megolm.v1.aes-sha2" } },
+    { type: "m.room.join_rules", state_key: "", content: { join_rule: "invite" } },
+    { type: "m.room.history_visibility", state_key: "", content: { history_visibility: "joined" } },
+    { type: "m.room.guest_access", state_key: "", content: { guest_access: "forbidden" } },
+    ...[session.userId, "@support:example.org"].map((user) => ({
+      type: "m.room.member",
+      state_key: user,
+      content: { membership: "join" },
+    })),
+  ];
+  const room = new Room(roomId, first.client, session.userId);
+  first.client.store.storeRoom(room);
+  const originalEvent = new MatrixEvent({
+    event_id: "$original",
+    room_id: roomId,
+    sender: session.userId,
+    type: EventType.RoomMessage,
+    origin_server_ts: 1,
+    content: { msgtype: "m.text", body: "authenticated original" },
+  });
+  originalEvent.makeEncrypted(
+    EventType.RoomMessageEncrypted,
+    { algorithm: "m.megolm.v1.aes-sha2", ciphertext: "outgoing-event-fixture" },
+    original.curve25519,
+    original.ed25519,
+  );
+  originalEvent.setStatus(EventStatus.SENT);
+  room.addLiveEvents([originalEvent], { addToState: false });
+  const replacementEvent = new MatrixEvent({
+    event_id: "$plaintext-edit",
+    room_id: roomId,
+    sender: session.userId,
+    type: EventType.RoomMessage,
+    origin_server_ts: 2,
+    content: {
+      msgtype: "m.text",
+      body: "* substituted",
+      "m.new_content": { msgtype: "m.text", body: "plaintext substituted text" },
+      "m.relates_to": { rel_type: RelationType.Replace, event_id: "$original" },
+    },
+  });
+  const relations = new Relations(RelationType.Replace, EventType.RoomMessage, first.client);
+  relations.setTargetEvent(originalEvent);
+  await relations.addEvent(replacementEvent);
+  expect(originalEvent.getContent().body).toBe("plaintext substituted text");
+  expect((await first.messages(roomId))[0]?.body).toBe("authenticated original");
   first.stop();
   await vi.waitFor(() => expect(locks.size).toBe(0));
   const reopened = await SupportMatrixClient.open(

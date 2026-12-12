@@ -117,11 +117,12 @@ credentials. An exclusive browser lock prevents concurrent use of a device
 store. Account/profile changes discard credentials, stop sync and invalidate
 queued work even if the same profile is selected again.
 
-The client renders text messages from the canonical encrypted room. It verifies
-full room privacy and membership, refuses plaintext room sends, and limits
+The client renders original text messages from the canonical encrypted room;
+message edits are not displayed. It verifies full room privacy and membership,
+refuses plaintext room sends, and limits
 outbound device messages to the linked user and configured bot. Sending requires
-a verified local device and a verified bot cross-signing identity. The browser
-never marks a device trusted merely because it appeared in a room. Restoring
+a verified local device and a verified bot cross-signing identity. Verification
+advertises SAS only. The browser never marks a device trusted merely because it appeared in a room. Restoring
 history reads existing secret storage and key backup; it does not reset an
 account's cross-signing keys or create a new backup.
 

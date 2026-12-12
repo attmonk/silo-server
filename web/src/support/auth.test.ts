@@ -133,3 +133,36 @@ test("a late Matrix proof after the Silo profile changes is discarded", async ()
   expect(tokenRequests).toHaveLength(1);
   expect(readMatrixSession(config, owner)).toBeNull();
 });
+
+test.each(["wrong-state", "expired-proof"])(
+  "Matrix callback rejects %s before exchanging tokens",
+  async (reason) => {
+    authorization = new URL(
+      await beginMatrixSignIn(config, owner, "https://silo.example.org/support", () => true),
+    );
+    const clock =
+      reason === "expired-proof"
+        ? vi.spyOn(Date, "now").mockReturnValue(Date.now() + 610_000)
+        : null;
+    try {
+      await expect(
+        completeMatrixSignIn(
+          config,
+          owner,
+          new URLSearchParams({
+            code: "fixture-code",
+            state:
+              reason === "wrong-state"
+                ? "unexpected-state"
+                : authorization.searchParams.get("state")!,
+          }),
+          () => true,
+        ),
+      ).rejects.toThrow();
+      expect(tokenRequests).toHaveLength(0);
+      expect(readMatrixSession(config, owner)).toBeNull();
+    } finally {
+      clock?.mockRestore();
+    }
+  },
+);

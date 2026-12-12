@@ -82,6 +82,7 @@ export class SupportMatrixClient {
       refreshToken: session.refreshToken,
       oauthClientId: session.clientId,
       logger: matrixLogger,
+      verificationMethods: ["m.sas.v1"],
       fetchFn: (input, init) => {
         this.assertActive();
         this.checkOutbound(input, init);
@@ -244,7 +245,7 @@ export class SupportMatrixClient {
         continue;
       await this.client.decryptEventIfNeeded(event);
       const info = await crypto.getEncryptionInfoForEvent(event);
-      const text = event.getContent();
+      const text = event.getOriginalContent();
       if (!event.isDecryptionFailure() && text.msgtype !== "m.text" && text.msgtype !== "m.notice")
         continue;
       result.push({
