@@ -15,6 +15,13 @@ homeserver. Successful proofs are retained as digests to prevent replay. No
 display name, email address or client-supplied requester ID establishes identity.
 One Matrix account can belong to only one active profile binding.
 
+The proof exchange occurs outside database locks. Before persisting it, linking
+rechecks profile authority and joins the same settings transaction lock used by
+configuration writes. A proof started under a previous coordinator cannot
+replace a link created under the current revision. Profile deletion purges links
+and challenges; a fresh proof can reclaim a missing profile's orphaned binding
+if its best-effort cleanup was interrupted.
+
 A new link receives an opaque binding ID. The worker isolates agent context by
 that ID. Unlinking, relinking, a changed profile PIN revision, account disablement
 or a changed Matrix/worker identity stops admission. No positive decision may be
@@ -93,6 +100,8 @@ hide its messages before another identity renders.
 
 Backup restore discards links and pending challenges, requiring new consent.
 Consumed proof digests are carried from the live server so restore cannot make
-them reusable. The configuration and service credentials remain paired with
+them reusable, including backups whose schema predates support chat. The
+credential carry creates the replay ledger before startup applies the matching
+idempotent migration. The configuration and service credentials remain paired with
 the live server's approved endpoints. Conversation retention and encrypted
 device recovery belong to Matrix and the isolated agent deployment.

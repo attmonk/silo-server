@@ -4,6 +4,9 @@
 
 ./internal/matrixchat TestVerifiedRoomAdmissionAndRevocationDB
 ./internal/matrixchat TestMatrixIdentityClaimConcurrencyDB
+./internal/matrixchat TestInFlightIdentityProofCannotReplaceNewConfigurationDB
+./internal/api/handlers TestProfileDeletionReleasesMatrixIdentityDB
+./internal/backup TestMatrixReplayLedgerSurvivesOlderSchemaRestoreDB
 
 # Library visibility, rating ceilings, mixed catalogs, and section results.
 ./internal/catalog TestDualLibraryItemDeniedByDisabledLibraryDB

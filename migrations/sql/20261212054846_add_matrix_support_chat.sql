@@ -9,7 +9,7 @@ CREATE TABLE support_matrix_link_challenges (
     PRIMARY KEY (user_id, profile_id)
 );
 
-CREATE TABLE support_matrix_used_proofs (
+CREATE TABLE IF NOT EXISTS support_matrix_used_proofs (
     proof_hash bytea PRIMARY KEY,
     used_at timestamptz NOT NULL DEFAULT now()
 );

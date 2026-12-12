@@ -42,7 +42,7 @@ type SupportChatLinkInput struct {
 
 func supportChatActor(ctx context.Context) (matrixchat.Actor, error) {
 	c := claimsFrom(ctx)
-	if c == nil || c.TokenType != auth.TokenTypeAccess || c.SessionID == "" || c.ImpersonatorUserID != nil || c.SessionPurpose != "" && c.SessionPurpose != "account" {
+	if !c.IsOwnLoginSession() || c.TokenType != auth.TokenTypeAccess {
 		return matrixchat.Actor{}, NewProblem(TypePermissionDenied, "A personal login session is required.")
 	}
 	return matrixchat.Actor{UserID: c.UserID, ProfileID: profileFrom(ctx), SessionID: c.SessionID}, nil
@@ -50,7 +50,7 @@ func supportChatActor(ctx context.Context) (matrixchat.Actor, error) {
 
 func supportChatProblem(err error) error {
 	switch {
-	case errors.Is(err, matrixchat.ErrInvalidProof), errors.Is(err, matrixchat.ErrDenied):
+	case errors.Is(err, matrixchat.ErrInvalidProof), errors.Is(err, matrixchat.ErrDenied), errors.Is(err, matrixchat.ErrProfileMissing):
 		return NewProblem(TypePermissionDenied, "Support chat authorization could not be verified.")
 	case errors.Is(err, matrixchat.ErrConflict):
 		return NewProblem(TypeConflict, "The Matrix identity or room is already bound.")
@@ -152,8 +152,8 @@ func registerSupportChatLinking(reg *Registry) {
 		}
 		return &SupportChatConnectionOutput{Body: supportChatConnection(config, link)}, nil
 	})
-	unlink := supportChatUserOperation(http.MethodDelete, "/connection", "unlinkSupportChatAccount", "Remove this profile's Matrix link and pending challenges. Repeating is safe. Existing Matrix messages and unrelated Element devices are not deleted or revoked.")
-	unlink.RetrySafety = RetrySafetyNaturalIdempotent
+	unlink := supportChatUserOperation(http.MethodDelete, "/connection", "unlinkSupportChatAccount", "Remove this profile's current Matrix link and pending challenges. Do not retry automatically after an uncertain response: a delayed retry could remove a newly linked identity. Read connection state instead. Existing Matrix messages and unrelated Element devices are not deleted or revoked.")
+	unlink.RetrySafety = RetrySafetyNonRetryable
 	unlink.DemoRestricted = true
 	Register(reg, unlink, func(ctx context.Context, _ *struct{}) (*struct{}, error) {
 		a, err := supportChatActor(ctx)

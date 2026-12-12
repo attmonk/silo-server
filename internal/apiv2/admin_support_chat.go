@@ -53,7 +53,7 @@ func registerAdminSupportChat(reg *Registry) {
 		}
 		return &AdminSupportChatOutput{Body: adminSupportChatConfiguration(config)}, nil
 	})
-	save := Operation{Operation: humaOp(http.MethodPost, Prefix+"/admin/support-chat/configuration", "configureSupportChat", "support-chat", "Save the administrator-approved Matrix origins and bot identity. Credentials are encrypted at rest. Empty credentials preserve existing values; missing credentials are generated once. Identity or worker-origin changes invalidate previous links. Repeating an identical save preserves generation and credentials."), Class: ClassActingAdmin, DemoRestricted: true, ServiceBacked: true, RetrySafety: RetrySafetyNaturalIdempotent}
+	save := Operation{Operation: humaOp(http.MethodPost, Prefix+"/admin/support-chat/configuration", "configureSupportChat", "support-chat", "Save the administrator-approved Matrix origins and bot identity. Credentials are encrypted at rest. Empty credentials preserve existing values; missing credentials are generated and shown once. Identity or worker-origin changes invalidate previous links. Do not retry automatically after an uncertain response: read configuration state and explicitly replace service keys if their first response was lost."), Class: ClassActingAdmin, DemoRestricted: true, ServiceBacked: true, RetrySafety: RetrySafetyNonRetryable}
 	save.MaxBodyBytes = 16 << 10
 	Register(reg, save, func(ctx context.Context, in *AdminSupportChatUpdateInput) (*AdminSupportChatSavedOutput, error) {
 		if reg.deps.MatrixSupport == nil {

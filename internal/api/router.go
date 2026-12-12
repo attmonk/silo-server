@@ -3177,6 +3177,9 @@ func newChiRouter(deps Dependencies) chi.Router {
 	}
 	v2deps.AdminAccessGroups = accessGroupHandler
 	v2deps.MatrixSupport = newMatrixSupportService(&deps, settingsRepo, userRepo)
+	if profileHandler != nil && v2deps.MatrixSupport != nil {
+		profileHandler.MatrixSupportPurger = v2deps.MatrixSupport
+	}
 	if deps.ActivityLogRepo != nil {
 		v2deps.AdminAccountActivity = deps.ActivityLogRepo
 	}

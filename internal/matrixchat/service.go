@@ -4,12 +4,14 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"net/http"
 	"strings"
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -32,10 +34,14 @@ func (s *Service) Configuration(ctx context.Context) (Config, error) {
 }
 
 func (s *Service) Configure(ctx context.Context, config Config) (Config, error) {
-	err := s.settings.UpdateValueAtomic(ctx, ConfigKey, func(value string) (string, error) {
-		var previous Config
-		if value != "" && json.Unmarshal([]byte(value), &previous) != nil {
-			return "", ErrUnavailable
+	config.IssuedWorkerKey, config.IssuedAdmissionKey = "", ""
+	err := s.settings.UpdateAtomicInTransaction(ctx, func(values map[string]string, tx pgx.Tx) (map[string]string, error) {
+		if tx == nil {
+			return nil, ErrUnavailable
+		}
+		previous, err := decodeConfig(values[ConfigKey])
+		if err != nil {
+			return nil, err
 		}
 		if config.WorkerKey == "" {
 			config.WorkerKey = previous.WorkerKey
@@ -55,14 +61,14 @@ func (s *Service) Configure(ctx context.Context, config Config) (Config, error) 
 		config.WorkerURL = strings.TrimRight(config.WorkerURL, "/")
 		config.ElementURL = strings.TrimRight(config.ElementURL, "/")
 		if err := config.validate(); err != nil {
-			return "", err
+			return nil, err
 		}
 		config.Revision = previous.Revision
 		if config.Revision == "" || config.HomeserverURL != previous.HomeserverURL || config.ServerName != previous.ServerName || config.BotUserID != previous.BotUserID || config.WorkerURL != previous.WorkerURL {
 			config.Revision = uuid.NewString()
 		}
 		data, err := json.Marshal(config)
-		return string(data), err
+		return map[string]string{ConfigKey: string(data)}, err
 	})
 	return config, err
 }
@@ -125,7 +131,50 @@ func (s *Service) CompleteLink(ctx context.Context, a Actor, challenge, server, 
 	if err != nil {
 		return nil, err
 	}
-	return s.store.completeLink(ctx, a, config.Revision, challenge, mxid, server+"\x00"+token, pinRevision)
+	currentPIN, err := s.authorize(ctx, a)
+	if err != nil {
+		return nil, err
+	}
+	if currentPIN != pinRevision {
+		return nil, ErrDenied
+	}
+	orphaned, err := s.orphanedIdentity(ctx, a, config.Revision, mxid)
+	if err != nil {
+		return nil, err
+	}
+	claim := linkClaim{Actor: a, ConfigRevision: config.Revision, ChallengeHash: digest(challenge), MatrixUserID: mxid, ProofHash: digest(server + "\x00" + token), PINRevision: pinRevision, OrphanedBindingID: orphaned}
+	var linked *Link
+	err = s.settings.UpdateAtomicInTransaction(ctx, func(values map[string]string, tx pgx.Tx) (map[string]string, error) {
+		if tx == nil {
+			return nil, ErrUnavailable
+		}
+		current, readErr := decodeConfig(values[ConfigKey])
+		if readErr != nil || !current.Enabled || current.Revision != config.Revision {
+			return nil, ErrUnavailable
+		}
+		var linkErr error
+		linked, linkErr = s.store.completeLink(ctx, tx, claim)
+		return nil, linkErr
+	})
+	return linked, err
+}
+
+func (s *Service) orphanedIdentity(ctx context.Context, actor Actor, revision, mxid string) (string, error) {
+	owner, err := s.store.byIdentity(ctx, mxid)
+	if err != nil || owner == nil {
+		return "", err
+	}
+	if owner.ConfigRevision != revision || owner.UserID == actor.UserID && owner.ProfileID == actor.ProfileID {
+		return "", nil
+	}
+	_, err = s.authorize(ctx, Actor{UserID: owner.UserID, ProfileID: owner.ProfileID})
+	if errors.Is(err, ErrProfileMissing) {
+		return owner.BindingID, nil
+	}
+	if errors.Is(err, ErrDenied) {
+		return "", nil
+	}
+	return "", err
 }
 
 func (s *Service) Connection(ctx context.Context, a Actor) (Config, *Link, error) {
@@ -152,6 +201,10 @@ func (s *Service) Unlink(ctx context.Context, a Actor) error {
 		return err
 	}
 	return s.store.unlink(ctx, a)
+}
+
+func (s *Service) PurgeProfile(ctx context.Context, userID int, profileID string) error {
+	return s.store.unlink(ctx, Actor{UserID: userID, ProfileID: profileID})
 }
 
 type RoomRequest struct {

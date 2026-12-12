@@ -566,6 +566,9 @@ func (l PGLoader) CarryCredentials(ctx context.Context, dbURL, liveURL string) (
 		if err := preparePluginCredentialCarry(ctx, tx, liveState); err != nil {
 			return err
 		}
+		if err := prepareMatrixReplayCarry(ctx, tx); err != nil {
+			return err
+		}
 		// A backup of an older schema may predate a table.
 		present, presentErr := tablesPresent(ctx, tx, append(slices.Clone(tables), scrubbed...))
 		if presentErr != nil {

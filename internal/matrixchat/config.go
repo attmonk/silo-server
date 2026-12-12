@@ -11,16 +11,19 @@ import (
 	"net/url"
 	"strings"
 	"time"
+
+	"github.com/jackc/pgx/v5"
 )
 
 const ConfigKey = "support.matrix.config"
 
 var (
-	ErrUnavailable   = errors.New("matrix support chat is unavailable")
-	ErrInvalidProof  = errors.New("invalid Matrix identity proof")
-	ErrDenied        = errors.New("matrix support access denied")
-	ErrConflict      = errors.New("matrix support binding conflicts with existing state")
-	ErrInvalidConfig = errors.New("invalid Matrix support configuration")
+	ErrUnavailable    = errors.New("matrix support chat is unavailable")
+	ErrInvalidProof   = errors.New("invalid Matrix identity proof")
+	ErrDenied         = errors.New("matrix support access denied")
+	ErrConflict       = errors.New("matrix support binding conflicts with existing state")
+	ErrInvalidConfig  = errors.New("invalid Matrix support configuration")
+	ErrProfileMissing = errors.New("matrix support profile no longer exists")
 )
 
 type Config struct {
@@ -39,7 +42,7 @@ type Config struct {
 
 type Settings interface {
 	Get(context.Context, string) (string, error)
-	UpdateValueAtomic(context.Context, string, func(string) (string, error)) error
+	UpdateAtomicInTransaction(context.Context, func(map[string]string, pgx.Tx) (map[string]string, error)) error
 }
 
 func loadConfig(ctx context.Context, settings Settings) (Config, error) {
@@ -48,13 +51,15 @@ func loadConfig(ctx context.Context, settings Settings) (Config, error) {
 	if err != nil {
 		return c, ErrUnavailable
 	}
-	if value == "" {
-		return c, nil
-	}
-	if json.Unmarshal([]byte(value), &c) != nil {
+	return decodeConfig(value)
+}
+
+func decodeConfig(value string) (Config, error) {
+	var config Config
+	if value != "" && json.Unmarshal([]byte(value), &config) != nil {
 		return Config{}, ErrUnavailable
 	}
-	return c, nil
+	return config, nil
 }
 
 func (c Config) validate() error {

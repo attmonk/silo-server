@@ -6290,7 +6290,7 @@ export interface paths {
     /** Read the Matrix support configuration without disclosing service credentials. */
     get: operations["getAdminSupportChatConfiguration"];
     put?: never;
-    /** Save the administrator-approved Matrix origins and bot identity. Credentials are encrypted at rest. Empty credentials preserve existing values; missing credentials are generated once. Identity or worker-origin changes invalidate previous links. Repeating an identical save preserves generation and credentials. */
+    /** Save the administrator-approved Matrix origins and bot identity. Credentials are encrypted at rest. Empty credentials preserve existing values; missing credentials are generated and shown once. Identity or worker-origin changes invalidate previous links. Do not retry automatically after an uncertain response: read configuration state and explicitly replace service keys if their first response was lost. */
     post: operations["configureSupportChat"];
     delete?: never;
     options?: never;
@@ -14760,7 +14760,7 @@ export interface paths {
     put?: never;
     /** Consume the login-bound challenge and a fresh Matrix OpenID proof at the approved homeserver. Proofs cannot be reused or silently reassign another profile's identity. Read connection after an uncertain response; do not retry automatically. */
     post: operations["linkSupportChatAccount"];
-    /** Remove this profile's Matrix link and pending challenges. Repeating is safe. Existing Matrix messages and unrelated Element devices are not deleted or revoked. */
+    /** Remove this profile's current Matrix link and pending challenges. Do not retry automatically after an uncertain response: a delayed retry could remove a newly linked identity. Read connection state instead. Existing Matrix messages and unrelated Element devices are not deleted or revoked. */
     delete: operations["unlinkSupportChatAccount"];
     options?: never;
     head?: never;

@@ -31,7 +31,7 @@ func newMatrixSupportService(deps *Dependencies, settings serversettings.Setting
 			return 0, err
 		}
 		if profile == nil {
-			return 0, matrixchat.ErrDenied
+			return 0, matrixchat.ErrProfileMissing
 		}
 		return profile.PINRevision, nil
 	})
