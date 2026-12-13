@@ -76353,10 +76353,28 @@
       "value": "Subtitle updated"
     }
   ],
+  "web.admin.supportChat.access": [
+    {
+      "type": 0,
+      "value": "Who can use Support?"
+    }
+  ],
+  "web.admin.supportChat.accessHelp": [
+    {
+      "type": 0,
+      "value": "Each account must link its own Matrix identity. Removing access stops new messages without deleting room history."
+    }
+  ],
   "web.admin.supportChat.admissionKey": [
     {
       "type": 0,
       "value": "Worker-to-Silo key"
+    }
+  ],
+  "web.admin.supportChat.all": [
+    {
+      "type": 0,
+      "value": "All authenticated users"
     }
   ],
   "web.admin.supportChat.bot": [
@@ -76449,6 +76467,12 @@
       "value": "Store these keys securely for the worker connection. They will not be shown again."
     }
   ],
+  "web.admin.supportChat.groups": [
+    {
+      "type": 0,
+      "value": "Access groups"
+    }
+  ],
   "web.admin.supportChat.homeserver": [
     {
       "type": 0,
@@ -76485,10 +76509,22 @@
       "value": "Could not load support chat settings."
     }
   ],
+  "web.admin.supportChat.off": [
+    {
+      "type": 0,
+      "value": "Disabled"
+    }
+  ],
   "web.admin.supportChat.openElement": [
     {
       "type": 0,
       "value": "Open Element"
+    }
+  ],
+  "web.admin.supportChat.pick": [
+    {
+      "type": 0,
+      "value": "Select at least one user or group."
     }
   ],
   "web.admin.supportChat.reload": [
@@ -76507,6 +76543,12 @@
     {
       "type": 0,
       "value": "Support chat settings saved."
+    }
+  ],
+  "web.admin.supportChat.selected": [
+    {
+      "type": 0,
+      "value": "Selected users or groups"
     }
   ],
   "web.admin.supportChat.serverName": [
@@ -76537,6 +76579,12 @@
     {
       "type": 0,
       "value": "Support chat"
+    }
+  ],
+  "web.admin.supportChat.users": [
+    {
+      "type": 0,
+      "value": "Users"
     }
   ],
   "web.admin.supportChat.verification": [
@@ -85511,6 +85559,12 @@
       "value": "Send a message to start the conversation."
     }
   ],
+  "web.attmonk.supportChat.enroll": [
+    {
+      "type": 0,
+      "value": "Verify SupportBot with Silo"
+    }
+  ],
   "web.attmonk.supportChat.failed": [
     {
       "type": 0,
@@ -85656,7 +85710,7 @@
   "web.attmonk.supportChat.trustRequired": [
     {
       "type": 0,
-      "value": "Verify this device and the support agent in Element before sending. Only verified devices receive messages."
+      "value": "Verify this device with Element first. Then verify SupportBot through Silo to trust its Matrix identity and allow your signed devices to receive encrypted replies."
     }
   ],
   "web.attmonk.supportChat.unavailable": [

@@ -900,6 +900,7 @@ export const v2Operations = {
   "POST /api/v2/support-chat/room": "createSupportChatRoom",
   "POST /api/v2/support-chat/room-bindings/check": "checkSupportChatRoomBinding",
   "POST /api/v2/support-chat/room-bindings/complete": "completeSupportChatRoomBinding",
+  "POST /api/v2/support-chat/verify-device": "verifySupportChatDevice",
   "POST /api/v2/sync/progress": "syncProgress",
   "POST /api/v2/sync/progress/snapshots": "createProgressBootstrapSnapshot",
   "POST /api/v2/watch-providers/{provider}/auth/api-key": "connectWatchProviderAPIKey",

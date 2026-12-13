@@ -6,8 +6,8 @@ import (
 )
 
 // Private staging images supply semicolon-separated Silo ID and Matrix ID pairs via -ldflags
-// -X .../matrixchat.pilotPair=123,@tester:example.org. This can only restrict
-// the administrator's settings. A malformed restriction denies all access.
+// -X .../matrixchat.pilotPair=123,@tester:example.org. These initialize
+// the selected audience and keep those accounts bound to their original MXIDs.
 var pilotPair string
 
 func PilotAllows(userID int, mxid string) bool {

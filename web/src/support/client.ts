@@ -1,3 +1,4 @@
+import { masterPublicKey, signVerifiedBot } from "./identity";
 import {
   ClientEvent,
   createClient,
@@ -219,6 +220,27 @@ export class SupportMatrixClient {
     )
       throw new SupportChatError("unsafeRoom");
     this.assertActive();
+  }
+  async enroll(room: string, confirm: (master: string, botMaster: string) => Promise<void>) {
+    await this.checkRoom(room);
+    const crypto = this.client.getCrypto()!;
+    const { userId, deviceId } = this.session;
+    await crypto.getUserDeviceInfo([userId, this.bot], true);
+    const own = await crypto.getDeviceVerificationStatus(userId, deviceId);
+    if (!own?.isVerified() || !own.signedByOwner) throw new SupportChatError("trustRequired");
+    const read = async (user: string) =>
+      masterPublicKey((await crypto.getUserCrossSigningKeys(user))?.master_key, user);
+    const master = await read(userId),
+      botMaster = await read(this.bot);
+    this.assertActive();
+    await confirm(master, botMaster);
+    await this.checkRoom(room);
+    if ((await read(userId)) !== master || (await read(this.bot)) !== botMaster)
+      throw new SupportChatError("mismatch");
+    if (!(await crypto.getUserVerificationStatus(this.bot)).isCrossSigningVerified()) {
+      await signVerifiedBot(crypto, this.bot, botMaster, () => this.assertActive());
+    }
+    if (!(await this.trusted())) throw new SupportChatError("trustRequired");
   }
   async trusted(): Promise<boolean> {
     this.assertActive();

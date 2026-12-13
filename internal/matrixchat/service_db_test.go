@@ -73,7 +73,19 @@ func TestVerifiedRoomAdmissionAndRevocationDB(t *testing.T) {
 	hs := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/room-bindings" {
 			workerKey = r.Header.Get("X-Silo-Support-Worker-Key")
-			if err := json.NewDecoder(r.Body).Decode(&request); err != nil {
+			var raw json.RawMessage
+			if err := json.NewDecoder(r.Body).Decode(&raw); err != nil {
+				t.Error(err)
+			}
+			var proof matrixchat.Enrollment
+			if json.Unmarshal(raw, &proof) == nil && proof.Operation == "verify-device" {
+				if proof.Sender != "@alice:example.test" || proof.RoomID != "!room:example.test" || proof.BindingID != request.BindingID || proof.Device != "BROWSER" {
+					t.Error("unexpected identity")
+				}
+				w.WriteHeader(204)
+				return
+			}
+			if err := json.Unmarshal(raw, &request); err != nil {
 				t.Error(err)
 			}
 			w.WriteHeader(http.StatusAccepted)
@@ -123,6 +135,39 @@ func TestVerifiedRoomAdmissionAndRevocationDB(t *testing.T) {
 	if err := svc.CompleteRoom(t.Context(), cfg.AdmissionKey, callback); err != nil {
 		t.Fatalf("callback replay: %v", err)
 	}
+	t.Run("Enrollment requires a live profile and binding", func(t *testing.T) {
+		enroll := func(id string) error {
+			return svc.EnrollDevice(t.Context(), actor, id, "BROWSER", strings.Repeat("a", 43), strings.Repeat("b", 43))
+		}
+		if !errors.Is(enroll(uuid.NewString()), matrixchat.ErrDenied) {
+			t.Fatal("accepted different binding")
+		}
+		if err := enroll(link.BindingID); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := pool.Exec(t.Context(), "ALTER TABLE users ADD enabled boolean DEFAULT true, ADD access_group_id integer DEFAULT 14"); err != nil {
+			t.Fatal(err)
+		}
+		restricted := cfg
+		restricted.AccessMode = "selected"
+		restricted.Groups = "14"
+		if _, err := svc.Configure(t.Context(), restricted); err != nil {
+			t.Fatal(err)
+		}
+		if err := enroll(link.BindingID); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := pool.Exec(t.Context(), "UPDATE users SET access_group_id=NULL"); err != nil {
+			t.Fatal(err)
+		}
+		if !errors.Is(enroll(link.BindingID), matrixchat.ErrDenied) {
+			t.Fatal("enrolled after group removal")
+		}
+		cfg.AccessMode = "all"
+		if _, err := svc.Configure(t.Context(), cfg); err != nil {
+			t.Fatal(err)
+		}
+	})
 	bad := callback
 	bad.RoomID = "!different:example.test"
 	if err := svc.CompleteRoom(t.Context(), cfg.AdmissionKey, bad); !errors.Is(err, matrixchat.ErrConflict) {

@@ -80189,10 +80189,28 @@
       "value": "\u200F\u202ESubtitle updated\u202C"
     }
   ],
+  "web.admin.supportChat.access": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EWho can use Support?\u202C"
+    }
+  ],
+  "web.admin.supportChat.accessHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EEach account must link its own Matrix identity. Removing access stops new messages without deleting room history.\u202C"
+    }
+  ],
   "web.admin.supportChat.admissionKey": [
     {
       "type": 0,
       "value": "\u200F\u202EWorker-to-Silo key\u202C"
+    }
+  ],
+  "web.admin.supportChat.all": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EAll authenticated users\u202C"
     }
   ],
   "web.admin.supportChat.bot": [
@@ -80285,6 +80303,12 @@
       "value": "\u200F\u202EStore these keys securely for the worker connection. They will not be shown again.\u202C"
     }
   ],
+  "web.admin.supportChat.groups": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EAccess groups\u202C"
+    }
+  ],
   "web.admin.supportChat.homeserver": [
     {
       "type": 0,
@@ -80321,10 +80345,22 @@
       "value": "\u200F\u202ECould not load support chat settings.\u202C"
     }
   ],
+  "web.admin.supportChat.off": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EDisabled\u202C"
+    }
+  ],
   "web.admin.supportChat.openElement": [
     {
       "type": 0,
       "value": "\u200F\u202EOpen Element\u202C"
+    }
+  ],
+  "web.admin.supportChat.pick": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESelect at least one user or group.\u202C"
     }
   ],
   "web.admin.supportChat.reload": [
@@ -80343,6 +80379,12 @@
     {
       "type": 0,
       "value": "\u200F\u202ESupport chat settings saved.\u202C"
+    }
+  ],
+  "web.admin.supportChat.selected": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESelected users or groups\u202C"
     }
   ],
   "web.admin.supportChat.serverName": [
@@ -80373,6 +80415,12 @@
     {
       "type": 0,
       "value": "\u200F\u202ESupport chat\u202C"
+    }
+  ],
+  "web.admin.supportChat.users": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EUsers\u202C"
     }
   ],
   "web.admin.supportChat.verification": [
@@ -89799,6 +89847,12 @@
       "value": "\u200F\u202ESend a message to start the conversation.\u202C"
     }
   ],
+  "web.attmonk.supportChat.enroll": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EVerify SupportBot with Silo\u202C"
+    }
+  ],
   "web.attmonk.supportChat.failed": [
     {
       "type": 0,
@@ -89944,7 +89998,7 @@
   "web.attmonk.supportChat.trustRequired": [
     {
       "type": 0,
-      "value": "\u200F\u202EVerify this device and the support agent in Element before sending. Only verified devices receive messages.\u202C"
+      "value": "\u200F\u202EVerify this device with Element first. Then verify SupportBot through Silo to trust its Matrix identity and allow your signed devices to receive encrypted replies.\u202C"
     }
   ],
   "web.attmonk.supportChat.unavailable": [
