@@ -21,7 +21,8 @@ import { SettingsPageHeader } from "@/components/settings/SettingsPageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Switch } from "@/components/ui/switch";
+import { listAdminUsers } from "@/api/v2/adminUsers";
+import { listAccessGroups } from "@/api/v2/accessGroups";
 import { useAuth } from "@/hooks/useAuth";
 import { useReportUnsavedChanges } from "@/hooks/useUnsavedChanges";
 import { useT, type MessageKey } from "@/i18n";
@@ -36,6 +37,9 @@ type Receipt = { workerKey?: string; admissionKey?: string };
 function toDraft(base: SupportChatConfiguration): Draft {
   return {
     enabled: base.enabled,
+    access_mode: base.access_mode ?? "selected",
+    user_ids: base.user_ids ?? "",
+    group_ids: base.group_ids ?? "",
     homeserver_url: base.homeserver_url ?? "",
     server_name: base.server_name,
     bot_user_id: base.bot_user_id,
@@ -103,6 +107,8 @@ function SupportChatEditor() {
     event.preventDefault();
     const { base, draft } = staged;
     if (!base || !draft || !staged.changes || saving || failure || receipt) return;
+    if (draft.enabled && draft.access_mode === "selected" && !draft.user_ids && !draft.group_ids)
+      return;
     const session = captureSessionIdentity();
     const authority = captureProfileRequestContext();
     const current = () =>
@@ -152,6 +158,20 @@ function SupportChatEditor() {
   }
 
   const draft = staged.draft;
+  const selected = !!draft?.enabled && draft.access_mode === "selected";
+  const users = useQuery({
+    queryKey: [...queryKey, "users"],
+    queryFn: () => listAdminUsers(),
+    enabled: selected,
+    retry: false,
+  });
+  const groups = useQuery({
+    queryKey: [...queryKey, "groups"],
+    queryFn: () => listAccessGroups(),
+    enabled: selected,
+    retry: false,
+  });
+  const empty = selected && !draft?.user_ids && !draft?.group_ids;
   return (
     <div className="flex h-full flex-col">
       <SettingsPageHeader title={t("web.admin.supportChat.title")} className="mb-8" />
@@ -219,18 +239,79 @@ function SupportChatEditor() {
                 description={t("web.admin.supportChat.identityChange")}
               >
                 <SettingFieldRow
-                  label={t("web.admin.supportChat.enabled")}
-                  htmlFor={`${id}-enabled`}
-                  description={t("web.admin.supportChat.enabledHelp")}
+                  label={t("web.admin.supportChat.access")}
+                  htmlFor={id + "-access"}
+                  description={t("web.admin.supportChat.accessHelp")}
                 >
-                  <Switch
-                    id={`${id}-enabled`}
-                    checked={draft.enabled}
-                    onCheckedChange={(enabled) =>
-                      staged.update((previous) => ({ ...previous, enabled }))
-                    }
-                  />
+                  <select
+                    id={id + "-access"}
+                    className="bg-background border-input w-full rounded-md border px-3 py-2 text-sm"
+                    value={draft.enabled ? draft.access_mode : "off"}
+                    onChange={(event) => {
+                      const mode = event.target.value;
+                      staged.update((previous) => ({
+                        ...previous,
+                        enabled: mode !== "off",
+                        access_mode: mode === "all" ? "all" : "selected",
+                      }));
+                    }}
+                  >
+                    {(["off", "selected", "all"] as const).map((mode) => (
+                      <option value={mode} key={mode}>
+                        {t(`web.admin.supportChat.${mode}`)}
+                      </option>
+                    ))}
+                  </select>
                 </SettingFieldRow>
+                {selected &&
+                  (["user_ids", "group_ids"] as const).map((field) => {
+                    const query = field === "user_ids" ? users : groups;
+                    const chosen = new Set(
+                      draft[field]
+                        .split(",")
+                        .map((x) => x.trim())
+                        .filter(Boolean),
+                    );
+                    const entries = (query.data ?? []).map((item) => ({
+                      id: String(item.id),
+                      name: "username" in item ? item.username : item.name,
+                    }));
+                    return (
+                      <fieldset key={field} className="py-3">
+                        <legend className="text-sm font-medium">
+                          {t(
+                            field === "user_ids"
+                              ? "web.admin.supportChat.users"
+                              : "web.admin.supportChat.groups",
+                          )}
+                        </legend>
+                        {query.isError ? (
+                          <p role="alert">{t("web.admin.supportChat.loadFailed")}</p>
+                        ) : query.isPending ? (
+                          <Skeleton className="h-10" />
+                        ) : (
+                          <div className="grid max-h-56 gap-2 overflow-y-auto sm:grid-cols-2">
+                            {entries.map((item) => (
+                              <label className="flex items-center gap-2 text-sm" key={item.id}>
+                                <input
+                                  type="checkbox"
+                                  checked={chosen.has(item.id)}
+                                  onChange={(event) => {
+                                    if (event.target.checked) chosen.add(item.id);
+                                    else chosen.delete(item.id);
+                                    const next = [...chosen].join(",");
+                                    staged.update((previous) => ({ ...previous, [field]: next }));
+                                  }}
+                                />
+                                {item.name}
+                              </label>
+                            ))}
+                          </div>
+                        )}
+                      </fieldset>
+                    );
+                  })}
+                {empty && <p role="alert">{t("web.admin.supportChat.pick")}</p>}
                 {identityFields.map(([field, label, help, origin]) => (
                   <SettingFieldRow
                     key={field}
@@ -305,7 +386,9 @@ function SupportChatEditor() {
         onSave={() => form.current?.requestSubmit()}
         onDiscard={staged.reset}
         isSaving={saving}
-        canSave={!failure && !receipt}
+        canSave={
+          !failure && !receipt && !empty && (!selected || (users.isSuccess && groups.isSuccess))
+        }
       />
     </div>
   );

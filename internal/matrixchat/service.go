@@ -23,16 +23,22 @@ type Service struct {
 	matrix    *MatrixClient
 	http      *http.Client
 	authorize Authorize
+	profile   Authorize
 }
 
 func NewService(pool *pgxpool.Pool, settings Settings, client *http.Client, authorize Authorize) *Service {
-	guarded := func(ctx context.Context, a Actor) (int64, error) {
-		if !PilotAllows(a.UserID, "") {
+	svc := &Service{profile: authorize, settings: settings, store: &Store{pool: pool}, matrix: NewMatrixClient(client), http: boundedHTTPClient(client)}
+	svc.authorize = func(ctx context.Context, a Actor) (int64, error) {
+		c, err := loadConfig(ctx, settings)
+		if err != nil {
+			return 0, err
+		}
+		if !svc.allowed(ctx, c, a.UserID, "") {
 			return 0, ErrDenied
 		}
 		return authorize(ctx, a)
 	}
-	return &Service{settings: settings, store: &Store{pool: pool}, matrix: NewMatrixClient(client), http: boundedHTTPClient(client), authorize: guarded}
+	return svc
 }
 
 func (s *Service) Configuration(ctx context.Context) (Config, error) {
@@ -57,6 +63,9 @@ func (s *Service) ConfigureGuarded(ctx context.Context, config Config, guard fun
 			if err := guard(previous); err != nil {
 				return nil, err
 			}
+		}
+		if config.AccessMode == "" {
+			config.AccessMode, config.Users, config.Groups = previous.AccessMode, previous.Users, previous.Groups
 		}
 		if config.WorkerKey == "" {
 			config.WorkerKey = previous.WorkerKey
@@ -164,7 +173,7 @@ func (s *Service) CompleteLink(ctx context.Context, a Actor, challenge, server, 
 	if err != nil {
 		return nil, err
 	}
-	if !PilotAllows(a.UserID, mxid) {
+	if !s.allowed(ctx, config, a.UserID, mxid) {
 		return nil, ErrDenied
 	}
 	currentPIN, err := s.authorize(ctx, a)
@@ -185,7 +194,7 @@ func (s *Service) CompleteLink(ctx context.Context, a Actor, challenge, server, 
 			return nil, ErrUnavailable
 		}
 		current, readErr := decodeConfig(values[ConfigKey])
-		if readErr != nil || !current.Enabled || current.Revision != config.Revision {
+		if readErr != nil || !current.Enabled || current.Revision != config.Revision || current.AccessMode != config.AccessMode || current.Users != config.Users || current.Groups != config.Groups {
 			return nil, ErrUnavailable
 		}
 		var linkErr error
@@ -203,7 +212,7 @@ func (s *Service) orphanedIdentity(ctx context.Context, actor Actor, revision, m
 	if owner.ConfigRevision != revision || owner.UserID == actor.UserID && owner.ProfileID == actor.ProfileID {
 		return "", nil
 	}
-	_, err = s.authorize(ctx, Actor{UserID: owner.UserID, ProfileID: owner.ProfileID})
+	_, err = s.profile(ctx, Actor{UserID: owner.UserID, ProfileID: owner.ProfileID})
 	if errors.Is(err, ErrProfileMissing) {
 		return owner.BindingID, nil
 	}
@@ -226,14 +235,14 @@ func (s *Service) Connection(ctx context.Context, a Actor) (Config, *Link, error
 	if err != nil {
 		return Config{}, nil, err
 	}
-	if link != nil && (!PilotAllows(a.UserID, link.MatrixUserID) || link.ConfigRevision != config.Revision || link.PINRevision != pinRevision) {
+	if link != nil && (!s.allowed(ctx, config, a.UserID, link.MatrixUserID) || link.ConfigRevision != config.Revision || link.PINRevision != pinRevision) {
 		link = nil
 	}
 	return config, link, nil
 }
 
 func (s *Service) Unlink(ctx context.Context, a Actor) error {
-	if _, err := s.authorize(ctx, a); err != nil {
+	if _, err := s.profile(ctx, a); err != nil {
 		return err
 	}
 	return s.store.unlink(ctx, a)
@@ -321,7 +330,7 @@ func (s *Service) CheckRoom(ctx context.Context, key, bindingID, challenge strin
 	if err != nil {
 		return RoomAuthorization{}, err
 	}
-	if link == nil || !PilotAllows(link.UserID, link.MatrixUserID) {
+	if link == nil || !s.allowed(ctx, config, link.UserID, link.MatrixUserID) {
 		return RoomAuthorization{}, nil
 	}
 	revision, err := s.authorize(ctx, Actor{UserID: link.UserID, ProfileID: link.ProfileID})
@@ -384,7 +393,7 @@ func (s *Service) Admit(ctx context.Context, key string, request AdmissionReques
 	if err != nil {
 		return Admission{}, err
 	}
-	if link == nil || !PilotAllows(link.UserID, link.MatrixUserID) {
+	if link == nil || !s.allowed(ctx, config, link.UserID, link.MatrixUserID) {
 		return Admission{}, nil
 	}
 	revision, err := s.authorize(ctx, Actor{UserID: link.UserID, ProfileID: link.ProfileID})
@@ -395,4 +404,80 @@ func (s *Service) Admit(ctx context.Context, key string, request AdmissionReques
 		return Admission{}, nil
 	}
 	return Admission{Admitted: true, BindingID: link.BindingID}, nil
+}
+
+// EnrollDevice exchanges public fingerprints over the independent Silo-to-worker
+// channel. The browser never receives service credentials or signing secrets.
+type Enrollment struct {
+	Operation string `json:"operation"`
+	BindingID string `json:"binding_id"`
+	RoomID    string `json:"room_id"`
+	Sender    string `json:"sender"`
+	Device    string `json:"device"`
+	Master    string `json:"master"`
+	BotMaster string `json:"bot_master"`
+}
+
+func (s *Service) EnrollDevice(ctx context.Context, a Actor, binding, device, master, botMaster string) error {
+	config, link, err := s.Connection(ctx, a)
+	if err != nil {
+		return err
+	}
+	if a.SessionID == "" || link == nil || link.BindingID != binding || link.RoomID == "" || device == "" || master == botMaster {
+		return ErrDenied
+	}
+	proof := Enrollment{"verify-device", binding, link.RoomID, link.MatrixUserID, device, master, botMaster}
+	data, err := json.Marshal(proof)
+	if err != nil {
+		return ErrUnavailable
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, config.WorkerURL+"/room-bindings", bytes.NewReader(data))
+	if err != nil {
+		return ErrUnavailable
+	}
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("X-Silo-Support-Worker-Key", config.WorkerKey)
+	resp, err := s.http.Do(req)
+	if err != nil {
+		return ErrUnavailable
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode == http.StatusForbidden {
+		return ErrDenied
+	}
+	if resp.StatusCode != http.StatusNoContent {
+		return ErrUnavailable
+	}
+	_, fresh, err := s.Connection(ctx, a)
+	if err != nil || fresh == nil || fresh.BindingID != binding || fresh.RoomID != link.RoomID {
+		return ErrDenied
+	}
+	return nil
+}
+
+// PersistPilot snapshots the original restricted audience before a later
+// upgrade can remove the pilot build flag. Never replace an admin selection.
+func (s *Service) PersistPilot(ctx context.Context) error {
+	if pilotPair == "" {
+		return nil
+	}
+	return s.settings.UpdateAtomicInTransaction(ctx, func(values map[string]string, tx pgx.Tx) (map[string]string, error) {
+		raw := values[ConfigKey]
+		var c Config
+		if raw == "" {
+			return nil, nil
+		}
+		if json.Unmarshal([]byte(raw), &c) != nil {
+			return nil, ErrUnavailable
+		}
+		if c.AccessMode != "" {
+			return nil, nil
+		}
+		c.applyDefaults()
+		if c.validateAccess() != nil {
+			return nil, ErrInvalidConfig
+		}
+		data, err := json.Marshal(c)
+		return map[string]string{ConfigKey: string(data)}, err
+	})
 }

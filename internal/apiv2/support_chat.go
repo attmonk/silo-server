@@ -79,9 +79,9 @@ func registerSupportChat(reg *Registry) {
 	Register(reg, op, func(ctx context.Context, _ *CapabilityInput) (*SupportChatCapabilitiesOutput, error) {
 		enabled := false
 		actor, _ := supportChatActor(ctx)
-		if svc := reg.deps.MatrixSupport; svc != nil && matrixchat.PilotAllows(actor.UserID, "") {
+		if svc := reg.deps.MatrixSupport; svc != nil {
 			var err error
-			enabled, err = svc.Enabled(ctx)
+			enabled, err = svc.Visible(ctx, actor.UserID)
 			if err != nil {
 				return nil, supportChatProblem(err)
 			}
@@ -89,6 +89,7 @@ func registerSupportChat(reg *Registry) {
 		return &SupportChatCapabilitiesOutput{Body: Capability{State: configuredCapabilityState(enabled)}}, nil
 	})
 	registerSupportChatConnection(reg)
+	registerSupportDevice(reg)
 	registerSupportChatLinking(reg)
 	registerSupportChatRoom(reg)
 	registerSupportChatService(reg)
@@ -197,5 +198,34 @@ func registerSupportChatRoom(reg *Registry) {
 			return nil, supportChatProblem(err)
 		}
 		return &SupportChatConnectionOutput{Body: supportChatConnection(config, link)}, nil
+	})
+}
+
+type SupportDeviceInput struct {
+	Body struct {
+		BindingID string `json:"binding_id" format:"uuid"`
+		Device    string `json:"device" minLength:"1" maxLength:"255"`
+		Master    string `json:"master" minLength:"43" maxLength:"43"`
+		BotMaster string `json:"bot_master" minLength:"43" maxLength:"43"`
+	}
+}
+
+func registerSupportDevice(reg *Registry) {
+	op := supportChatUserOperation(http.MethodPost, "/verify-device", "verifySupportChatDevice", "Compare the current profile's linked Matrix identity and bot public keys with the enrolled worker. Requires a signed device in the current private room.")
+	op.DemoRestricted = true
+	op.RetrySafety = RetrySafetyNaturalIdempotent
+	Register(reg, op, func(ctx context.Context, in *SupportDeviceInput) (*struct{}, error) {
+		a, err := supportChatActor(ctx)
+		if err != nil {
+			return nil, err
+		}
+		if reg.deps.MatrixSupport == nil {
+			return nil, unavailable("Matrix support chat")
+		}
+		b := in.Body
+		if err := reg.deps.MatrixSupport.EnrollDevice(ctx, a, b.BindingID, b.Device, b.Master, b.BotMaster); err != nil {
+			return nil, supportChatProblem(err)
+		}
+		return nil, nil
 	})
 }
