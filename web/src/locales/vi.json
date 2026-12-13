@@ -90806,6 +90806,222 @@
       "value": "Đã cập nhật phụ đề"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Khóa từ worker đến Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Tài khoản bot hỗ trợ"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Dùng một tài khoản Matrix riêng trên máy chủ này."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Các cài đặt này đã thay đổi trong một phiên khác. Tải lại trước khi lưu."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Kết nối"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Đã sao chép khóa"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Sao chép khóa"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Không thể sao chép khóa. Chọn và sao chép thủ công."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Thông tin xác thực worker"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Kết nối máy chủ Matrix và tác nhân hỗ trợ của bạn."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "URL Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "Địa chỉ gốc HTTPS mà người dùng mở để trò chuyện trong ứng dụng độc lập."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Bật trò chuyện hỗ trợ"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Bật sau khi đã kết nối và xác minh worker cùng các thiết bị mã hóa."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Lưu các khóa đã tạo"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Lưu trữ an toàn các khóa này cho kết nối worker. Các khóa sẽ không hiển thị lại."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "URL homeserver Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Địa chỉ gốc HTTPS của máy chủ Matrix của bạn, không kèm đường dẫn."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Việc thay đổi máy chủ Matrix, tài khoản bot hoặc URL worker sẽ gỡ các liên kết trò chuyện hiện có và cần đăng ký lại."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Để trống để giữ khóa đã lưu. Khóa còn thiếu sẽ được tạo khi bạn lưu. Dùng một khóa khác nhau cho mỗi chiều."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Tôi đã lưu các khóa này"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Không thể tải cài đặt trò chuyện hỗ trợ."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Mở Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Tải lại cài đặt"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Không thể xác nhận việc lưu. Tải lại cài đặt trước khi thử lại."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Đã lưu cài đặt trò chuyện hỗ trợ."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Tên máy chủ Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Phần sau dấu hai chấm trong ID người dùng Matrix của bạn."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix và worker tác nhân chạy dưới dạng các dịch vụ riêng. Cài đặt kết nối dùng chung của chúng được quản lý tại đây."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Đã lưu trữ khóa"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Trò chuyện hỗ trợ"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Xác minh thiết bị mã hóa"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Xác minh trình duyệt của bạn bằng Element và xác minh bot hỗ trợ trong cuộc trò chuyện riêng tư. Chỉ riêng thiết bị bot đã ký không xác minh được tài khoản bot."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "URL worker hỗ trợ"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Địa chỉ gốc HTTPS của worker hỗ trợ được kết nối với tác nhân của bạn."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Khóa từ Silo đến worker"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -100956,6 +101172,264 @@
     {
       "type": 1,
       "value": "username"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "Trình duyệt này không thể mở an toàn cuộc trò chuyện được mã hóa. Thay vào đó, dùng Element."
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "So sánh các số"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "Hủy liên kết tài khoản này?"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "Bắt đầu cuộc trò chuyện"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "Thiết bị này: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "Dấu vân tay thiết bị: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "Gửi tin nhắn để bắt đầu cuộc trò chuyện."
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "Không thể hoàn tất thao tác đó trong trò chuyện. Kiểm tra kết nối rồi thử lại."
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "Một số tin nhắn trước đó có thể cần khóa khôi phục của bạn hoặc một thiết bị Element đã xác minh."
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "Liên kết tài khoản Matrix này"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "Chỉ liên kết tài khoản Matrix của chính bạn. Thao tác này kết nối tài khoản đó với hồ sơ Silo hiện tại của bạn."
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "Tải tin nhắn cũ hơn"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "Tin nhắn"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "Tài khoản Matrix này không khớp với tài khoản đã liên kết. Đăng xuất khỏi trò chuyện và dùng tài khoản đã liên kết."
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "Các số khác nhau"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "Các số khớp nhau"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Mở trong Element"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "Trò chuyện đang mở trong một thẻ khác. Đóng ở thẻ đó trước khi tiếp tục tại đây."
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "Khôi phục lịch sử được mã hóa"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "Đã khôi phục lịch sử được mã hóa."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "Dùng khóa khôi phục từ tài khoản Matrix của bạn. Khóa được giữ trong thẻ này và không được gửi đến Silo."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "Khóa khôi phục"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "Kiểm tra kết nối"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "Gửi tin nhắn"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "Tin nhắn chưa được xác nhận. Kiểm tra cuộc trò chuyện trước khi gửi lại."
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "Đăng nhập vào Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "Đăng xuất khỏi trò chuyện"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "Đã đăng nhập với tư cách "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "Tiếp tục cuộc trò chuyện riêng tư của bạn tại đây hoặc trong Element."
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Hỗ trợ"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "Xác minh thiết bị này và nhân viên hỗ trợ trong Element trước khi gửi. Chỉ các thiết bị đã xác minh mới nhận được tin nhắn."
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "Trò chuyện hỗ trợ hiện không khả dụng."
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "Tin nhắn được mã hóa này không khả dụng trên thiết bị này."
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "Hủy liên kết tài khoản Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "Hủy liên kết sẽ dừng quyền truy cập của nhân viên hỗ trợ. Các tin nhắn Matrix hiện có vẫn còn trong Element."
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "Trò chuyện đã tạm dừng vì quyền riêng tư hoặc thành viên của phòng đã thay đổi."
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "Đã xác minh thiết bị"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "Xác minh thiết bị này"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "Mở Element trên một thiết bị tin cậy và chấp nhận yêu cầu xác minh. So sánh cả ba số trên cả hai thiết bị."
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "Đang chờ thiết bị khác của bạn…"
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "Đang chuẩn bị phòng riêng tư của bạn…"
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

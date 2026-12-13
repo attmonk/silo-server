@@ -97556,6 +97556,222 @@
       "value": "הכתובית עודכנה"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "מפתח מ-worker ל-Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "חשבון בוט התמיכה"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "יש להשתמש בחשבון Matrix ייעודי בשרת הזה."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "ההגדרות האלה שונו בסשן אחר. יש לרענן לפני השמירה."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "חיבור"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "המפתח הועתק"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "העתקת המפתח"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "לא ניתן היה להעתיק את המפתח. יש לבחור ולהעתיק אותו ידנית."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "פרטי הגישה של ה-worker"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "חיבור שרת ה-Matrix שלך וסוכן התמיכה."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "כתובת URL של Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "מקור ה-HTTPS שהמשתמשים פותחים לצ׳אט עצמאי."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "הפעלת צ׳אט התמיכה"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "יש להפעיל אחרי שה-worker והמכשירים המוצפנים מחוברים ומאומתים."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "יש לשמור את המפתחות שנוצרו"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "יש לאחסן את המפתחות האלה במקום מאובטח לחיבור ה-worker. הם לא יוצגו שוב."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "כתובת URL של שרת הבית ב-Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "מקור ה-HTTPS של שרת ה-Matrix שלך, בלי נתיב."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "שינוי של שרת ה-Matrix, של חשבון הבוט או של כתובת ה-URL של ה-worker מסיר את הקישורים הקיימים לצ׳אט ומחייב רישום מחדש."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "אפשר להשאיר ריק כדי לא לשנות מפתח שמור. מפתח חסר נוצר בזמן השמירה. יש להשתמש במפתח שונה לכל כיוון."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "שמרתי את המפתחות"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "לא ניתן היה לטעון את הגדרות צ׳אט התמיכה."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "פתיחת Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "רענון ההגדרות"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "לא ניתן היה לאשר את השמירה. יש לרענן את ההגדרות לפני ניסיון נוסף."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "הגדרות צ׳אט התמיכה נשמרו."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "שם השרת ב-Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "החלק שאחרי הנקודתיים במזהי המשתמשים שלך ב-Matrix."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "שרת Matrix וה-worker של הסוכן פועלים כשירותים נפרדים. הגדרות החיבור המשותפות שלהם מנוהלות כאן."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "המפתח מאוחסן"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "צ׳אט תמיכה"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "אימות מכשירים מוצפנים"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "יש לאמת את הדפדפן שלך באמצעות Element ולאמת את בוט התמיכה בשיחה הפרטית. מכשיר בוט חתום לבדו לא מאמת את חשבון הבוט."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "כתובת URL של ה-worker לתמיכה"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "מקור ה-HTTPS של ה-worker לתמיכה שמחובר לסוכן שלך."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "מפתח מ-Silo ל-worker"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -108349,6 +108565,264 @@
     {
       "type": 1,
       "value": "username"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "הדפדפן הזה לא יכול לפתוח צ׳אט מוצפן באופן בטוח. יש להשתמש ב-Element במקום זאת."
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "השוואת המספרים"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "לבטל את הקישור של החשבון הזה?"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "התחלת שיחה"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "המכשיר הזה: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "טביעת האצבע של המכשיר: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "אפשר לשלוח הודעה כדי להתחיל את השיחה."
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "הצ׳אט לא הצליח להשלים את הפעולה. יש לבדוק את החיבור ולנסות שוב."
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "ייתכן שחלק מההודעות הקודמות ידרשו את מפתח השחזור שלך או מכשיר Element מאומת."
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "קישור חשבון ה-Matrix הזה"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "יש לקשר רק את חשבון ה-Matrix שלך. הוא יחובר לפרופיל הנוכחי שלך ב-Silo."
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "טעינת הודעות קודמות"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "הודעה"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "חשבון ה-Matrix הזה לא תואם לחשבון המקושר. יש להתנתק מהצ׳אט ולהשתמש בחשבון המקושר."
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "המספרים שונים"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "המספרים תואמים"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "פתיחה ב-Element"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "הצ׳אט כבר פתוח בכרטיסייה אחרת. יש לסגור אותו שם לפני שממשיכים כאן."
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "שחזור ההיסטוריה המוצפנת"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "ההיסטוריה המוצפנת שוחזרה."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "יש להשתמש במפתח השחזור מחשבון ה-Matrix שלך. הוא נשאר בכרטיסייה הזו ולא נשלח ל-Silo."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "מפתח שחזור"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "בדיקת החיבור"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "שליחת הודעה"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "שליחת ההודעה לא אושרה. יש לבדוק את השיחה לפני ששולחים אותה שוב."
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "התחברות ל-Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "התנתקות מהצ׳אט"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "התחברת בתור "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "אפשר להמשיך את השיחה הפרטית שלך כאן או ב-Element."
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "תמיכה"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "לפני השליחה יש לאמת ב-Element את המכשיר הזה ואת נציג התמיכה. רק מכשירים מאומתים מקבלים הודעות."
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "צ׳אט התמיכה לא זמין."
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "ההודעה המוצפנת הזו לא זמינה במכשיר הזה."
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "ביטול הקישור של חשבון Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "ביטול הקישור מפסיק את הגישה של הנציג. הודעות Matrix קיימות יישארו ב-Element."
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "הצ׳אט מושהה כי הגדרות הפרטיות או החברות בחדר השתנו."
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "המכשיר אומת"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "אימות המכשיר הזה"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "יש לפתוח את Element במכשיר מהימן ולאשר את בקשת האימות. יש להשוות את שלושת המספרים בשני המכשירים."
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "בהמתנה למכשיר השני שלך."
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "החדר הפרטי שלך בהכנה."
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

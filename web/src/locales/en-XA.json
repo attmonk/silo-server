@@ -98186,6 +98186,222 @@
       "value": "⟦Šûƀţîţļé ûþđåţéđ~~~~~~~⟧"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "⟦Ŵöŕķéŕ-ţö-Šîļö ķéý~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "⟦Šûþþöŕţ ƀöţ åççöûñţ~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "⟦Ûšé å đéđîçåţéđ Ṁåţŕîẋ åççöûñţ öñ ţĥîš šéŕṽéŕ.~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "⟦Ţĥéšé šéţţîñĝš çĥåñĝéđ îñ åñöţĥéŕ šéššîöñ. Ŕéļöåđ ƀéƒöŕé šåṽîñĝ.~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "⟦Çöññéçţîöñ~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "⟦Ķéý çöþîéđ~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "⟦Çöþý ķéý~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "⟦Çöûļđ ñöţ çöþý ţĥé ķéý. Šéļéçţ åñđ çöþý îţ ɱåñûåļļý.~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "⟦Ŵöŕķéŕ çŕéđéñţîåļš~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "⟦Çöññéçţ ýöûŕ Ṁåţŕîẋ šéŕṽéŕ åñđ šûþþöŕţ åĝéñţ.~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "⟦Éļéɱéñţ ÛŔĻ~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "⟦Ţĥé ĤŢŢÞŠ öŕîĝîñ ûšéŕš öþéñ ƒöŕ šţåñđåļöñé çĥåţ.~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "⟦Éñåƀļé šûþþöŕţ çĥåţ~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "⟦Éñåƀļé åƒţéŕ ţĥé ŵöŕķéŕ åñđ éñçŕýþţéđ đéṽîçéš åŕé çöññéçţéđ åñđ ṽéŕîƒîéđ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "⟦Šåṽé ýöûŕ ĝéñéŕåţéđ ķéýš~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "⟦Šţöŕé ţĥéšé ķéýš šéçûŕéļý ƒöŕ ţĥé ŵöŕķéŕ çöññéçţîöñ. Ţĥéý ŵîļļ ñöţ ƀé šĥöŵñ åĝåîñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "⟦Ṁåţŕîẋ ĥöɱéšéŕṽéŕ ÛŔĻ~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "⟦Ţĥé ĤŢŢÞŠ öŕîĝîñ öƒ ýöûŕ Ṁåţŕîẋ šéŕṽéŕ, ŵîţĥöûţ å þåţĥ.~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "⟦Çĥåñĝîñĝ ţĥé Ṁåţŕîẋ šéŕṽéŕ, ƀöţ åççöûñţ öŕ ŵöŕķéŕ ÛŔĻ ŕéɱöṽéš éẋîšţîñĝ çĥåţ ļîñķš åñđ ŕéǫûîŕéš ñéŵ éñŕöļļɱéñţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "⟦Ļéåṽé ƀļåñķ ţö ķééþ å šåṽéđ ķéý. Å ɱîššîñĝ ķéý îš ĝéñéŕåţéđ ŵĥéñ ýöû šåṽé. Ûšé å đîƒƒéŕéñţ ķéý ƒöŕ éåçĥ đîŕéçţîöñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "⟦Î šåṽéđ ţĥéšé ķéýš~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "⟦Çöûļđ ñöţ ļöåđ šûþþöŕţ çĥåţ šéţţîñĝš.~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "⟦Öþéñ Éļéɱéñţ~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "⟦Ŕéļöåđ šéţţîñĝš~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "⟦Çöûļđ ñöţ çöñƒîŕɱ ţĥé šåṽé. Ŕéļöåđ ţĥé šéţţîñĝš ƀéƒöŕé ţŕýîñĝ åĝåîñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "⟦Šûþþöŕţ çĥåţ šéţţîñĝš šåṽéđ.~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "⟦Ṁåţŕîẋ šéŕṽéŕ ñåɱé~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "⟦Ţĥé þåŕţ åƒţéŕ ţĥé çöļöñ îñ ýöûŕ Ṁåţŕîẋ ûšéŕ ÎĐš.~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "⟦Ṁåţŕîẋ åñđ ţĥé åĝéñţ ŵöŕķéŕ ŕûñ åš šéþåŕåţé šéŕṽîçéš. Ţĥéîŕ šĥåŕéđ çöññéçţîöñ šéţţîñĝš åŕé ɱåñåĝéđ ĥéŕé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "⟦Ķéý šţöŕéđ~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "⟦Šûþþöŕţ çĥåţ~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "⟦Éñçŕýþţéđ đéṽîçé ṽéŕîƒîçåţîöñ~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "⟦Ṽéŕîƒý ýöûŕ ƀŕöŵšéŕ ŵîţĥ Éļéɱéñţ åñđ ṽéŕîƒý ţĥé šûþþöŕţ ƀöţ îñ ţĥé þŕîṽåţé çöñṽéŕšåţîöñ. Å šîĝñéđ ƀöţ đéṽîçé åļöñé đöéš ñöţ ṽéŕîƒý ţĥé ƀöţ åççöûñţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "⟦Šûþþöŕţ ŵöŕķéŕ ÛŔĻ~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "⟦Ţĥé ĤŢŢÞŠ öŕîĝîñ öƒ ţĥé šûþþöŕţ ŵöŕķéŕ çöññéçţéđ ţö ýöûŕ åĝéñţ.~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "⟦Šîļö-ţö-ŵöŕķéŕ ķéý~~~~~~~~⟧"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -109192,6 +109408,276 @@
     {
       "type": 0,
       "value": "~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "⟦Ţĥîš ƀŕöŵšéŕ çåññöţ šåƒéļý öþéñ éñçŕýþţéđ çĥåţ. Ûšé Éļéɱéñţ îñšţéåđ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "⟦Çöɱþåŕé ñûɱƀéŕš~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "⟦Ûñļîñķ ţĥîš åççöûñţ?~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "⟦Šţåŕţ å çöñṽéŕšåţîöñ~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "⟦Ţĥîš đéṽîçé: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    },
+    {
+      "type": 0,
+      "value": "~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "⟦Đéṽîçé ƒîñĝéŕþŕîñţ: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    },
+    {
+      "type": 0,
+      "value": "~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "⟦Šéñđ å ɱéššåĝé ţö šţåŕţ ţĥé çöñṽéŕšåţîöñ.~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "⟦Çĥåţ çöûļđ ñöţ ƒîñîšĥ ţĥåţ åçţîöñ. Çĥéçķ ýöûŕ çöññéçţîöñ åñđ ţŕý åĝåîñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "⟦Šöɱé éåŕļîéŕ ɱéššåĝéš ɱåý ñééđ ýöûŕ ŕéçöṽéŕý ķéý öŕ å ṽéŕîƒîéđ Éļéɱéñţ đéṽîçé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "⟦Ļîñķ ţĥîš Ṁåţŕîẋ åççöûñţ~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "⟦Ļîñķ öñļý ýöûŕ öŵñ Ṁåţŕîẋ åççöûñţ. Ţĥîš çöññéçţš îţ ţö ýöûŕ çûŕŕéñţ Šîļö þŕöƒîļé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "⟦Ļöåđ éåŕļîéŕ ɱéššåĝéš~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "⟦Ṁéššåĝé~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "⟦Ţĥîš Ṁåţŕîẋ åççöûñţ đöéš ñöţ ɱåţçĥ ţĥé ļîñķéđ åççöûñţ. Šîĝñ öûţ öƒ çĥåţ åñđ ûšé ţĥé ļîñķéđ åççöûñţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "⟦Ţĥé ñûɱƀéŕš åŕé đîƒƒéŕéñţ~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "⟦Ţĥé ñûɱƀéŕš ɱåţçĥ~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "⟦Öþéñ îñ Éļéɱéñţ~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "⟦Çĥåţ îš åļŕéåđý öþéñ îñ åñöţĥéŕ ţåƀ. Çļöšé îţ ţĥéŕé ƀéƒöŕé çöñţîñûîñĝ ĥéŕé.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "⟦Ŕéçöṽéŕ éñçŕýþţéđ ĥîšţöŕý~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "⟦Éñçŕýþţéđ ĥîšţöŕý ŕéçöṽéŕéđ.~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "⟦Ûšé ţĥé ŕéçöṽéŕý ķéý ƒŕöɱ ýöûŕ Ṁåţŕîẋ åççöûñţ. Îţ šţåýš îñ ţĥîš ţåƀ åñđ îš ñöţ šéñţ ţö Šîļö.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "⟦Ŕéçöṽéŕý ķéý~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "⟦Çĥéçķ çöññéçţîöñ~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "⟦Šéñđ ɱéššåĝé~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "⟦Ţĥé ɱéššåĝé ŵåš ñöţ çöñƒîŕɱéđ. Çĥéçķ ţĥé çöñṽéŕšåţîöñ ƀéƒöŕé šéñđîñĝ îţ åĝåîñ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "⟦Šîĝñ îñ ţö Ṁåţŕîẋ~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "⟦Šîĝñ öûţ öƒ çĥåţ~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "⟦Šîĝñéđ îñ åš "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    },
+    {
+      "type": 0,
+      "value": "~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "⟦Çöñţîñûé ýöûŕ þŕîṽåţé çöñṽéŕšåţîöñ ĥéŕé öŕ îñ Éļéɱéñţ.~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "⟦Šûþþöŕţ~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "⟦Ṽéŕîƒý ţĥîš đéṽîçé åñđ ţĥé šûþþöŕţ åĝéñţ îñ Éļéɱéñţ ƀéƒöŕé šéñđîñĝ. Öñļý ṽéŕîƒîéđ đéṽîçéš ŕéçéîṽé ɱéššåĝéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "⟦Šûþþöŕţ çĥåţ îš ûñåṽåîļåƀļé.~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "⟦Ţĥîš éñçŕýþţéđ ɱéššåĝé îš ûñåṽåîļåƀļé öñ ţĥîš đéṽîçé.~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "⟦Ûñļîñķ Ṁåţŕîẋ åççöûñţ~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "⟦Ûñļîñķîñĝ šţöþš åĝéñţ åççéšš. Éẋîšţîñĝ Ṁåţŕîẋ ɱéššåĝéš ŕéɱåîñ îñ Éļéɱéñţ.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "⟦Çĥåţ îš þåûšéđ ƀéçåûšé ţĥé ŕööɱ þŕîṽåçý öŕ ɱéɱƀéŕšĥîþ çĥåñĝéđ.~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "⟦Đéṽîçé ṽéŕîƒîéđ~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "⟦Ṽéŕîƒý ţĥîš đéṽîçé~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "⟦Öþéñ Éļéɱéñţ öñ å ţŕûšţéđ đéṽîçé åñđ åççéþţ ţĥé ṽéŕîƒîçåţîöñ ŕéǫûéšţ. Çöɱþåŕé åļļ ţĥŕéé ñûɱƀéŕš öñ ƀöţĥ đéṽîçéš.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "⟦Ŵåîţîñĝ ƒöŕ ýöûŕ öţĥéŕ đéṽîçé.~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "⟦Ýöûŕ þŕîṽåţé ŕööɱ îš ƀéîñĝ þŕéþåŕéđ.~~~~~~~~~~~~~~~⟧"
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

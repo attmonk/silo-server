@@ -90562,6 +90562,222 @@
       "value": "Tekstitys päivitetty"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Workerin avain Silolle"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Tukibotin tili"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Käytä erillistä Matrix-tiliä tällä palvelimella."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Näitä asetuksia muutettiin toisessa istunnossa. Lataa ne uudelleen ennen tallentamista."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Yhteys"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Avain kopioitu"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Kopioi avain"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Avaimen kopiointi epäonnistui. Valitse ja kopioi se itse."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Workerin tunnistetiedot"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Yhdistä Matrix-palvelimesi ja tukiagenttisi."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "Elementin URL-osoite"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "HTTPS-alkuperä, jonka käyttäjät avaavat erillistä chattia varten."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Ota tukichat käyttöön"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Ota käyttöön, kun worker ja salatut laitteet on yhdistetty ja vahvistettu."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Tallenna luodut avaimet"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Säilytä nämä avaimet turvallisesti workerin yhteyttä varten. Niitä ei näytetä uudelleen."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "Matrix-kotipalvelimen URL-osoite"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Matrix-palvelimesi HTTPS-alkuperä ilman polkua."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Matrix-palvelimen, tukibotin tilin tai workerin URL-osoitteen vaihtaminen poistaa nykyiset chat-linkit ja edellyttää uutta rekisteröintiä."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Jätä tyhjäksi, jos haluat säilyttää tallennetun avaimen. Puuttuva avain luodaan tallennettaessa. Käytä eri avainta kumpaankin suuntaan."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Tallensin nämä avaimet"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Tukichatin asetusten lataaminen epäonnistui."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Avaa Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Lataa asetukset uudelleen"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Tallennusta ei voitu vahvistaa. Lataa asetukset uudelleen ennen uutta yritystä."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Tukichatin asetukset tallennettu."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Matrix-palvelimen nimi"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Matrix-käyttäjätunnustesi kaksoispisteen jälkeinen osa."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix ja agentin worker toimivat erillisinä palveluina. Niiden yhteisiä yhteysasetuksia hallitaan täällä."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Avain tallennettu"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Tukichat"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Salatun laitteen vahvistus"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Vahvista selaimesi Elementillä ja vahvista tukibotti yksityisessä keskustelussa. Pelkkä allekirjoitettu bottilaite ei vahvista bottitiliä."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "Tukipalvelun workerin URL-osoite"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Agenttiisi yhdistetyn tukipalvelun workerin HTTPS-alkuperä."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Silon avain workerille"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -100712,6 +100928,264 @@
     {
       "type": 1,
       "value": "username"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "Tämä selain ei voi avata salattua keskustelua turvallisesti. Käytä sen sijaan Elementiä."
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "Vertaa numeroita"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "Poistetaanko tämän tilin linkitys?"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "Aloita keskustelu"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "Tämä laite: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "Laitteen sormenjälki: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "Aloita keskustelu lähettämällä viesti."
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "Toiminnon suorittaminen keskustelussa epäonnistui. Tarkista yhteys ja yritä uudelleen."
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "Joidenkin aiempien viestien näyttäminen voi vaatia palautusavaimesi tai vahvistetun Element-laitteen."
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "Linkitä tämä Matrix-tili"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "Linkitä vain oma Matrix-tilisi. Tili yhdistetään nykyiseen Silo-profiiliisi."
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "Lataa aiempia viestejä"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "Viesti"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "Tämä Matrix-tili ei vastaa linkitettyä tiliä. Kirjaudu ulos keskustelusta ja käytä linkitettyä tiliä."
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "Numerot ovat erilaiset"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "Numerot täsmäävät"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Avaa Elementissä"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "Keskustelu on jo auki toisessa välilehdessä. Sulje se siellä ennen kuin jatkat täällä."
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "Palauta salattu historia"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "Salattu historia palautettu."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "Käytä Matrix-tilisi palautusavainta. Se pysyy tässä välilehdessä, eikä sitä lähetetä Siloon."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "Palautusavain"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "Tarkista yhteys"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "Lähetä viesti"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "Viestin lähetystä ei vahvistettu. Tarkista keskustelu ennen kuin lähetät viestin uudelleen."
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "Kirjaudu sisään Matrixiin"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "Kirjaudu ulos keskustelusta"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "Kirjautunut käyttäjänä "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "Jatka yksityistä keskusteluasi täällä tai Elementissä."
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Tuki"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "Vahvista tämä laite ja tukihenkilö Elementissä ennen lähettämistä. Vain vahvistetut laitteet saavat viestit."
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "Tukikeskustelu ei ole käytettävissä."
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "Tämä salattu viesti ei ole käytettävissä tällä laitteella."
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "Poista Matrix-tilin linkitys"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "Linkityksen poistaminen lopettaa tukihenkilön pääsyn. Nykyiset Matrix-viestit säilyvät Elementissä."
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "Keskustelu on keskeytetty, koska huoneen yksityisyys tai jäsenyys muuttui."
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "Laite vahvistettu"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "Vahvista tämä laite"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "Avaa Element luotetulla laitteella ja hyväksy vahvistuspyyntö. Vertaa kaikkia kolmea numeroa molemmilla laitteilla."
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "Odotetaan toista laitettasi."
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "Yksityistä huonettasi valmistellaan."
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

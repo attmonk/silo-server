@@ -213,6 +213,12 @@ const (
 // the ones its owner condition reads. TestEveryTableIsClassifiedDB fails on a
 // table of the schema missing here and from the other backup lists.
 var secretTables = []secretTable{
+	{name: "support_matrix_link_challenges", handling: secretLeftOut, why: "Matrix account linking in progress"},
+	{name: "support_matrix_links", handling: secretLeftOut, why: "Matrix support admission grants must be linked again after restore"},
+	{name: "support_matrix_used_proofs", handling: secretCarried, why: "consumed Matrix proofs must not become reusable after restore", carry: &carrySpec{
+		key: "proof_hash", same: []string{"proof_hash"}, credential: everyRow,
+		owned: "true", describe: "'consumed Matrix identity proof'",
+	}},
 	{name: "auth_sessions", handling: secretLeftOut, why: "web and native sign-ins and their refresh tokens"},
 	{name: "device_login_requests", handling: secretLeftOut, why: "device-code sign-ins, which name auth_sessions"},
 	{name: "auth_key_challenges", handling: secretLeftOut, why: "one-use app key sign-in challenges, which live two minutes"},
@@ -594,6 +600,9 @@ func (l PGLoader) CarryCredentials(ctx context.Context, dbURL, liveURL string, k
 	defer func() { _ = conn.Close(context.WithoutCancel(ctx)) }()
 	result := CarriedCredentials{Kept: map[string]int{}}
 	err = pgx.BeginFunc(ctx, conn, func(tx pgx.Tx) error {
+		if err := prepareMatrixReplayCarry(ctx, tx); err != nil {
+			return err
+		}
 		if err := preparePluginCredentialCarry(ctx, tx, liveState); err != nil {
 			return err
 		}

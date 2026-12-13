@@ -90830,6 +90830,222 @@
       "value": "Ο υπότιτλος ενημερώθηκε"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Κλειδί από worker προς Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Λογαριασμός bot υποστήριξης"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Χρησιμοποιήστε έναν αποκλειστικό λογαριασμό Matrix σε αυτόν τον διακομιστή."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Αυτές οι ρυθμίσεις άλλαξαν σε άλλη περίοδο σύνδεσης. Ανανεώστε τις πριν από την αποθήκευση."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Σύνδεση"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Το κλειδί αντιγράφηκε"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Αντιγραφή κλειδιού"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Δεν ήταν δυνατή η αντιγραφή του κλειδιού. Επιλέξτε το και αντιγράψτε το χειροκίνητα."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Διαπιστευτήρια worker"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Συνδέστε τον διακομιστή Matrix σας και τον πράκτορα υποστήριξης."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "URL του Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "Η προέλευση HTTPS που ανοίγουν οι χρήστες για αυτόνομη συνομιλία."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Ενεργοποίηση συνομιλίας υποστήριξης"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Ενεργοποιήστε τη μετά τη σύνδεση και την επαλήθευση του worker και των κρυπτογραφημένων συσκευών."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Αποθηκεύστε τα κλειδιά που δημιουργήθηκαν"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Φυλάξτε αυτά τα κλειδιά με ασφάλεια για τη σύνδεση του worker. Δεν θα εμφανιστούν ξανά."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "URL του homeserver Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Η προέλευση HTTPS του διακομιστή Matrix σας, χωρίς διαδρομή."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Η αλλαγή του διακομιστή Matrix, του λογαριασμού bot ή του URL του worker καταργεί τις υπάρχουσες συνδέσεις συνομιλίας και απαιτεί νέα εγγραφή."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Αφήστε το πεδίο κενό για να διατηρήσετε ένα αποθηκευμένο κλειδί. Όποιο κλειδί λείπει δημιουργείται κατά την αποθήκευση. Χρησιμοποιήστε διαφορετικό κλειδί για κάθε κατεύθυνση."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Αποθήκευσα αυτά τα κλειδιά"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων συνομιλίας υποστήριξης."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Άνοιγμα του Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Ανανέωση ρυθμίσεων"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Δεν ήταν δυνατή η επιβεβαίωση της αποθήκευσης. Ανανεώστε τις ρυθμίσεις πριν δοκιμάσετε ξανά."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Οι ρυθμίσεις συνομιλίας υποστήριξης αποθηκεύτηκαν."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Όνομα διακομιστή Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Το τμήμα μετά την άνω και κάτω τελεία στα αναγνωριστικά χρηστών Matrix σας."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Το Matrix και το worker του πράκτορα εκτελούνται ως ξεχωριστές υπηρεσίες. Η διαχείριση των κοινών ρυθμίσεων σύνδεσής τους γίνεται εδώ."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Το κλειδί έχει αποθηκευτεί"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Συνομιλία υποστήριξης"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Επαλήθευση κρυπτογραφημένων συσκευών"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Επαληθεύστε το πρόγραμμα περιήγησής σας με το Element και επαληθεύστε το bot υποστήριξης στην ιδιωτική συνομιλία. Μια υπογεγραμμένη συσκευή του bot δεν αρκεί για την επαλήθευση του λογαριασμού bot."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "URL του worker υποστήριξης"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Η προέλευση HTTPS του worker υποστήριξης που είναι συνδεδεμένο με τον πράκτορά σας."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Κλειδί από Silo προς worker"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -101060,6 +101276,264 @@
     {
       "type": 1,
       "value": "username"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να ανοίξει με ασφάλεια την κρυπτογραφημένη συνομιλία. Χρησιμοποιήστε εναλλακτικά το Element."
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "Σύγκριση αριθμών"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "Κατάργηση της σύνδεσης αυτού του λογαριασμού;"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "Έναρξη συνομιλίας"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "Αυτή η συσκευή: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "Αποτύπωμα συσκευής: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "Στείλτε ένα μήνυμα για να ξεκινήσει η συνομιλία."
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "Δεν ήταν δυνατή η ολοκλήρωση αυτής της ενέργειας στη συνομιλία. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά."
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "Για ορισμένα παλαιότερα μηνύματα ίσως χρειαστεί το κλειδί ανάκτησής σας ή μια επαληθευμένη συσκευή Element."
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "Σύνδεση αυτού του λογαριασμού Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "Συνδέστε μόνο τον δικό σας λογαριασμό Matrix. Θα συνδεθεί με το τρέχον προφίλ σας στο Silo."
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "Φόρτωση παλαιότερων μηνυμάτων"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "Μήνυμα"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "Αυτός ο λογαριασμός Matrix δεν αντιστοιχεί στον συνδεδεμένο λογαριασμό. Αποσυνδεθείτε από τη συνομιλία και χρησιμοποιήστε τον συνδεδεμένο λογαριασμό."
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "Οι αριθμοί διαφέρουν"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "Οι αριθμοί ταιριάζουν"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Άνοιγμα στο Element"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "Η συνομιλία είναι ήδη ανοιχτή σε άλλη καρτέλα. Κλείστε την εκεί πριν συνεχίσετε εδώ."
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "Ανάκτηση κρυπτογραφημένου ιστορικού"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "Το κρυπτογραφημένο ιστορικό ανακτήθηκε."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "Χρησιμοποιήστε το κλειδί ανάκτησης του λογαριασμού σας Matrix. Παραμένει σε αυτή την καρτέλα και δεν αποστέλλεται στο Silo."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "Κλειδί ανάκτησης"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "Έλεγχος σύνδεσης"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "Αποστολή μηνύματος"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "Το μήνυμα δεν επιβεβαιώθηκε. Ελέγξτε τη συνομιλία πριν το στείλετε ξανά."
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "Σύνδεση στο Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "Αποσύνδεση από τη συνομιλία"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "Συνδεθήκατε ως "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "Συνεχίστε την ιδιωτική συνομιλία σας εδώ ή στο Element."
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Υποστήριξη"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "Επαληθεύστε αυτή τη συσκευή και τον εκπρόσωπο υποστήριξης στο Element πριν από την αποστολή. Μόνο οι επαληθευμένες συσκευές λαμβάνουν μηνύματα."
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "Η συνομιλία υποστήριξης δεν είναι διαθέσιμη."
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "Αυτό το κρυπτογραφημένο μήνυμα δεν είναι διαθέσιμο σε αυτή τη συσκευή."
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "Κατάργηση σύνδεσης λογαριασμού Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "Η κατάργηση της σύνδεσης διακόπτει την πρόσβαση του εκπροσώπου. Τα υπάρχοντα μηνύματα Matrix παραμένουν στο Element."
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "Η συνομιλία διακόπηκε προσωρινά επειδή άλλαξε το απόρρητο ή τα μέλη του χώρου."
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "Η συσκευή επαληθεύτηκε"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "Επαλήθευση αυτής της συσκευής"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "Ανοίξτε το Element σε μια αξιόπιστη συσκευή και αποδεχτείτε το αίτημα επαλήθευσης. Συγκρίνετε και τους τρεις αριθμούς και στις δύο συσκευές."
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "Αναμονή για την άλλη συσκευή σας."
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "Ο ιδιωτικός χώρος σας προετοιμάζεται."
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

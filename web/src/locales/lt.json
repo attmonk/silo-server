@@ -107221,6 +107221,222 @@
       "value": "Subtitrai atnaujinti"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Raktas iš darbinio proceso į „Silo“"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Pagalbos boto paskyra"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Naudokite atskirą „Matrix“ paskyrą šiame serveryje."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Šie nustatymai buvo pakeisti kitame seanse. Prieš išsaugodami įkelkite juos iš naujo."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Ryšys"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Raktas nukopijuotas"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Kopijuoti raktą"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Nepavyko nukopijuoti rakto. Pažymėkite ir nukopijuokite jį rankiniu būdu."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Darbinio proceso prisijungimo duomenys"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Prijunkite savo „Matrix“ serverį ir pagalbos agentą."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "„Element“ URL"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "HTTPS kilmės adresas, kurį naudotojai atidaro pokalbiams atskirame kliente."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Įjungti pagalbos pokalbius"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Įjunkite, kai darbinis procesas ir šifruoti įrenginiai bus prijungti ir patvirtinti."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Išsaugokite sugeneruotus raktus"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Saugiai išsaugokite šiuos raktus darbinio proceso ryšiui. Jie daugiau nebus rodomi."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "„Matrix“ namų serverio URL"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Jūsų „Matrix“ serverio HTTPS kilmės adresas be kelio."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Pakeitus „Matrix“ serverį, boto paskyrą ar darbinio proceso URL, esami pokalbių susiejimai pašalinami ir reikia užsiregistruoti iš naujo."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Palikite tuščią, kad liktų išsaugotas raktas. Trūkstamas raktas sugeneruojamas, kai išsaugote. Kiekvienai krypčiai naudokite skirtingą raktą."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Išsaugojau šiuos raktus"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Nepavyko įkelti pagalbos pokalbių nustatymų."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Atidaryti „Element“"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Įkelti nustatymus iš naujo"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Nepavyko patvirtinti išsaugojimo. Prieš bandydami dar kartą, įkelkite nustatymus iš naujo."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Pagalbos pokalbių nustatymai išsaugoti."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "„Matrix“ serverio pavadinimas"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Dalis po dvitaškio jūsų „Matrix“ naudotojų ID."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "„Matrix“ ir agento darbinis procesas veikia kaip atskiros paslaugos. Jų bendri ryšio nustatymai tvarkomi čia."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Raktas išsaugotas"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Pagalbos pokalbiai"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Šifruotų įrenginių patvirtinimas"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Patvirtinkite savo naršyklę per „Element“ ir patvirtinkite pagalbos botą privačiame pokalbyje. Vien pasirašytas boto įrenginys nepatvirtina boto paskyros."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "Pagalbos darbinio proceso URL"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Pagalbos darbinio proceso, prijungto prie jūsų agento, HTTPS kilmės adresas."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Raktas iš „Silo“ į darbinį procesą"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -118969,6 +119185,264 @@
     {
       "type": 1,
       "value": "username"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "Šioje naršyklėje negalima saugiai atidaryti šifruoto pokalbio. Naudokite „Element“."
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "Palyginti skaičius"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "Atsieti šią paskyrą?"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "Pradėti pokalbį"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "Šis įrenginys: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "Įrenginio kontrolinis kodas: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "Išsiųskite žinutę, kad pradėtumėte pokalbį."
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "Pokalbyje nepavyko užbaigti šio veiksmo. Patikrinkite ryšį ir bandykite dar kartą."
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "Kai kurioms ankstesnėms žinutėms gali reikėti jūsų atkūrimo rakto arba patvirtinto „Element“ įrenginio."
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "Susieti šią „Matrix“ paskyrą"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "Susiekite tik savo „Matrix“ paskyrą. Ji bus susieta su jūsų dabartiniu „Silo“ profiliu."
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "Įkelti ankstesnes žinutes"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "Žinutė"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "Ši „Matrix“ paskyra nesutampa su susieta paskyra. Atsijunkite nuo pokalbių ir naudokite susietą paskyrą."
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "Skaičiai skiriasi"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "Skaičiai sutampa"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Atidaryti „Element“"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "Pokalbis jau atidarytas kitame skirtuke. Uždarykite jį ten ir tik tada tęskite čia."
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "Atkurti šifruotą istoriją"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "Šifruota istorija atkurta."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "Naudokite savo „Matrix“ paskyros atkūrimo raktą. Jis lieka šiame skirtuke ir nesiunčiamas į „Silo“."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "Atkūrimo raktas"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "Patikrinti ryšį"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "Siųsti žinutę"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "Žinutės išsiuntimas nepatvirtintas. Peržiūrėkite pokalbį ir tik tada siųskite ją dar kartą."
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "Prisijungti prie „Matrix“"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "Atsijungti nuo pokalbių"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "Prisijungta kaip "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "Tęskite savo privatų pokalbį čia arba „Element“ programoje."
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Pagalba"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "Prieš siunčiant patvirtinkite šį įrenginį ir pagalbos agentą „Element“ programoje. Žinutes gauna tik patvirtinti įrenginiai."
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "Pagalbos pokalbis nepasiekiamas."
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "Ši šifruota žinutė šiame įrenginyje nepasiekiama."
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "Atsieti „Matrix“ paskyrą"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "Atsiejus nutraukiama agento prieiga. Esamos „Matrix“ žinutės lieka „Element“ programoje."
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "Pokalbis pristabdytas, nes pasikeitė kambario privatumo nustatymai arba nariai."
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "Įrenginys patvirtintas"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "Patvirtinti šį įrenginį"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "Atidarykite „Element“ patikimame įrenginyje ir priimkite patvirtinimo užklausą. Palyginkite visus tris skaičius abiejuose įrenginiuose."
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "Laukiama kito jūsų įrenginio."
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "Jūsų privatus kambarys ruošiamas."
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

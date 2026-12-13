@@ -182,6 +182,7 @@ const RecommendationsSection = lazyWithExtraMessages(
   () => import("@/pages/RecommendationsSection"),
 );
 const Calendar = lazyWithExtraMessages(() => import("@/pages/Calendar"));
+const SupportChat = lazyWithExtraMessages(() => import("@/pages/SupportChat"));
 const Signup = lazy(() => import("@/pages/Signup"));
 const InviteClaim = lazy(() => import("@/pages/InviteClaim"));
 const PasswordReset = lazy(() => import("@/pages/PasswordReset"));
@@ -927,6 +928,7 @@ function AppRoutes() {
                             path="/recommendations/section/:kind/:key"
                             element={<RecommendationsSection />}
                           />
+                          <Route path="/support" element={<SupportChat />} />
                           <Route path="/calendar" element={<Calendar />} />
                           <Route path="/notifications" element={<Notifications />} />
                           <Route
