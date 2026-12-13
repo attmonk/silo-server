@@ -41,6 +41,8 @@ export function DeviceVerification({
       if (!live || !current) return;
       setPhase(current.phase);
       if (current.verifier && current.verifier !== verifier) {
+        verifier?.off(VerifierEvent.ShowSas, show);
+        setSas(null);
         verifier = current.verifier;
         verifier.on(VerifierEvent.ShowSas, show);
         const existing = verifier.getShowSasCallbacks();
@@ -91,11 +93,25 @@ export function DeviceVerification({
           <p role="alert">{t("web.attmonk.supportChat.failed")}</p>
         ) : phase === VerificationPhase.Done ? (
           <p role="status">{t("web.attmonk.supportChat.verified")}</p>
-        ) : sas?.sas.decimal ? (
+        ) : sas && (sas.sas.emoji?.length === 7 || sas.sas.decimal?.length === 3) ? (
           <>
-            <p className="text-center font-mono text-2xl" dir="ltr">
-              {sas.sas.decimal.join(" · ")}
-            </p>
+            {sas.sas.emoji?.length === 7 && (
+              <ol dir="ltr" className="grid grid-cols-4 gap-2 text-center">
+                {sas.sas.emoji.map(([symbol, name], index) => (
+                  <li key={index} className="flex flex-col items-center gap-1 text-xs">
+                    <span aria-hidden="true" className="text-3xl">
+                      {symbol}
+                    </span>
+                    {name}
+                  </li>
+                ))}
+              </ol>
+            )}
+            {sas.sas.decimal?.length === 3 && (
+              <p className="text-center font-mono text-2xl" dir="ltr">
+                {sas.sas.decimal.join(" · ")}
+              </p>
+            )}
             <div className="flex flex-wrap gap-2">
               <Button onClick={() => void sas.confirm().catch(() => setFailed(true))}>
                 {t("web.attmonk.supportChat.numbersMatch")}

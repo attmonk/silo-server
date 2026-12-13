@@ -85470,7 +85470,7 @@
   "web.attmonk.supportChat.compare": [
     {
       "type": 0,
-      "value": "Compare numbers"
+      "value": "Compare devices"
     }
   ],
   "web.attmonk.supportChat.confirmUnlink": [
@@ -85556,13 +85556,13 @@
   "web.attmonk.supportChat.numbersDiffer": [
     {
       "type": 0,
-      "value": "The numbers are different"
+      "value": "They differ"
     }
   ],
   "web.attmonk.supportChat.numbersMatch": [
     {
       "type": 0,
-      "value": "The numbers match"
+      "value": "They match"
     }
   ],
   "web.attmonk.supportChat.openElement": [
@@ -85704,7 +85704,7 @@
   "web.attmonk.supportChat.verifyHelp": [
     {
       "type": 0,
-      "value": "Open Element on a trusted device and accept the verification request. Compare all three numbers on both devices."
+      "value": "Open Element on a trusted device and accept the verification request. Compare all seven emoji in order or all three numbers on both devices. Only confirm if the full sequence matches."
     }
   ],
   "web.attmonk.supportChat.verifyPending": [
