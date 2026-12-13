@@ -9,12 +9,14 @@ import (
 	"io"
 	"mime"
 	"net/http"
+	"net/url"
 	"os"
 	"slices"
 	"strconv"
 	"strings"
 	"time"
 
+	"github.com/Silo-Server/silo-server/internal/clientip"
 	"github.com/Silo-Server/silo-server/internal/models"
 
 	"github.com/danielgtaylor/huma/v2"
@@ -63,6 +65,10 @@ func classGate(deps Dependencies) func(huma.Context, func(huma.Context)) {
 			chain = append(chain, deps.Auth.AttachSession)
 		}
 		r, w := humachi.Unwrap(ctx)
+		if sameOrigin, _ := op.Metadata[metaSameOrigin].(bool); sameOrigin && crossSiteBrowserRequest(r) {
+			writeProblem(w, r, NewProblem(TypePermissionDenied, "A page on another origin cannot make this request."))
+			return
+		}
 		if missing != "" {
 			// A gate the class needs is not wired. Fail closed with a typed
 			// problem rather than serving the operation ungated.
@@ -611,4 +617,36 @@ func structuredMediaTypeOK(ct string) bool {
 		}
 	}
 	return true
+}
+
+// fetchedCrossSite reports the browser's own Fetch Metadata verdict that a
+// page on another origin sent the request. Browsers send Sec-Fetch-Site only
+// to HTTPS and loopback origins.
+func fetchedCrossSite(r *http.Request) bool {
+	sites := r.Header.Values("Sec-Fetch-Site")
+	return len(sites) > 1 || (len(sites) == 1 && sites[0] != "same-origin" && sites[0] != "none")
+}
+
+// crossSiteBrowserRequest reports a request a browser sent from a page on
+// another origin. Without Fetch Metadata it judges Origin against the origin
+// the request arrived on; the server uses its trusted proxy settings. Native clients send neither header
+// and are never cross-site.
+func crossSiteBrowserRequest(r *http.Request) bool {
+	if len(r.Header.Values("Sec-Fetch-Site")) > 0 {
+		return fetchedCrossSite(r)
+	}
+	origins := r.Header.Values("Origin")
+	if len(origins) == 0 {
+		return false
+	}
+	// Ambiguous proxy scheme metadata cannot confirm the page's origin.
+	if len(origins) != 1 || clientip.RequestScheme(r) == "" {
+		return true
+	}
+	// "null" (a file:// or sandboxed page) parses with no host.
+	u, err := url.Parse(origins[0])
+	if err != nil || u.Host == "" || u.User != nil || u.Path != "" || u.RawQuery != "" || u.Fragment != "" {
+		return true
+	}
+	return clientip.SerializeOrigin(u.Scheme, u.Host) != clientip.RequestOrigin(r)
 }

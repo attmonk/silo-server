@@ -91083,6 +91083,222 @@
       "value": "Zaktualizowano napisy"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Klucz worker → Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Konto bota pomocy"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Użyj osobnego konta Matrix na tym serwerze."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Te ustawienia zmieniono w innej sesji. Załaduj je ponownie przed zapisaniem."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Połączenie"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Skopiowano klucz"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Kopiuj klucz"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Nie udało się skopiować klucza. Zaznacz go i skopiuj ręcznie."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Dane uwierzytelniające workera"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Połącz swój serwer Matrix i agenta pomocy."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "URL Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "Origin HTTPS, który użytkownicy otwierają, aby korzystać z samodzielnego czatu."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Włącz czat pomocy"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Włącz po połączeniu i zweryfikowaniu workera oraz zaszyfrowanych urządzeń."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Zapisz wygenerowane klucze"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Przechowuj te klucze w bezpiecznym miejscu na potrzeby połączenia z workerem. Nie zostaną ponownie wyświetlone."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "URL serwera domowego Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Origin HTTPS twojego serwera Matrix, bez ścieżki."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Zmiana serwera Matrix, konta bota lub URL workera usuwa istniejące powiązania czatu i wymaga ponownej rejestracji."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Pozostaw puste, aby zachować zapisany klucz. Brakujący klucz zostanie wygenerowany przy zapisywaniu. Dla każdego kierunku użyj innego klucza."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Klucze zapisane"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Nie udało się wczytać ustawień czatu pomocy."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Otwórz Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Wczytaj ponownie ustawienia"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Nie udało się potwierdzić zapisu. Wczytaj ponownie ustawienia, zanim spróbujesz jeszcze raz."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Zapisano ustawienia czatu pomocy."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Nazwa serwera Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Część po dwukropku w identyfikatorach użytkowników Matrix."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix i worker agenta działają jako osobne usługi. Tutaj zarządzasz ich wspólnymi ustawieniami połączenia."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Klucz zapisany"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Czat pomocy"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Weryfikacja zaszyfrowanych urządzeń"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Zweryfikuj swoją przeglądarkę w Element i zweryfikuj bota pomocy w prywatnej rozmowie. Samo podpisane urządzenie bota nie weryfikuje konta bota."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "URL workera pomocy"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Origin HTTPS workera pomocy połączonego z twoim agentem."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Klucz Silo → worker"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -101383,6 +101599,264 @@
     {
       "type": 0,
       "value": "Ustaw hasło"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "Ta przeglądarka nie może bezpiecznie otworzyć szyfrowanego czatu. Użyj aplikacji Element."
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "Porównaj liczby"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "Odłączyć to konto?"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "Rozpocznij rozmowę"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "To urządzenie: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "Odcisk palca urządzenia: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "Wyślij wiadomość, aby rozpocząć rozmowę."
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "Nie udało się wykonać tej akcji na czacie. Sprawdź połączenie i spróbuj ponownie."
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "Niektóre wcześniejsze wiadomości mogą wymagać klucza odzyskiwania lub zweryfikowanego urządzenia z aplikacją Element."
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "Połącz to konto Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "Łącz tylko własne konto Matrix. Zostanie ono połączone z twoim bieżącym profilem Silo."
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "Wczytaj wcześniejsze wiadomości"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "Wiadomość"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "To konto Matrix nie jest zgodne z połączonym kontem. Wyloguj się z czatu i użyj połączonego konta."
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "Liczby są różne"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "Liczby są zgodne"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Otwórz w aplikacji Element"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "Czat jest już otwarty w innej karcie. Zamknij go tam, zanim przejdziesz dalej tutaj."
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "Odzyskaj zaszyfrowaną historię"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "Odzyskano zaszyfrowaną historię."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "Użyj klucza odzyskiwania z konta Matrix. Pozostaje on w tej karcie i nie jest wysyłany do aplikacji Silo."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "Klucz odzyskiwania"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "Sprawdź połączenie"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "Wyślij wiadomość"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "Nie potwierdzono wysłania wiadomości. Sprawdź rozmowę, zanim wyślesz ją ponownie."
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "Zaloguj się do Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "Wyloguj się z czatu"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "Zalogowano jako "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "Kontynuuj prywatną rozmowę tutaj lub w aplikacji Element."
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Pomoc"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "Przed wysłaniem zweryfikuj to urządzenie i agenta pomocy w aplikacji Element. Wiadomości otrzymują tylko zweryfikowane urządzenia."
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "Czat pomocy jest niedostępny."
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "Ta zaszyfrowana wiadomość jest niedostępna na tym urządzeniu."
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "Odłącz konto Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "Odłączenie konta odbiera agentowi dostęp. Dotychczasowe wiadomości Matrix pozostaną w aplikacji Element."
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "Czat wstrzymano, ponieważ zmieniły się ustawienia prywatności lub członkostwo pokoju."
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "Zweryfikowano urządzenie"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "Zweryfikuj to urządzenie"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "Otwórz aplikację Element na zaufanym urządzeniu i zaakceptuj prośbę o weryfikację. Porównaj wszystkie trzy liczby na obu urządzeniach."
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "Oczekiwanie na drugie urządzenie."
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "Trwa przygotowywanie twojego prywatnego pokoju."
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

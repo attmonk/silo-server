@@ -561,6 +561,7 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
       settingsPage("email"),
       settingsPage("notifications"),
       settingsPage("ai"),
+      settingsPage("support-chat"),
       navPage(PAGES.recommendations),
       settingsPage("compatibility"),
     ]),

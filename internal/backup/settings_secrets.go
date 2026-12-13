@@ -54,7 +54,7 @@ var restoredSecretSettings = strings.Fields(`
 	recommendations.embedding_auth_token recommendations.openai_api_key
 	catalog.search.meilisearch.api_key watchsync.simkl.client_id watchsync.simkl.client_secret
 	requests.radarr.api_key requests.sonarr.api_key email.smtp_password
-	discord.client_secret discord.bot_token
+	discord.client_secret discord.bot_token support.matrix.config
 	notifications.web_push.vapid_keypair notifications.push_relay_api_key`)
 
 // RotateSigningSecrets writes a fresh value for each rotatedSettings key

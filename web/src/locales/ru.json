@@ -91290,6 +91290,222 @@
       "value": "Субтитры обновлены"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Ключ от воркера к Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Аккаунт бота поддержки"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Используйте отдельный аккаунт Matrix на этом сервере."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Эти настройки изменены в другом сеансе. Перезагрузите их перед сохранением."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Подключение"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Ключ скопирован"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Скопировать ключ"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Не удалось скопировать ключ. Выделите и скопируйте его вручную."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Учётные данные воркера"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Подключите сервер Matrix и агента поддержки."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "URL Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "HTTPS-адрес, который пользователи открывают для чата в отдельном клиенте."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Включить чат поддержки"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Включите после подключения и подтверждения воркера и зашифрованных устройств."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Сохраните сгенерированные ключи"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Надёжно сохраните эти ключи для подключения воркера. Они больше не будут показаны."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "URL домашнего сервера Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "HTTPS-адрес вашего сервера Matrix, без пути."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "При смене сервера Matrix, аккаунта бота или URL воркера существующие привязки чата удаляются и требуется повторная регистрация."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Оставьте поле пустым, чтобы сохранить текущий ключ. Отсутствующий ключ будет сгенерирован при сохранении. Используйте для каждого направления свой ключ."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Ключи сохранены"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Не удалось загрузить настройки чата поддержки."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Открыть Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Перезагрузить настройки"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Не удалось подтвердить сохранение. Перезагрузите настройки, прежде чем повторить попытку."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Настройки чата поддержки сохранены."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Имя сервера Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Часть идентификаторов пользователей Matrix после двоеточия."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix и воркер агента работают как отдельные сервисы. Их общие параметры подключения настраиваются здесь."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Ключ сохранён"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Чат поддержки"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Подтверждение зашифрованных устройств"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Подтвердите свой браузер в Element и подтвердите бота поддержки в личной беседе. Подписанное устройство бота само по себе не подтверждает аккаунт бота."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "URL воркера поддержки"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "HTTPS-адрес воркера поддержки, подключённого к вашему агенту."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Ключ от Silo к воркеру"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -101634,6 +101850,264 @@
     {
       "type": 0,
       "value": "Задание пароля"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "Этот браузер не может безопасно открыть зашифрованный чат. Используйте Element."
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "Сравнить числа"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "Отвязать этот аккаунт?"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "Начать разговор"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "Это устройство: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "Отпечаток устройства: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "Отправьте сообщение, чтобы начать разговор."
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "Чату не удалось завершить это действие. Проверьте подключение и повторите попытку."
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "Для некоторых более ранних сообщений может потребоваться ключ восстановления или подтверждённое устройство Element."
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "Привязать этот аккаунт Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "Привязывайте только свой аккаунт Matrix. Он будет связан с вашим текущим профилем Silo."
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "Загрузить более ранние сообщения"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "Сообщение"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "Этот аккаунт Matrix не совпадает с привязанным. Выйдите из чата и используйте привязанный аккаунт."
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "Числа отличаются"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "Числа совпадают"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Открыть в Element"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "Чат уже открыт в другой вкладке. Закройте его там, чтобы продолжить здесь."
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "Восстановить зашифрованную историю"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "Зашифрованная история восстановлена."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "Используйте ключ восстановления от вашего аккаунта Matrix. Он остаётся в этой вкладке и не передаётся в Silo."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "Ключ восстановления"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "Проверить подключение"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "Отправить сообщение"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "Отправка сообщения не подтверждена. Проверьте переписку, прежде чем отправлять его снова."
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "Войти в Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "Выйти из чата"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "Вы вошли как "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "Продолжите личный разговор здесь или в Element."
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Поддержка"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "Перед отправкой подтвердите это устройство и агента поддержки в Element. Сообщения получают только подтверждённые устройства."
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "Чат поддержки недоступен."
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "Это зашифрованное сообщение недоступно на этом устройстве."
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "Отвязать аккаунт Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "После отвязки агент потеряет доступ. Существующие сообщения Matrix останутся в Element."
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "Чат приостановлен: изменились настройки приватности или участники комнаты."
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "Устройство подтверждено"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "Подтвердить это устройство"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "Откройте Element на доверенном устройстве и примите запрос на подтверждение. Сравните все три числа на обоих устройствах."
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "Ожидание вашего другого устройства."
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "Ваша личная комната готовится."
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

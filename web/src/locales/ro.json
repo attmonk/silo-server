@@ -83363,6 +83363,222 @@
       "value": "Subtitrarea a fost actualizată"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Cheie de la worker la Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Contul botului de asistență"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Folosiți un cont Matrix dedicat pe acest server."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Aceste setări au fost modificate în altă sesiune. Reîncărcați-le înainte de a salva."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Conexiune"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Cheia a fost copiată"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Copiați cheia"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Nu s-a putut copia cheia. Selectați-o și copiați-o manual."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Date de autentificare ale workerului"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Conectați serverul dvs. Matrix și agentul de asistență."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "Adresa URL Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "Originea HTTPS pe care o deschid utilizatorii pentru chatul independent."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Activare chat de asistență"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Activați-l după ce workerul și dispozitivele criptate sunt conectate și verificate."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Salvați cheile generate"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Păstrați aceste chei în siguranță pentru conexiunea workerului. Nu vor mai fi afișate."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "Adresa URL a homeserverului Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Originea HTTPS a serverului dvs. Matrix, fără cale."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Modificarea serverului Matrix, a contului botului sau a adresei URL a workerului elimină legăturile de chat existente și necesită o nouă înregistrare."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Lăsați câmpul gol pentru a păstra o cheie salvată. O cheie lipsă se generează la salvare. Folosiți o cheie diferită pentru fiecare direcție."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Am salvat aceste chei"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Nu s-au putut încărca setările chatului de asistență."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Deschideți Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Reîncărcați setările"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Nu s-a putut confirma salvarea. Reîncărcați setările înainte de a încerca din nou."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Setările chatului de asistență au fost salvate."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Numele serverului Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Partea de după două puncte din ID-urile dvs. de utilizator Matrix."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix și workerul agentului rulează ca servicii separate. Setările lor comune de conexiune se gestionează aici."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Cheie stocată"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Chat de asistență"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Verificarea dispozitivelor criptate"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Verificați browserul cu Element și verificați botul de asistență în conversația privată. Un dispozitiv semnat al botului nu verifică, singur, contul botului."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "Adresa URL a workerului de asistență"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Originea HTTPS a workerului de asistență conectat la agentul dvs."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Cheie de la Silo la worker"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -92996,6 +93212,264 @@
     {
       "type": 0,
       "value": "Setați o parolă"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "Acest browser nu poate deschide în siguranță chatul criptat. Folosiți Element."
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "Comparați numerele"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "Dezasociați acest cont?"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "Începeți o conversație"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "Acest dispozitiv: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "Amprenta dispozitivului: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "Trimiteți un mesaj pentru a începe conversația."
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "Nu s-a putut finaliza acțiunea în chat. Verificați conexiunea și încercați din nou."
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "Pentru unele mesaje mai vechi poate fi nevoie de cheia dvs. de recuperare sau de un dispozitiv Element verificat."
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "Asociați acest cont Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "Asociați doar propriul cont Matrix. Acesta va fi conectat la profilul dvs. Silo curent."
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "Încărcați mesajele anterioare"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "Mesaj"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "Acest cont Matrix nu corespunde contului asociat. Deconectați-vă de la chat și folosiți contul asociat."
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "Numerele sunt diferite"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "Numerele corespund"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Deschideți în Element"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "Chatul este deja deschis în altă filă. Închideți-l acolo înainte de a continua aici."
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "Recuperați istoricul criptat"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "Istoricul criptat a fost recuperat."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "Folosiți cheia de recuperare a contului dvs. Matrix. Aceasta rămâne în această filă și nu este trimisă către Silo."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "Cheie de recuperare"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "Verificați conexiunea"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "Trimiteți mesajul"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "Mesajul nu a fost confirmat. Verificați conversația înainte de a-l trimite din nou."
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "Conectați-vă la Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "Deconectați-vă de la chat"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "V-ați conectat ca "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "Continuați conversația dvs. privată aici sau în Element."
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Asistență"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "Verificați acest dispozitiv și agentul de asistență în Element înainte de a trimite. Numai dispozitivele verificate primesc mesaje."
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "Chatul de asistență nu este disponibil."
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "Acest mesaj criptat nu este disponibil pe acest dispozitiv."
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "Dezasociați contul Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "Dezasocierea oprește accesul agentului. Mesajele Matrix existente rămân în Element."
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "Chatul a fost întrerupt deoarece s-au modificat confidențialitatea sau membrii camerei."
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "Dispozitiv verificat"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "Verificați acest dispozitiv"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "Deschideți Element pe un dispozitiv de încredere și acceptați cererea de verificare. Comparați toate cele trei numere pe ambele dispozitive."
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "Se așteaptă celălalt dispozitiv al dvs."
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "Se pregătește camera dvs. privată."
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

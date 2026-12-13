@@ -20,6 +20,7 @@ import AutoscanSettings from "./AutoscanSettings";
 import PlaybackSettings from "./PlaybackSettings";
 import DownloadsSettings from "./DownloadsSettings";
 import RequestsSettings from "./RequestsSettings";
+import SupportChatSettings from "./SupportChatSettings";
 import ProvidersSettings from "./ProvidersSettings";
 import AISettings from "./AISettings";
 import NotificationsAdminSettings from "./NotificationsAdminSettings";
@@ -42,6 +43,7 @@ const SETTINGS_COMPONENTS: Record<string, ComponentType> = {
   playback: PlaybackSettings,
   downloads: DownloadsSettings,
   requests: RequestsSettings,
+  "support-chat": SupportChatSettings,
   providers: ProvidersSettings,
   ai: AISettings,
   notifications: NotificationsAdminSettings,

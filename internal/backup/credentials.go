@@ -184,6 +184,12 @@ const (
 // the ones its owner condition reads. TestSecretTablesAreClassifiedDB scans
 // the schema for secret-like columns and fails on a table missing here.
 var secretTables = []secretTable{
+	{name: "support_matrix_link_challenges", handling: secretLeftOut, why: "Matrix account linking in progress"},
+	{name: "support_matrix_links", handling: secretLeftOut, why: "Matrix support admission grants must be linked again after restore"},
+	{name: "support_matrix_used_proofs", handling: secretCarried, why: "consumed Matrix proofs must not become reusable after restore", carry: &carrySpec{
+		key: "proof_hash", same: []string{"proof_hash"}, credential: everyRow,
+		owned: "true", describe: "'consumed Matrix identity proof'",
+	}},
 	{name: "auth_sessions", handling: secretLeftOut, why: "web and native sign-ins and their refresh tokens"},
 	{name: "device_login_requests", handling: secretLeftOut, why: "device-code sign-ins, which name auth_sessions"},
 	{name: "jellycompat_sessions", handling: secretLeftOut, why: "Jellyfin-protocol access tokens"},
@@ -518,6 +524,9 @@ func (l PGLoader) CarryCredentials(ctx context.Context, dbURL, liveURL string) (
 	defer func() { _ = conn.Close(context.WithoutCancel(ctx)) }()
 	result := CarriedCredentials{Kept: map[string]int{}}
 	err = pgx.BeginFunc(ctx, conn, func(tx pgx.Tx) error {
+		if err := prepareMatrixReplayCarry(ctx, tx); err != nil {
+			return err
+		}
 		// A backup of an older schema may predate a table.
 		present, presentErr := tablesPresent(ctx, tx, append(slices.Clone(tables), scrubbed...))
 		if presentErr != nil {

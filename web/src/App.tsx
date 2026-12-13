@@ -141,6 +141,7 @@ const AdminPolicyLayout = lazy(() => import("@/pages/admin-policy/AdminPolicyLay
 const Recommendations = lazy(importRecommendations);
 const RecommendationsSection = lazy(() => import("@/pages/RecommendationsSection"));
 const Calendar = lazy(() => import("@/pages/Calendar"));
+const SupportChat = lazy(() => import("@/pages/SupportChat"));
 const Signup = lazy(() => import("@/pages/Signup"));
 const InviteClaim = lazy(() => import("@/pages/InviteClaim"));
 const PasswordReset = lazy(() => import("@/pages/PasswordReset"));
@@ -793,6 +794,7 @@ function AppRoutes() {
                             path="/recommendations/section/:kind/:key"
                             element={<RecommendationsSection />}
                           />
+                          <Route path="/support" element={<SupportChat />} />
                           <Route path="/calendar" element={<Calendar />} />
                           <Route path="/notifications" element={<Notifications />} />
                           {/* Retired second profile Home editor; keep old links working. */}

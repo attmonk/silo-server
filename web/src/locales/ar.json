@@ -102530,6 +102530,222 @@
       "value": "تم تحديث الترجمة"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "مفتاح العامل إلى Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "حساب روبوت الدعم"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "استخدم حساب Matrix مخصصًا على هذا الخادم."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "تغيّرت هذه الإعدادات في جلسة أخرى. أعد التحميل قبل الحفظ."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "الاتصال"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "تم نسخ المفتاح"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "نسخ المفتاح"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر نسخ المفتاح. حدّده وانسخه يدويًا."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "بيانات اعتماد العامل"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "اربط خادم Matrix ووكيل الدعم."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "عنوان URL لـ Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "أصل HTTPS الذي يفتحه المستخدمون للدردشة المستقلة."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "تفعيل دردشة الدعم"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "فعّلها بعد ربط العامل والأجهزة المشفرة والتحقق منها."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "احفظ المفاتيح المُنشأة"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "خزّن هذه المفاتيح بأمان لاتصال العامل. لن تُعرض مرة أخرى."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "عنوان URL لخادم Matrix الرئيسي"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "أصل HTTPS لخادم Matrix، بدون مسار."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "يؤدي تغيير خادم Matrix أو حساب الروبوت أو عنوان URL للعامل إلى إزالة روابط الدردشة الحالية ويتطلب تسجيلًا جديدًا."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "اترك الحقل فارغًا للاحتفاظ بمفتاح محفوظ. يُنشأ المفتاح المفقود عند الحفظ. استخدم مفتاحًا مختلفًا لكل اتجاه."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "حفظتُ هذه المفاتيح"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تحميل إعدادات دردشة الدعم."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "فتح Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "إعادة تحميل الإعدادات"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "تعذّر تأكيد الحفظ. أعد تحميل الإعدادات قبل المحاولة مرة أخرى."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "تم حفظ إعدادات دردشة الدعم."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "اسم خادم Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "الجزء الذي يلي النقطتين في معرّفات مستخدمي Matrix."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "يعمل Matrix وعامل الوكيل كخدمتين منفصلتين. تُدار إعدادات الاتصال المشتركة بينهما هنا."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "المفتاح مخزّن"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "دردشة الدعم"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "التحقق من الأجهزة المشفرة"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "تحقّق من متصفحك باستخدام Element، وتحقّق من روبوت الدعم في المحادثة الخاصة. لا يكفي جهاز روبوت موقّع وحده للتحقق من حساب الروبوت."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "عنوان URL لعامل الدعم"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "أصل HTTPS لعامل الدعم المتصل بوكيلك."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "مفتاح Silo إلى العامل"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -113916,6 +114132,264 @@
     {
       "type": 0,
       "value": "تعيين كلمة مرور"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "لا يمكن لهذا المتصفح فتح الدردشة المشفّرة بأمان. استخدم Element بدلًا من ذلك."
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "مقارنة الأرقام"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "إلغاء ربط هذا الحساب؟"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "بدء محادثة"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "هذا الجهاز: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "بصمة الجهاز: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "أرسل رسالة لبدء المحادثة."
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "تعذّر على الدردشة إكمال هذا الإجراء. تحقق من اتصالك وحاول مرة أخرى."
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "قد تحتاج بعض الرسائل السابقة إلى مفتاح الاسترداد أو إلى جهاز Element تم التحقق منه."
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "ربط حساب Matrix هذا"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "اربط حساب Matrix الخاص بك فقط. يؤدي ذلك إلى ربطه بالملف الشخصي الحالي في Silo."
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "تحميل الرسائل السابقة"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "الرسالة"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "لا يطابق حساب Matrix هذا الحساب المرتبط. سجّل الخروج من الدردشة واستخدم الحساب المرتبط."
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "الأرقام مختلفة"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "الأرقام متطابقة"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "فتح في Element"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "الدردشة مفتوحة بالفعل في علامة تبويب أخرى. أغلقها هناك قبل المتابعة هنا."
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "استرداد السجل المشفّر"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "تم استرداد السجل المشفّر."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "استخدم مفتاح الاسترداد من حساب Matrix الخاص بك. يبقى المفتاح في علامة التبويب هذه ولا يُرسَل إلى Silo."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "مفتاح الاسترداد"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "التحقق من الاتصال"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "إرسال الرسالة"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "لم يتم تأكيد الرسالة. تحقق من المحادثة قبل إرسالها مرة أخرى."
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "تسجيل الدخول إلى Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "تسجيل الخروج من الدردشة"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "تم تسجيل الدخول باسم "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "تابع محادثتك الخاصة هنا أو في Element."
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "الدعم"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "تحقق من هذا الجهاز ومن وكيل الدعم في Element قبل الإرسال. لا تتلقى الرسائل إلا الأجهزة التي تم التحقق منها."
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "دردشة الدعم غير متاحة."
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "هذه الرسالة المشفّرة غير متاحة على هذا الجهاز."
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "إلغاء ربط حساب Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "يؤدي إلغاء الربط إلى إيقاف وصول الوكيل. تبقى رسائل Matrix الحالية في Element."
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "الدردشة متوقفة مؤقتًا بسبب تغيّر خصوصية الغرفة أو عضويتها."
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "تم التحقق من الجهاز"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "التحقق من هذا الجهاز"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "افتح Element على جهاز موثوق واقبل طلب التحقق. قارن الأرقام الثلاثة كلها على كلا الجهازين."
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "في انتظار جهازك الآخر."
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "جارٍ تجهيز غرفتك الخاصة."
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

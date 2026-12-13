@@ -43,6 +43,7 @@ type SettingsStore interface {
 // secret.Cipher.DecryptIfEncrypted with secret.SettingsAAD). A raw SQL reader
 // would otherwise see ciphertext after the backfill.
 var SensitiveSettingKeys = map[string]bool{
+	"support.matrix.config": true,
 	// Core auth signing secret — no longer the encryption root (SECRET_KEY is),
 	// and now itself encrypted at rest under SECRET_KEY.
 	"auth.jwt_secret": true,

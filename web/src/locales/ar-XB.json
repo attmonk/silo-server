@@ -80189,6 +80189,222 @@
       "value": "\u200F\u202ESubtitle updated\u202C"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EWorker-to-Silo key\u202C"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESupport bot account\u202C"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EUse a dedicated Matrix account on this server.\u202C"
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThese settings changed in another session. Reload before saving.\u202C"
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EConnection\u202C"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EKey copied\u202C"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ECopy key\u202C"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ECould not copy the key. Select and copy it manually.\u202C"
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EWorker credentials\u202C"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EConnect your Matrix server and support agent.\u202C"
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EElement URL\u202C"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThe HTTPS origin users open for standalone chat.\u202C"
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EEnable support chat\u202C"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EEnable after the worker and encrypted devices are connected and verified.\u202C"
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESave your generated keys\u202C"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EStore these keys securely for the worker connection. They will not be shown again.\u202C"
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EMatrix homeserver URL\u202C"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThe HTTPS origin of your Matrix server, without a path.\u202C"
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EChanging the Matrix server, bot account or worker URL removes existing chat links and requires new enrollment.\u202C"
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ELeave blank to keep a saved key. A missing key is generated when you save. Use a different key for each direction.\u202C"
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EI saved these keys\u202C"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ECould not load support chat settings.\u202C"
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EOpen Element\u202C"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EReload settings\u202C"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ECould not confirm the save. Reload the settings before trying again.\u202C"
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESupport chat settings saved.\u202C"
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EMatrix server name\u202C"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThe part after the colon in your Matrix user IDs.\u202C"
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EMatrix and the agent worker run as separate services. Their shared connection settings are managed here.\u202C"
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EKey stored\u202C"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESupport chat\u202C"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EEncrypted device verification\u202C"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EVerify your browser with Element and verify the support bot in the private conversation. A signed bot device alone does not verify the bot account.\u202C"
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESupport worker URL\u202C"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThe HTTPS origin of the support worker connected to your agent.\u202C"
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESilo-to-worker key\u202C"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -89531,6 +89747,264 @@
     {
       "type": 0,
       "value": "\u200F\u202ESet a password\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThis browser cannot safely open encrypted chat. Use Element instead.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ECompare numbers\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EUnlink this account?\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EStart a conversation\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThis device: \u202C"
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EDevice fingerprint: \u202C"
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESend a message to start the conversation.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EChat could not finish that action. Check your connection and try again.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESome earlier messages may need your recovery key or a verified Element device.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ELink this Matrix account\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ELink only your own Matrix account. This connects it to your current Silo profile.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ELoad earlier messages\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EMessage\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThis Matrix account does not match the linked account. Sign out of chat and use the linked account.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThe numbers are different\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThe numbers match\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EOpen in Element\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EChat is already open in another tab. Close it there before continuing here.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ERecover encrypted history\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EEncrypted history recovered.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EUse the recovery key from your Matrix account. It stays in this tab and is not sent to Silo.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ERecovery key\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ECheck connection\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESend message\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThe message was not confirmed. Check the conversation before sending it again.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESign in to Matrix\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESign out of chat\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESigned in as \u202C"
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EContinue your private conversation here or in Element.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESupport\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EVerify this device and the support agent in Element before sending. Only verified devices receive messages.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESupport chat is unavailable.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThis encrypted message is unavailable on this device.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EUnlink Matrix account\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EUnlinking stops agent access. Existing Matrix messages remain in Element.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EChat is paused because the room privacy or membership changed.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EDevice verified\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EVerify this device\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EOpen Element on a trusted device and accept the verification request. Compare all three numbers on both devices.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EWaiting for your other device.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EYour private room is being prepared.\u202C"
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

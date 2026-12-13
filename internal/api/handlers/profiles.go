@@ -64,6 +64,9 @@ type ProfileHandler struct {
 	WatchlistTitlesPurger interface {
 		PurgeProfile(ctx context.Context, userID int, profileID string) error
 	}
+	MatrixSupportPurger interface {
+		PurgeProfile(ctx context.Context, userID int, profileID string) error
+	}
 	// EbookReaderPurger removes a deleted profile's ebook reading progress,
 	// reader settings and annotations, which live in Postgres whichever
 	// store holds the profile.
@@ -856,6 +859,13 @@ func (h *ProfileHandler) DeleteProfile(ctx context.Context, cmd ProfileDeleteCom
 		return apiError(http.StatusNotFound, "not_found", "Profile not found")
 	}
 	auditmutation.CommitMutation(ctx, audit)
+	if h.MatrixSupportPurger != nil {
+		purgeCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 30*time.Second)
+		defer cancel()
+		if purgeErr := h.MatrixSupportPurger.PurgeProfile(purgeCtx, userID, profileID); purgeErr != nil {
+			slog.WarnContext(ctx, "profile Matrix support purge failed after delete", "component", "api", "user_id", userID, "profile_id", profileID, "error", purgeErr)
+		}
+	}
 	if h.JellyfinSessionPurger != nil {
 		purgeCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 30*time.Second)
 		defer cancel()

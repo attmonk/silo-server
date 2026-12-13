@@ -15,6 +15,8 @@ import { SiloBrand } from "@/components/SiloBrand";
 import { findLibraryType } from "@/components/admin/libraries/libraryTypes";
 import { useAuth } from "@/hooks/useAuth";
 import { useT } from "@/i18n";
+import { useQuery } from "@tanstack/react-query";
+import { v2 } from "@/api/v2/request";
 import { useSidebarEntrance, type SidebarSwap } from "@/hooks/useSidebarSwap";
 import { useCurrentProfile } from "@/hooks/useCurrentProfile";
 import { useIsActingAdmin } from "@/hooks/useIsActingAdmin";
@@ -72,6 +74,7 @@ import {
   Puzzle,
   Send,
   Bell,
+  MessageCircle,
 } from "lucide-react";
 import { useUICustomization } from "@/hooks/useUICustomization";
 import { menuItemKey } from "@/lib/uiCustomization";
@@ -242,6 +245,12 @@ export default function AppSidebar({ onNavigate, collapsed = false, swap }: AppS
   );
   const showRequestsNav =
     requestsEnabled && (!profileRequestsBlocked || (ownRequests.data?.length ?? 0) > 0);
+  const supportChat = useQuery({
+    queryKey: ["support-chat", "capabilities"],
+    queryFn: () => v2("GET /api/v2/support-chat/capabilities"),
+    staleTime: 30_000,
+    retry: false,
+  });
   // Optimistic while loading (the setting defaults to on, so hiding until the
   // capability resolves would flash); hidden when the admin kill switch is off
   // or the server has no notifications API (worker modes → query errors).
@@ -1010,6 +1019,21 @@ export default function AppSidebar({ onNavigate, collapsed = false, swap }: AppS
                   <SidebarLabel show={showLabels}>{t("web.shell.sidebar.history")}</SidebarLabel>
                 </ViewTransitionLink>
               </li>
+              {supportChat.data?.state === "available" && (
+                <li>
+                  <ViewTransitionLink
+                    to="/support"
+                    onClick={onNavigate}
+                    className={navLinkClass("/support")}
+                    aria-current={isActive("/support") ? "page" : undefined}
+                  >
+                    <MessageCircle className="size-[18px] shrink-0" aria-hidden="true" />
+                    <SidebarLabel show={showLabels}>
+                      {t("web.attmonk.supportChat.title")}
+                    </SidebarLabel>
+                  </ViewTransitionLink>
+                </li>
+              )}
             </ul>
           </div>
 

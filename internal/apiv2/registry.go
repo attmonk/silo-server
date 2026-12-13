@@ -51,6 +51,7 @@ var classes = map[Class]bool{
 const (
 	metaClass           = "silo.class"
 	metaPermission      = "silo.permission"
+	metaSameOrigin      = "silo.same_origin"
 	metaDemoRestricted  = "silo.demo_restricted"
 	metaProfileOptional = "silo.profile_optional"
 	metaHouseholdGate   = "silo.household_profile_gate"
@@ -144,6 +145,8 @@ type Operation struct {
 	// DemoRestricted marks a mutation that demo mode refuses to non-admins.
 	// It is refused on reads and on ClassPublic, where no gate runs.
 	DemoRestricted bool
+	// SameOrigin rejects browser requests originating outside this server.
+	SameOrigin bool
 	// ProfileOptional, on a ClassProfileScoped operation, accepts an absent
 	// X-Profile-Id: viewer access still resolves and judges a present header,
 	// but the profile-required gate is not run, as on the v1 routes whose
@@ -302,6 +305,7 @@ func Register[I, O any](reg *Registry, op Operation, handler func(context.Contex
 	op.Metadata[metaClass] = op.Class
 	op.Metadata[metaPermission] = op.Permission
 	op.Metadata[metaDemoRestricted] = op.DemoRestricted
+	op.Metadata[metaSameOrigin] = op.SameOrigin
 	op.Metadata[metaProfileOptional] = op.ProfileOptional
 	op.Metadata[metaHouseholdGate] = op.HouseholdProfileGate
 	op.Metadata[metaRateLimitBucket] = op.RateLimitBucket

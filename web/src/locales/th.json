@@ -70562,6 +70562,222 @@
       "value": "อัปเดตคำบรรยายแล้ว"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "คีย์จากเวิร์กเกอร์ถึง Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "บัญชีบอตฝ่ายสนับสนุน"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "ใช้บัญชี Matrix ที่แยกไว้โดยเฉพาะบนเซิร์ฟเวอร์นี้"
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "การตั้งค่าเหล่านี้มีการเปลี่ยนแปลงในเซสชันอื่น โปรดโหลดซ้ำก่อนบันทึก"
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "การเชื่อมต่อ"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "คัดลอกคีย์แล้ว"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "คัดลอกคีย์"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "คัดลอกคีย์ไม่ได้ โปรดเลือกและคัดลอกด้วยตนเอง"
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "ข้อมูลรับรองของเวิร์กเกอร์"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "เชื่อมต่อเซิร์ฟเวอร์ Matrix และเอเจนต์ฝ่ายสนับสนุน"
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "URL ของ Element"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "ต้นทาง HTTPS ที่ผู้ใช้เปิดเพื่อใช้แชตแบบแยกต่างหาก"
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "เปิดใช้แชตฝ่ายสนับสนุน"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "เปิดใช้หลังจากเชื่อมต่อและยืนยันเวิร์กเกอร์และอุปกรณ์ที่เข้ารหัสแล้ว"
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "เก็บคีย์ที่สร้างขึ้นไว้"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "เก็บคีย์เหล่านี้ไว้อย่างปลอดภัยสำหรับการเชื่อมต่อเวิร์กเกอร์ คีย์จะไม่แสดงอีก"
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "URL ของโฮมเซิร์ฟเวอร์ Matrix"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "ต้นทาง HTTPS ของเซิร์ฟเวอร์ Matrix โดยไม่มีพาธ"
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "การเปลี่ยนเซิร์ฟเวอร์ Matrix บัญชีบอต หรือ URL ของเวิร์กเกอร์จะนำลิงก์แชตที่มีอยู่ออกและต้องลงทะเบียนใหม่"
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "เว้นว่างไว้เพื่อใช้คีย์ที่บันทึกไว้ต่อไป ระบบจะสร้างคีย์ที่ขาดหายไปเมื่อคุณบันทึก ใช้คีย์ที่แตกต่างกันสำหรับแต่ละทิศทาง"
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "เก็บคีย์เหล่านี้ไว้แล้ว"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "โหลดการตั้งค่าแชตฝ่ายสนับสนุนไม่ได้"
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "เปิด Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "โหลดการตั้งค่าซ้ำ"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "ยืนยันการบันทึกไม่ได้ โปรดโหลดการตั้งค่าซ้ำก่อนลองอีกครั้ง"
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "บันทึกการตั้งค่าแชตฝ่ายสนับสนุนแล้ว"
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "ชื่อเซิร์ฟเวอร์ Matrix"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "ส่วนหลังเครื่องหมายทวิภาคใน ID ผู้ใช้ Matrix"
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix และเวิร์กเกอร์ของเอเจนต์ทำงานเป็นบริการแยกกัน การตั้งค่าการเชื่อมต่อที่ใช้ร่วมกันจัดการได้ที่นี่"
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "จัดเก็บคีย์แล้ว"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "แชตฝ่ายสนับสนุน"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "การยืนยันอุปกรณ์ที่เข้ารหัส"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "ยืนยันเบราว์เซอร์ของคุณด้วย Element และยืนยันบอตฝ่ายสนับสนุนในการสนทนาส่วนตัว อุปกรณ์บอตที่ลงนามแล้วเพียงอย่างเดียวไม่ได้ยืนยันบัญชีบอต"
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "URL ของเวิร์กเกอร์ฝ่ายสนับสนุน"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "ต้นทาง HTTPS ของเวิร์กเกอร์ฝ่ายสนับสนุนที่เชื่อมต่อกับเอเจนต์ของคุณ"
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "คีย์จาก Silo ถึงเวิร์กเกอร์"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -78861,6 +79077,264 @@
     {
       "type": 0,
       "value": "ตั้งรหัสผ่าน"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "เบราว์เซอร์นี้เปิดแชทที่เข้ารหัสอย่างปลอดภัยไม่ได้ ใช้ Element แทน"
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "เปรียบเทียบตัวเลข"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "ยกเลิกการลิงก์บัญชีนี้ใช่ไหม"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "เริ่มการสนทนา"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "อุปกรณ์นี้: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "ลายนิ้วมืออุปกรณ์: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "ส่งข้อความเพื่อเริ่มการสนทนา"
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "แชทดำเนินการนั้นให้เสร็จไม่ได้ ตรวจสอบการเชื่อมต่อแล้วโปรดลองอีกครั้ง"
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "ข้อความก่อนหน้าบางข้อความอาจต้องใช้คีย์กู้คืนหรืออุปกรณ์ Element ที่ยืนยันแล้ว"
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "ลิงก์บัญชี Matrix นี้"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "ลิงก์บัญชี Matrix ของคุณเองเท่านั้น การดำเนินการนี้จะเชื่อมต่อบัญชีกับโปรไฟล์ Silo ปัจจุบันของคุณ"
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "โหลดข้อความก่อนหน้า"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "ข้อความ"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "บัญชี Matrix นี้ไม่ตรงกับบัญชีที่ลิงก์ไว้ ออกจากระบบแชทแล้วใช้บัญชีที่ลิงก์ไว้"
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "ตัวเลขไม่ตรงกัน"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "ตัวเลขตรงกัน"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "เปิดใน Element"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "แชทเปิดอยู่ในแท็บอื่นแล้ว ปิดแชทในแท็บนั้นก่อนดำเนินการต่อที่นี่"
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "กู้คืนประวัติที่เข้ารหัส"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "กู้คืนประวัติที่เข้ารหัสแล้ว"
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "ใช้คีย์กู้คืนจากบัญชี Matrix ของคุณ คีย์จะอยู่ในแท็บนี้และจะไม่ส่งไปยัง Silo"
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "คีย์กู้คืน"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "ตรวจสอบการเชื่อมต่อ"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "ส่งข้อความ"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "ยังไม่ได้รับการยืนยันข้อความ ตรวจสอบการสนทนาก่อนส่งอีกครั้ง"
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "ลงชื่อเข้าใช้ Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "ออกจากระบบแชท"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "ลงชื่อเข้าใช้เป็น "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "สนทนาส่วนตัวต่อที่นี่หรือใน Element"
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "ฝ่ายสนับสนุน"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "ยืนยันอุปกรณ์นี้และเจ้าหน้าที่ฝ่ายสนับสนุนใน Element ก่อนส่ง อุปกรณ์ที่ยืนยันแล้วเท่านั้นที่จะได้รับข้อความ"
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "แชทฝ่ายสนับสนุนไม่พร้อมใช้งาน"
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "ข้อความที่เข้ารหัสนี้ไม่พร้อมใช้งานในอุปกรณ์นี้"
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "ยกเลิกการลิงก์บัญชี Matrix"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "การยกเลิกการลิงก์จะหยุดสิทธิ์เข้าถึงของเจ้าหน้าที่ ข้อความ Matrix ที่มีอยู่จะยังอยู่ใน Element"
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "แชทหยุดชั่วคราวเนื่องจากความเป็นส่วนตัวหรือสมาชิกของห้องเปลี่ยนไป"
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "ยืนยันอุปกรณ์แล้ว"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "ยืนยันอุปกรณ์นี้"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "เปิด Element ในอุปกรณ์ที่เชื่อถือได้และยอมรับคำขอยืนยัน เปรียบเทียบตัวเลขทั้งสามชุดในอุปกรณ์ทั้งสองเครื่อง"
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "กำลังรออุปกรณ์อีกเครื่องของคุณ…"
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "กำลังเตรียมห้องส่วนตัวของคุณ…"
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

@@ -2,6 +2,12 @@
 # The dbpins runner requires every named test and subtest to pass without
 # skipping. Run against a disposable, migrated database with make test-db-contracts.
 
+./internal/matrixchat TestVerifiedRoomAdmissionAndRevocationDB
+./internal/matrixchat TestMatrixIdentityClaimConcurrencyDB
+./internal/matrixchat TestInFlightIdentityProofCannotReplaceNewConfigurationDB
+./internal/api/handlers TestProfileDeletionReleasesMatrixIdentityDB
+./internal/backup TestMatrixReplayLedgerSurvivesOlderSchemaRestoreDB
+
 # Library visibility, rating ceilings, mixed catalogs, and section results.
 ./internal/catalog TestDualLibraryItemDeniedByDisabledLibraryDB
 ./internal/catalog TestEpisodeOpensUnderEveryLibraryOfItsSeriesDB
@@ -1432,3 +1438,5 @@
 # Incoming notifications deduplicate within an account/profile, preserve read state,
 # and commit inbox and channel enqueue together.
 ./internal/notifications TestIncomingNotificationPersistenceAndIsolation
+
+./internal/apiv2 TestSupportChatAdminSetupAndWorkerConfigurationDB

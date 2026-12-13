@@ -75721,6 +75721,222 @@
       "value": "Altyazı güncellendi"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Worker → Silo anahtarı"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Destek botu hesabı"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Bu sunucuda yalnızca bu iş için ayrılmış bir Matrix hesabı kullanın."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Bu ayarlar başka bir oturumda değiştirildi. Kaydetmeden önce yeniden yükleyin."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Bağlantı"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Anahtar kopyalandı"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Anahtarı kopyala"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Anahtar kopyalanamadı. Anahtarı seçip elle kopyalayın."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Worker kimlik bilgileri"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Matrix sunucunuzu ve destek ajanınızı bağlayın."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "Element URL’si"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "Kullanıcıların bağımsız sohbet için açtığı HTTPS adresi."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Destek sohbetini etkinleştir"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Worker ve şifreli cihazlar bağlanıp doğrulandıktan sonra etkinleştirin."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Oluşturulan anahtarlarınızı kaydedin"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Worker bağlantısı için bu anahtarları güvenli bir yerde saklayın. Bir daha gösterilmeyecekler."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "Matrix ana sunucu URL’si"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Matrix sunucunuzun yol içermeyen HTTPS adresi."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Matrix sunucusunu, bot hesabını veya worker URL’sini değiştirmek mevcut sohbet bağlantılarını kaldırır ve yeniden kayıt gerektirir."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Kayıtlı bir anahtarı korumak için boş bırakın. Eksik bir anahtar, kaydettiğinizde oluşturulur. Her yön için farklı bir anahtar kullanın."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Bu anahtarları kaydettim"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Destek sohbeti ayarları yüklenemedi."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Element’i aç"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Ayarları yeniden yükle"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Kaydetme işlemi onaylanamadı. Tekrar denemeden önce ayarları yeniden yükleyin."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Destek sohbeti ayarları kaydedildi."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Matrix sunucu adı"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Matrix kullanıcı kimliklerinizde iki noktadan sonra gelen kısım."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix ve ajan worker’ı ayrı hizmetler olarak çalışır. Ortak bağlantı ayarları burada yönetilir."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Anahtar kayıtlı"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Destek sohbeti"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Şifreli cihaz doğrulaması"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Tarayıcınızı Element ile doğrulayın ve destek botunu özel sohbette doğrulayın. İmzalı bir bot cihazı tek başına bot hesabını doğrulamaz."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "Destek worker’ı URL’si"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Ajanınıza bağlı destek worker’ının HTTPS adresi."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Silo → worker anahtarı"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -84575,6 +84791,264 @@
     {
       "type": 0,
       "value": "Parola belirleyin"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "Bu tarayıcı şifreli sohbeti güvenli şekilde açamıyor. Bunun yerine Element’i kullanın."
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "Numaraları karşılaştır"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "Bu hesabın bağlantısı kaldırılsın mı?"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "Sohbet başlat"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "Bu cihaz: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "Cihaz parmak izi: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "Sohbeti başlatmak için bir mesaj gönderin."
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "Sohbet bu işlemi tamamlayamadı. Bağlantınızı kontrol edip tekrar deneyin."
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "Bazı eski mesajlar için kurtarma anahtarınız veya doğrulanmış bir Element cihazı gerekebilir."
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "Bu Matrix hesabını bağla"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "Yalnızca kendi Matrix hesabınızı bağlayın. Bu işlem hesabı mevcut Silo profilinize bağlar."
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "Eski mesajları yükle"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "Mesaj"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "Bu Matrix hesabı bağlı hesapla eşleşmiyor. Sohbette oturumu kapatın ve bağlı hesabı kullanın."
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "Numaralar farklı"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "Numaralar eşleşiyor"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Element’te aç"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "Sohbet başka bir sekmede zaten açık. Burada devam etmeden önce o sekmede kapatın."
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "Şifreli geçmişi kurtar"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "Şifreli geçmiş kurtarıldı."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "Matrix hesabınızın kurtarma anahtarını kullanın. Anahtar bu sekmede kalır ve Silo’ya gönderilmez."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "Kurtarma anahtarı"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "Bağlantıyı kontrol et"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "Mesaj gönder"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "Mesaj onaylanmadı. Tekrar göndermeden önce sohbeti kontrol edin."
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "Matrix’te oturum aç"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "Sohbette oturumu kapat"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "Oturum açan: "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "Özel sohbetinize burada veya Element’te devam edin."
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Destek"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "Göndermeden önce bu cihazı ve destek temsilcisini Element’te doğrulayın. Mesajları yalnızca doğrulanmış cihazlar alır."
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "Destek sohbeti kullanılamıyor."
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "Bu şifreli mesaj bu cihazda kullanılamıyor."
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "Matrix hesabının bağlantısını kaldır"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "Bağlantıyı kaldırmak temsilcinin erişimini sonlandırır. Mevcut Matrix mesajları Element’te kalır."
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "Odanın gizlilik ayarı veya üyeliği değiştiği için sohbet duraklatıldı."
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "Cihaz doğrulandı"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "Bu cihazı doğrula"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "Güvenilir bir cihazda Element’i açın ve doğrulama isteğini kabul edin. Her iki cihazdaki üç numaranın tamamını karşılaştırın."
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "Diğer cihazınız bekleniyor."
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "Özel odanız hazırlanıyor."
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [
