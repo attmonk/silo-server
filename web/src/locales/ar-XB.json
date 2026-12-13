@@ -105887,7 +105887,7 @@
   "web.attmonk.supportChat.compare": [
     {
       "type": 0,
-      "value": "\u200F\u202ECompare numbers\u202C"
+      "value": "\u200F\u202ECompare devices\u202C"
     }
   ],
   "web.attmonk.supportChat.confirmUnlink": [
@@ -105973,13 +105973,13 @@
   "web.attmonk.supportChat.numbersDiffer": [
     {
       "type": 0,
-      "value": "\u200F\u202EThe numbers are different\u202C"
+      "value": "\u200F\u202EThey differ\u202C"
     }
   ],
   "web.attmonk.supportChat.numbersMatch": [
     {
       "type": 0,
-      "value": "\u200F\u202EThe numbers match\u202C"
+      "value": "\u200F\u202EThey match\u202C"
     }
   ],
   "web.attmonk.supportChat.openElement": [
@@ -106121,7 +106121,7 @@
   "web.attmonk.supportChat.verifyHelp": [
     {
       "type": 0,
-      "value": "\u200F\u202EOpen Element on a trusted device and accept the verification request. Compare all three numbers on both devices.\u202C"
+      "value": "\u200F\u202EOpen Element on a trusted device and accept the verification request. Compare all seven emoji in order or all three numbers on both devices. Only confirm if the full sequence matches.\u202C"
     }
   ],
   "web.attmonk.supportChat.verifyPending": [
