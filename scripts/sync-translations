@@ -21,7 +21,7 @@
 # is written last. No listed path may pass through a symlink in the client.
 set -eu
 
-REPO=Silo-Server/silo-translations
+REPO=attmonk/silo-translations
 BASE_URL=${SILO_TRANSLATIONS_BASE_URL:-https://github.com/$REPO/releases/download}
 
 die() { echo "sync-translations: $*" >&2; exit 1; }

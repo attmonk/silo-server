@@ -68,6 +68,11 @@ type ProfileHandler struct {
 	WatchlistTitlesPurger interface {
 		PurgeProfile(ctx context.Context, userID int, profileID string) error
 	}
+	// MatrixSupportPurger releases a deleted profile's support chat identity
+	// and history.
+	MatrixSupportPurger interface {
+		PurgeProfile(ctx context.Context, userID int, profileID string) error
+	}
 	// IssueReportsPurger removes a deleted profile's issue reports, which
 	// live in Postgres whichever store holds the profile.
 	IssueReportsPurger interface {

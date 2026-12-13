@@ -90282,6 +90282,222 @@
       "value": "Felirat frissítve"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Worker → Silo kulcs"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Támogatási botfiók"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Használjon erre a célra külön Matrix-fiókot ezen a szerveren."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Ezek a beállítások egy másik munkamenetben módosultak. Mentés előtt töltse be őket újra."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Kapcsolat"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Kulcs másolva"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Kulcs másolása"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Nem sikerült másolni a kulcsot. Jelölje ki, és másolja ki kézzel."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Worker hitelesítő adatai"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Csatlakoztassa a Matrix szervert és a támogatási ügynököt."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "Element URL-je"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "A HTTPS-forrás (origin), amelyet a felhasználók az önálló csevegéshez megnyitnak."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Támogatási csevegés engedélyezése"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Akkor engedélyezze, ha a worker és a titkosított eszközök csatlakoztatva és ellenőrizve vannak."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Mentse a létrehozott kulcsokat"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Tárolja biztonságosan ezeket a kulcsokat a worker kapcsolatához. Többé nem jelennek meg."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "Matrix-homeserver URL-je"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "A Matrix szerver HTTPS-forrása (origin), elérési út nélkül."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "A Matrix szerver, a botfiók vagy a worker URL-jének módosítása eltávolítja a meglévő csevegési kapcsolatokat, és új regisztrációt tesz szükségessé."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Hagyja üresen, ha meg szeretné tartani a mentett kulcsot. A hiányzó kulcs mentéskor jön létre. Mindkét irányhoz más kulcsot használjon."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Mentettem a kulcsokat"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Nem sikerült betölteni a támogatási csevegés beállításait."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Element megnyitása"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Beállítások újratöltése"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Nem sikerült megerősíteni a mentést. Mielőtt újra próbálkozna, töltse be újra a beállításokat."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "A támogatási csevegés beállításai mentve."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Matrix szerver neve"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "A Matrix-felhasználóazonosítókban a kettőspont utáni rész."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "A Matrix és az ügynök workere külön szolgáltatásként fut. Közös kapcsolati beállításaikat itt kezelheti."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Kulcs tárolva"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Támogatási csevegés"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Titkosított eszköz ellenőrzése"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Ellenőrizze a böngészőjét az Elementtel, és ellenőrizze a támogatási botot a privát beszélgetésben. Egy aláírt boteszköz önmagában nem ellenőrzi a botfiókot."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "Támogatási worker URL-je"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Az ügynökhöz csatlakoztatott támogatási worker HTTPS-forrása (origin)."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Silo → worker kulcs"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -100400,6 +100616,264 @@
     {
       "type": 0,
       "value": " számára"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "Ez a böngésző nem tudja biztonságosan megnyitni a titkosított csevegést. Használja helyette az Elementet."
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "Számok összehasonlítása"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "Leválasztja ezt a fiókot?"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "Beszélgetés indítása"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "Ez az eszköz: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "Eszközujjlenyomat: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "Küldjön egy üzenetet a beszélgetés elindításához."
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "Nem sikerült befejezni a csevegési műveletet. Ellenőrizze a kapcsolatot, és próbálja újra."
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "Néhány korábbi üzenethez szükség lehet a helyreállítási kulcsra vagy egy ellenőrzött Element-eszközre."
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "E Matrix-fiók összekapcsolása"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "Csak a saját Matrix-fiókját kapcsolja össze. Ez a jelenlegi Silo-profiljához kapcsolja a fiókot."
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "Korábbi üzenetek betöltése"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "Üzenet"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "Ez a Matrix-fiók nem egyezik az összekapcsolt fiókkal. Jelentkezzen ki a csevegésből, és használja az összekapcsolt fiókot."
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "A számok eltérnek"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "A számok egyeznek"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Megnyitás az Elementben"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "A csevegés már meg van nyitva egy másik lapon. Zárja be ott, mielőtt itt folytatná."
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "Titkosított előzmények helyreállítása"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "Titkosított előzmények helyreállítva."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "Használja a Matrix-fiókja helyreállítási kulcsát. A kulcs ezen a lapon marad, és nem kerül elküldésre a Silónak."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "Helyreállítási kulcs"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "Kapcsolat ellenőrzése"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "Üzenet küldése"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "Az üzenet elküldése nincs megerősítve. Ellenőrizze a beszélgetést, mielőtt újra elküldené."
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "Bejelentkezés a Matrixba"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "Kijelentkezés a csevegésből"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "Bejelentkezve: "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "Folytassa a privát beszélgetést itt vagy az Elementben."
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Támogatás"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "Küldés előtt ellenőrizze ezt az eszközt és a támogatási ügynököt az Elementben. Csak az ellenőrzött eszközök kapják meg az üzeneteket."
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "A támogatási csevegés nem érhető el."
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "Ez a titkosított üzenet nem érhető el ezen az eszközön."
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "Matrix-fiók leválasztása"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "A leválasztással megszűnik az ügynök hozzáférése. A meglévő Matrix-üzenetek megmaradnak az Elementben."
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "A csevegés szünetel, mert megváltozott a szoba adatvédelmi beállítása vagy tagsága."
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "Eszköz ellenőrizve"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "Ezen eszköz ellenőrzése"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "Nyissa meg az Elementet egy megbízható eszközön, és fogadja el az ellenőrzési kérést. Hasonlítsa össze mindhárom számot mindkét eszközön."
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "Várakozás a másik eszközre…"
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "A privát szoba előkészítése folyamatban van."
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

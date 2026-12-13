@@ -5,6 +5,14 @@
 # Live benchmark artwork across multiple library roots.
 ./internal/scanbench TestLiveArtworkLargeSelectionDB
 
+# Matrix support chat: verified admission and revocation, identity claims, and
+# replay ledgers that survive profile deletion and restore.
+./internal/matrixchat TestVerifiedRoomAdmissionAndRevocationDB
+./internal/matrixchat TestMatrixIdentityClaimConcurrencyDB
+./internal/matrixchat TestInFlightIdentityProofCannotReplaceNewConfigurationDB
+./internal/api/handlers TestProfileDeletionReleasesMatrixIdentityDB
+./internal/backup TestMatrixReplayLedgerSurvivesOlderSchemaRestoreDB
+
 # Library visibility, rating ceilings, mixed catalogs, and section results.
 ./internal/catalog TestExcludedCustomTagsHideTitlesPostgres
 ./internal/catalog TestCustomTagsSurviveMetadataRefreshPostgres
@@ -2835,3 +2843,5 @@
 # Incoming notifications deduplicate within an account/profile, preserve read state,
 # and commit inbox and channel enqueue together.
 ./internal/notifications TestIncomingNotificationPersistenceAndIsolation
+
+./internal/apiv2 TestSupportChatAdminSetupAndWorkerConfigurationDB

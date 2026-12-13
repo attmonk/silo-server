@@ -99554,6 +99554,222 @@
       "value": "Subtitri atjaunināti"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "Atslēga no darba procesa uz Silo"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "Atbalsta robota konts"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "Izmantojiet atsevišķu Matrix kontu šajā serverī."
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "Šie iestatījumi tika mainīti citā sesijā. Pirms saglabāšanas ielādējiet tos vēlreiz."
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "Savienojums"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "Atslēga nokopēta"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "Kopēt atslēgu"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "Neizdevās nokopēt atslēgu. Atlasiet un nokopējiet to manuāli."
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "Darba procesa akreditācijas dati"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "Pievienojiet savu Matrix serveri un atbalsta aģentu."
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "Element URL"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "HTTPS izcelsme, ko lietotāji atver atsevišķai tērzēšanai."
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "Iespējot atbalsta tērzēšanu"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "Iespējojiet pēc tam, kad ir izveidots savienojums ar darba procesu un šifrētajām ierīcēm un veikta to verifikācija."
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "Saglabājiet ģenerētās atslēgas"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "Droši saglabājiet šīs atslēgas savienojumam ar darba procesu. Tās vairs netiks rādītas."
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "Matrix mājas servera URL"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "Jūsu Matrix servera HTTPS izcelsme bez ceļa."
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Mainot Matrix serveri, robota kontu vai darba procesa URL, esošās tērzēšanas saites tiek noņemtas un ir nepieciešama jauna reģistrācija."
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "Atstājiet tukšu, lai paturētu saglabāto atslēgu. Trūkstošā atslēga tiek ģenerēta saglabāšanas laikā. Katram virzienam izmantojiet citu atslēgu."
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "Es saglabāju šīs atslēgas"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "Neizdevās ielādēt atbalsta tērzēšanas iestatījumus."
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Atvērt Element"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "Ielādēt iestatījumus vēlreiz"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "Neizdevās apstiprināt saglabāšanu. Pirms atkārtota mēģinājuma ielādējiet iestatījumus vēlreiz."
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "Atbalsta tērzēšanas iestatījumi saglabāti."
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Matrix servera nosaukums"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "Daļa pēc kola jūsu Matrix lietotāju ID."
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix un aģenta darba process darbojas kā atsevišķi pakalpojumi. To kopīgie savienojuma iestatījumi tiek pārvaldīti šeit."
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "Atslēga saglabāta"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Atbalsta tērzēšana"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "Šifrēto ierīču verifikācija"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Verificējiet savu pārlūkprogrammu ar Element un verificējiet atbalsta robotu privātajā sarunā. Ar parakstītu robota ierīci vien nepietiek, lai verificētu robota kontu."
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "Atbalsta darba procesa URL"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "Ar jūsu aģentu savienotā atbalsta darba procesa HTTPS izcelsme."
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Atslēga no Silo uz darba procesu"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -110547,6 +110763,264 @@
     {
       "type": 1,
       "value": "username"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "Šajā pārlūkprogrammā nevar droši atvērt šifrētu tērzēšanu. Izmantojiet Element lietotni."
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "Salīdzināt skaitļus"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "Vai atsaistīt šo kontu?"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "Sākt sarunu"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "Šī ierīce: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "Ierīces nospiedums: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "Nosūtiet ziņojumu, lai sāktu sarunu."
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "Tērzēšanā neizdevās pabeigt šo darbību. Pārbaudiet savienojumu un mēģiniet vēlreiz."
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "Dažu agrāku ziņojumu skatīšanai var būt nepieciešama jūsu atkopšanas atslēga vai verificēta Element ierīce."
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "Saistīt šo Matrix kontu"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "Saistiet tikai savu Matrix kontu. Tas tiks saistīts ar jūsu pašreizējo Silo profilu."
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "Ielādēt agrākus ziņojumus"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "Ziņojums"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "Šis Matrix konts neatbilst saistītajam kontam. Izrakstieties no tērzēšanas un izmantojiet saistīto kontu."
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "Skaitļi atšķiras"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "Skaitļi sakrīt"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Atvērt Element lietotnē"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "Tērzēšana jau ir atvērta citā cilnē. Aizveriet to tur, pirms turpināt šeit."
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "Atkopt šifrēto vēsturi"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "Šifrētā vēsture ir atkopta."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "Izmantojiet sava Matrix konta atkopšanas atslēgu. Tā paliek šajā cilnē un netiek nosūtīta Silo serverim."
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "Atkopšanas atslēga"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "Pārbaudīt savienojumu"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "Sūtīt ziņojumu"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "Ziņojums netika apstiprināts. Pārbaudiet sarunu, pirms to sūtāt vēlreiz."
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "Pierakstīties Matrix kontā"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "Izrakstīties no tērzēšanas"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 0,
+      "value": "Jūs pierakstījāties kā "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "Turpiniet savu privāto sarunu šeit vai Element lietotnē."
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "Atbalsts"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "Pirms sūtīšanas verificējiet šo ierīci un atbalsta aģentu Element lietotnē. Ziņojumus saņem tikai verificētas ierīces."
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "Atbalsta tērzēšana nav pieejama."
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "Šis šifrētais ziņojums šajā ierīcē nav pieejams."
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "Atsaistīt Matrix kontu"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "Pēc atsaistīšanas aģentam vairs nav piekļuves. Esošie Matrix ziņojumi paliek Element lietotnē."
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "Tērzēšana ir pauzēta, jo mainījās istabas konfidencialitāte vai dalībnieki."
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "Ierīce ir verificēta"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "Verificēt šo ierīci"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "Atveriet Element lietotni uzticamā ierīcē un pieņemiet verifikācijas pieprasījumu. Salīdziniet visus trīs skaitļus abās ierīcēs."
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "Gaida jūsu otru ierīci."
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "Jūsu privātā istaba tiek sagatavota."
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

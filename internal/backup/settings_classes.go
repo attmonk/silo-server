@@ -53,6 +53,7 @@ var serverSpecificSettings = append(strings.Fields(`
 	recommendations.embedding_provider_id recommendations.embedding_lock recommendations.policy_marked_generation
 	media_images. chapter_thumbnails. ui.dashboard.hidden_attention
 	direct_connections.
+	support.matrix.config
 `), plugins.ProvisionRestoreHoldKey)
 
 // restoredSettings are the keys and prefixes restored as the backup has

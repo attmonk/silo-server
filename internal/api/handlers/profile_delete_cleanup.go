@@ -50,6 +50,9 @@ func (h *ProfileHandler) afterProfileDeleted(
 			slog.WarnContext(ctx, "profile clean-up failed after delete", "component", "api", "step", what, "user_id", userID, "profile_id", profileID, "error", err)
 		}
 	}
+	if h.MatrixSupportPurger != nil {
+		purge("Matrix support purge", func(c context.Context) error { return h.MatrixSupportPurger.PurgeProfile(c, userID, profileID) })
+	}
 	if h.JellyfinSessionPurger != nil {
 		purge("Jellyfin session purge", func(c context.Context) error { return h.JellyfinSessionPurger.PurgeProfile(c, userID, profileID) })
 	}

@@ -90134,6 +90134,222 @@
       "value": "सबटाइटल अपडेट किया गया"
     }
   ],
+  "web.admin.supportChat.admissionKey": [
+    {
+      "type": 0,
+      "value": "वर्कर-से-Silo कुंजी"
+    }
+  ],
+  "web.admin.supportChat.bot": [
+    {
+      "type": 0,
+      "value": "सपोर्ट बॉट खाता"
+    }
+  ],
+  "web.admin.supportChat.botHelp": [
+    {
+      "type": 0,
+      "value": "इस सर्वर पर एक अलग Matrix खाते का इस्तेमाल करें।"
+    }
+  ],
+  "web.admin.supportChat.conflict": [
+    {
+      "type": 0,
+      "value": "ये सेटिंग किसी दूसरे सेशन में बदल दी गई हैं। सेव करने से पहले फिर से लोड करें।"
+    }
+  ],
+  "web.admin.supportChat.connection": [
+    {
+      "type": 0,
+      "value": "कनेक्शन"
+    }
+  ],
+  "web.admin.supportChat.copied": [
+    {
+      "type": 0,
+      "value": "कुंजी कॉपी की गई"
+    }
+  ],
+  "web.admin.supportChat.copy": [
+    {
+      "type": 0,
+      "value": "कुंजी कॉपी करें"
+    }
+  ],
+  "web.admin.supportChat.copyFailed": [
+    {
+      "type": 0,
+      "value": "कुंजी कॉपी नहीं की जा सकी। उसे चुनकर खुद कॉपी करें।"
+    }
+  ],
+  "web.admin.supportChat.credentials": [
+    {
+      "type": 0,
+      "value": "वर्कर क्रेडेंशियल"
+    }
+  ],
+  "web.admin.supportChat.description": [
+    {
+      "type": 0,
+      "value": "अपना Matrix सर्वर और सपोर्ट एजेंट कनेक्ट करें।"
+    }
+  ],
+  "web.admin.supportChat.element": [
+    {
+      "type": 0,
+      "value": "Element URL"
+    }
+  ],
+  "web.admin.supportChat.elementHelp": [
+    {
+      "type": 0,
+      "value": "वह HTTPS ऑरिजिन जिसे उपयोगकर्ता स्टैंडअलोन चैट के लिए खोलते हैं।"
+    }
+  ],
+  "web.admin.supportChat.enabled": [
+    {
+      "type": 0,
+      "value": "सपोर्ट चैट चालू करें"
+    }
+  ],
+  "web.admin.supportChat.enabledHelp": [
+    {
+      "type": 0,
+      "value": "वर्कर और एन्क्रिप्ट किए गए डिवाइसों के कनेक्ट और वेरिफ़ाई हो जाने के बाद चालू करें।"
+    }
+  ],
+  "web.admin.supportChat.generated": [
+    {
+      "type": 0,
+      "value": "अपनी जनरेट की गई कुंजियाँ सेव करें"
+    }
+  ],
+  "web.admin.supportChat.generatedHelp": [
+    {
+      "type": 0,
+      "value": "वर्कर कनेक्शन के लिए इन कुंजियों को सुरक्षित रूप से रखें। ये दोबारा नहीं दिखाई जाएँगी।"
+    }
+  ],
+  "web.admin.supportChat.homeserver": [
+    {
+      "type": 0,
+      "value": "Matrix होमसर्वर URL"
+    }
+  ],
+  "web.admin.supportChat.homeserverHelp": [
+    {
+      "type": 0,
+      "value": "आपके Matrix सर्वर का HTTPS ऑरिजिन, पाथ के बिना।"
+    }
+  ],
+  "web.admin.supportChat.identityChange": [
+    {
+      "type": 0,
+      "value": "Matrix सर्वर, बॉट खाता या वर्कर URL बदलने से मौजूदा चैट लिंक हट जाते हैं और नए सिरे से एनरोलमेंट करना ज़रूरी होता है।"
+    }
+  ],
+  "web.admin.supportChat.keysHelp": [
+    {
+      "type": 0,
+      "value": "सेव की गई कुंजी को बनाए रखने के लिए खाली छोड़ें। जो कुंजी मौजूद नहीं है, वह सेव करने पर जनरेट हो जाती है। हर दिशा के लिए अलग कुंजी का इस्तेमाल करें।"
+    }
+  ],
+  "web.admin.supportChat.keysSaved": [
+    {
+      "type": 0,
+      "value": "मैंने ये कुंजियाँ सेव कर ली हैं"
+    }
+  ],
+  "web.admin.supportChat.loadFailed": [
+    {
+      "type": 0,
+      "value": "सपोर्ट चैट की सेटिंग लोड नहीं की जा सकीं।"
+    }
+  ],
+  "web.admin.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Element खोलें"
+    }
+  ],
+  "web.admin.supportChat.reload": [
+    {
+      "type": 0,
+      "value": "सेटिंग फिर से लोड करें"
+    }
+  ],
+  "web.admin.supportChat.saveFailed": [
+    {
+      "type": 0,
+      "value": "सेव होने की पुष्टि नहीं की जा सकी। फिर से कोशिश करने से पहले सेटिंग फिर से लोड करें।"
+    }
+  ],
+  "web.admin.supportChat.saved": [
+    {
+      "type": 0,
+      "value": "सपोर्ट चैट की सेटिंग सेव हो गईं।"
+    }
+  ],
+  "web.admin.supportChat.serverName": [
+    {
+      "type": 0,
+      "value": "Matrix सर्वर का नाम"
+    }
+  ],
+  "web.admin.supportChat.serverNameHelp": [
+    {
+      "type": 0,
+      "value": "आपके Matrix उपयोगकर्ता ID में कोलन के बाद वाला हिस्सा।"
+    }
+  ],
+  "web.admin.supportChat.servicesHelp": [
+    {
+      "type": 0,
+      "value": "Matrix और एजेंट वर्कर अलग-अलग सेवाओं के रूप में चलते हैं। उनकी साझा कनेक्शन सेटिंग यहाँ मैनेज की जाती हैं।"
+    }
+  ],
+  "web.admin.supportChat.stored": [
+    {
+      "type": 0,
+      "value": "कुंजी सेव है"
+    }
+  ],
+  "web.admin.supportChat.title": [
+    {
+      "type": 0,
+      "value": "सपोर्ट चैट"
+    }
+  ],
+  "web.admin.supportChat.verification": [
+    {
+      "type": 0,
+      "value": "एन्क्रिप्ट किए गए डिवाइस का वेरिफ़िकेशन"
+    }
+  ],
+  "web.admin.supportChat.verificationHelp": [
+    {
+      "type": 0,
+      "value": "Element से अपने ब्राउज़र को वेरिफ़ाई करें और निजी बातचीत में सपोर्ट बॉट को वेरिफ़ाई करें। सिर्फ़ बॉट डिवाइस के साइन होने से बॉट खाता वेरिफ़ाई नहीं हो जाता।"
+    }
+  ],
+  "web.admin.supportChat.worker": [
+    {
+      "type": 0,
+      "value": "सपोर्ट वर्कर URL"
+    }
+  ],
+  "web.admin.supportChat.workerHelp": [
+    {
+      "type": 0,
+      "value": "आपके एजेंट से कनेक्ट किए गए सपोर्ट वर्कर का HTTPS ऑरिजिन।"
+    }
+  ],
+  "web.admin.supportChat.workerKey": [
+    {
+      "type": 0,
+      "value": "Silo-से-वर्कर कुंजी"
+    }
+  ],
   "web.admin.tasks.actions.runNow": [
     {
       "type": 0,
@@ -100252,6 +100468,264 @@
     {
       "type": 0,
       "value": " के लिए साइन-इन लिंक"
+    }
+  ],
+  "web.attmonk.supportChat.browserUnavailable": [
+    {
+      "type": 0,
+      "value": "यह ब्राउज़र एन्क्रिप्ट की गई चैट को सुरक्षित रूप से नहीं खोल सकता। इसके बजाय Element इस्तेमाल करें।"
+    }
+  ],
+  "web.attmonk.supportChat.compare": [
+    {
+      "type": 0,
+      "value": "नंबरों की तुलना करें"
+    }
+  ],
+  "web.attmonk.supportChat.confirmUnlink": [
+    {
+      "type": 0,
+      "value": "यह खाता अनलिंक करें?"
+    }
+  ],
+  "web.attmonk.supportChat.createRoom": [
+    {
+      "type": 0,
+      "value": "बातचीत शुरू करें"
+    }
+  ],
+  "web.attmonk.supportChat.device": [
+    {
+      "type": 0,
+      "value": "यह डिवाइस: "
+    },
+    {
+      "type": 1,
+      "value": "device"
+    }
+  ],
+  "web.attmonk.supportChat.deviceKey": [
+    {
+      "type": 0,
+      "value": "डिवाइस फ़िंगरप्रिंट: "
+    },
+    {
+      "type": 1,
+      "value": "key"
+    }
+  ],
+  "web.attmonk.supportChat.empty": [
+    {
+      "type": 0,
+      "value": "बातचीत शुरू करने के लिए कोई मैसेज भेजें।"
+    }
+  ],
+  "web.attmonk.supportChat.failed": [
+    {
+      "type": 0,
+      "value": "चैट में यह कार्रवाई पूरी नहीं हो सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।"
+    }
+  ],
+  "web.attmonk.supportChat.historyHelp": [
+    {
+      "type": 0,
+      "value": "कुछ पुराने मैसेज के लिए आपकी रिकवरी कुंजी या किसी वेरिफ़ाइड Element डिवाइस की ज़रूरत हो सकती है।"
+    }
+  ],
+  "web.attmonk.supportChat.link": [
+    {
+      "type": 0,
+      "value": "यह Matrix खाता लिंक करें"
+    }
+  ],
+  "web.attmonk.supportChat.linkHelp": [
+    {
+      "type": 0,
+      "value": "सिर्फ़ अपना Matrix खाता लिंक करें। इससे यह खाता आपकी मौजूदा Silo प्रोफ़ाइल से जुड़ जाएगा।"
+    }
+  ],
+  "web.attmonk.supportChat.loadOlder": [
+    {
+      "type": 0,
+      "value": "पुराने मैसेज लोड करें"
+    }
+  ],
+  "web.attmonk.supportChat.message": [
+    {
+      "type": 0,
+      "value": "मैसेज"
+    }
+  ],
+  "web.attmonk.supportChat.mismatch": [
+    {
+      "type": 0,
+      "value": "यह Matrix खाता लिंक किए गए खाते से मेल नहीं खाता। चैट से साइन आउट करें और लिंक किया गया खाता इस्तेमाल करें।"
+    }
+  ],
+  "web.attmonk.supportChat.numbersDiffer": [
+    {
+      "type": 0,
+      "value": "नंबर अलग हैं"
+    }
+  ],
+  "web.attmonk.supportChat.numbersMatch": [
+    {
+      "type": 0,
+      "value": "नंबर मेल खाते हैं"
+    }
+  ],
+  "web.attmonk.supportChat.openElement": [
+    {
+      "type": 0,
+      "value": "Element में खोलें"
+    }
+  ],
+  "web.attmonk.supportChat.otherTab": [
+    {
+      "type": 0,
+      "value": "चैट पहले से किसी दूसरे टैब में खुली है। यहाँ जारी रखने से पहले उसे वहाँ बंद करें।"
+    }
+  ],
+  "web.attmonk.supportChat.recover": [
+    {
+      "type": 0,
+      "value": "एन्क्रिप्ट किया गया इतिहास वापस पाएँ"
+    }
+  ],
+  "web.attmonk.supportChat.recovered": [
+    {
+      "type": 0,
+      "value": "एन्क्रिप्ट किया गया इतिहास वापस मिल गया।"
+    }
+  ],
+  "web.attmonk.supportChat.recoveryHelp": [
+    {
+      "type": 0,
+      "value": "अपने Matrix खाते की रिकवरी कुंजी इस्तेमाल करें। यह इसी टैब में रहती है और Silo को नहीं भेजी जाती।"
+    }
+  ],
+  "web.attmonk.supportChat.recoveryKey": [
+    {
+      "type": 0,
+      "value": "रिकवरी कुंजी"
+    }
+  ],
+  "web.attmonk.supportChat.refresh": [
+    {
+      "type": 0,
+      "value": "कनेक्शन जाँचें"
+    }
+  ],
+  "web.attmonk.supportChat.send": [
+    {
+      "type": 0,
+      "value": "मैसेज भेजें"
+    }
+  ],
+  "web.attmonk.supportChat.sendFailed": [
+    {
+      "type": 0,
+      "value": "मैसेज की पुष्टि नहीं हुई। इसे फिर से भेजने से पहले बातचीत देखें।"
+    }
+  ],
+  "web.attmonk.supportChat.signIn": [
+    {
+      "type": 0,
+      "value": "Matrix में साइन इन करें"
+    }
+  ],
+  "web.attmonk.supportChat.signOut": [
+    {
+      "type": 0,
+      "value": "चैट से साइन आउट करें"
+    }
+  ],
+  "web.attmonk.supportChat.signedIn": [
+    {
+      "type": 1,
+      "value": "user"
+    },
+    {
+      "type": 0,
+      "value": " के रूप में साइन इन किया गया है"
+    }
+  ],
+  "web.attmonk.supportChat.subtitle": [
+    {
+      "type": 0,
+      "value": "अपनी निजी बातचीत यहाँ या Element में जारी रखें।"
+    }
+  ],
+  "web.attmonk.supportChat.title": [
+    {
+      "type": 0,
+      "value": "सहायता"
+    }
+  ],
+  "web.attmonk.supportChat.trustRequired": [
+    {
+      "type": 0,
+      "value": "भेजने से पहले Element में इस डिवाइस और सहायता एजेंट को वेरिफ़ाई करें। सिर्फ़ वेरिफ़ाइड डिवाइसों पर ही मैसेज पहुँचते हैं।"
+    }
+  ],
+  "web.attmonk.supportChat.unavailable": [
+    {
+      "type": 0,
+      "value": "सहायता चैट उपलब्ध नहीं है।"
+    }
+  ],
+  "web.attmonk.supportChat.undecryptable": [
+    {
+      "type": 0,
+      "value": "यह एन्क्रिप्ट किया गया मैसेज इस डिवाइस पर उपलब्ध नहीं है।"
+    }
+  ],
+  "web.attmonk.supportChat.unlink": [
+    {
+      "type": 0,
+      "value": "Matrix खाता अनलिंक करें"
+    }
+  ],
+  "web.attmonk.supportChat.unlinkHelp": [
+    {
+      "type": 0,
+      "value": "अनलिंक करने पर एजेंट का ऐक्सेस बंद हो जाता है। Matrix के मौजूदा मैसेज Element में बने रहते हैं।"
+    }
+  ],
+  "web.attmonk.supportChat.unsafeRoom": [
+    {
+      "type": 0,
+      "value": "रूम की प्राइवेसी या सदस्यता बदल जाने के कारण चैट रोक दी गई है।"
+    }
+  ],
+  "web.attmonk.supportChat.verified": [
+    {
+      "type": 0,
+      "value": "डिवाइस वेरिफ़ाई हो गया"
+    }
+  ],
+  "web.attmonk.supportChat.verify": [
+    {
+      "type": 0,
+      "value": "यह डिवाइस वेरिफ़ाई करें"
+    }
+  ],
+  "web.attmonk.supportChat.verifyHelp": [
+    {
+      "type": 0,
+      "value": "किसी भरोसेमंद डिवाइस पर Element खोलें और वेरिफ़िकेशन अनुरोध स्वीकार करें। दोनों डिवाइसों पर तीनों नंबरों की तुलना करें।"
+    }
+  ],
+  "web.attmonk.supportChat.verifyPending": [
+    {
+      "type": 0,
+      "value": "आपके दूसरे डिवाइस का इंतज़ार किया जा रहा है।"
+    }
+  ],
+  "web.attmonk.supportChat.waitingRoom": [
+    {
+      "type": 0,
+      "value": "आपका निजी रूम तैयार किया जा रहा है।"
     }
   ],
   "web.audiobooks.chapter.fallbackTitle": [

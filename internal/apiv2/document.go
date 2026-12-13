@@ -572,6 +572,7 @@ func registerAll(reg *Registry) {
 	registerEventsCapability(reg)
 	registerNetworkAccess(reg)
 	registerDirectConnections(reg)
+	registerSupportChat(reg)
 	registerEventsSocket(reg)
 	registerAdminLogsSocket(reg)
 	registerPlaybackControlSocket(reg)

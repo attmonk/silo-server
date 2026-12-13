@@ -13,6 +13,7 @@ export const ADMIN_SETTINGS_IMPORTS: Record<string, AdminSettingsPageImport> = {
   downloads: () => import("./DownloadsSettings"),
   requests: () => import("./RequestsSettings"),
   issues: () => import("./IssuesSettings"),
+  "support-chat": () => import("./SupportChatSettings"),
   providers: () => import("./ProvidersSettings"),
   ai: () => import("./AISettings"),
   notifications: () => import("./NotificationsAdminSettings"),
