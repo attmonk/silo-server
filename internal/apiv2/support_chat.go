@@ -75,9 +75,11 @@ func supportChatConnection(config matrixchat.Config, link *matrixchat.Link) Supp
 
 func registerSupportChat(reg *Registry) {
 	op := Operation{Operation: humaOp(http.MethodGet, Prefix+"/support-chat/capabilities", "getSupportChatCapabilities", "support-chat", "Discover whether Matrix support chat is configured. This does not imply worker health or native-client chat support."), Class: ClassPublic, ServiceBacked: true}
+	op.Metadata = map[string]any{metaAttachSession: true}
 	Register(reg, op, func(ctx context.Context, _ *CapabilityInput) (*SupportChatCapabilitiesOutput, error) {
 		enabled := false
-		if svc := reg.deps.MatrixSupport; svc != nil {
+		actor, _ := supportChatActor(ctx)
+		if svc := reg.deps.MatrixSupport; svc != nil && matrixchat.PilotAllows(actor.UserID, "") {
 			var err error
 			enabled, err = svc.Enabled(ctx)
 			if err != nil {
