@@ -26,7 +26,13 @@ type Service struct {
 }
 
 func NewService(pool *pgxpool.Pool, settings Settings, client *http.Client, authorize Authorize) *Service {
-	return &Service{settings: settings, store: &Store{pool: pool}, matrix: NewMatrixClient(client), http: boundedHTTPClient(client), authorize: authorize}
+	guarded := func(ctx context.Context, a Actor) (int64, error) {
+		if !PilotAllows(a.UserID, "") {
+			return 0, ErrDenied
+		}
+		return authorize(ctx, a)
+	}
+	return &Service{settings: settings, store: &Store{pool: pool}, matrix: NewMatrixClient(client), http: boundedHTTPClient(client), authorize: guarded}
 }
 
 func (s *Service) Configuration(ctx context.Context) (Config, error) {
@@ -158,6 +164,9 @@ func (s *Service) CompleteLink(ctx context.Context, a Actor, challenge, server, 
 	if err != nil {
 		return nil, err
 	}
+	if !PilotAllows(a.UserID, mxid) {
+		return nil, ErrDenied
+	}
 	currentPIN, err := s.authorize(ctx, a)
 	if err != nil {
 		return nil, err
@@ -217,7 +226,7 @@ func (s *Service) Connection(ctx context.Context, a Actor) (Config, *Link, error
 	if err != nil {
 		return Config{}, nil, err
 	}
-	if link != nil && (link.ConfigRevision != config.Revision || link.PINRevision != pinRevision) {
+	if link != nil && (!PilotAllows(a.UserID, link.MatrixUserID) || link.ConfigRevision != config.Revision || link.PINRevision != pinRevision) {
 		link = nil
 	}
 	return config, link, nil
@@ -312,7 +321,7 @@ func (s *Service) CheckRoom(ctx context.Context, key, bindingID, challenge strin
 	if err != nil {
 		return RoomAuthorization{}, err
 	}
-	if link == nil {
+	if link == nil || !PilotAllows(link.UserID, link.MatrixUserID) {
 		return RoomAuthorization{}, nil
 	}
 	revision, err := s.authorize(ctx, Actor{UserID: link.UserID, ProfileID: link.ProfileID})
@@ -375,7 +384,7 @@ func (s *Service) Admit(ctx context.Context, key string, request AdmissionReques
 	if err != nil {
 		return Admission{}, err
 	}
-	if link == nil {
+	if link == nil || !PilotAllows(link.UserID, link.MatrixUserID) {
 		return Admission{}, nil
 	}
 	revision, err := s.authorize(ctx, Actor{UserID: link.UserID, ProfileID: link.ProfileID})
