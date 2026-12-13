@@ -31,6 +31,9 @@ var (
 )
 
 type Config struct {
+	AccessMode         string `json:"access_mode,omitempty"`
+	Users              string `json:"user_ids,omitempty"`
+	Groups             string `json:"group_ids,omitempty"`
 	Enabled            bool   `json:"enabled"`
 	HomeserverURL      string `json:"homeserver_url"`
 	ServerName         string `json:"server_name"`
@@ -63,10 +66,14 @@ func decodeConfig(value string) (Config, error) {
 	if value != "" && json.Unmarshal([]byte(value), &config) != nil {
 		return Config{}, ErrUnavailable
 	}
+	config.applyDefaults()
 	return config, nil
 }
 
 func (c Config) validate() error {
+	if err := c.validateAccess(); err != nil {
+		return err
+	}
 	if !c.Enabled && c.HomeserverURL == "" {
 		return nil
 	}

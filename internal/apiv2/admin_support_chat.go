@@ -12,6 +12,9 @@ import (
 )
 
 type AdminSupportChatConfiguration struct {
+	AccessMode      string `json:"access_mode,omitempty" enum:"selected,all"`
+	Users           string `json:"user_ids,omitempty" maxLength:"6000"`
+	Groups          string `json:"group_ids,omitempty" maxLength:"6000"`
 	Enabled         bool   `json:"enabled"`
 	HomeserverURL   string `json:"homeserver_url,omitempty" format:"uri"`
 	ServerName      string `json:"server_name"`
@@ -29,6 +32,9 @@ type AdminSupportChatUpdateInput struct {
 	IfMatch     string `header:"If-Match"`
 	IfNoneMatch string `header:"If-None-Match"`
 	Body        struct {
+		AccessMode    string `json:"access_mode,omitempty" enum:"selected,all"`
+		Users         string `json:"user_ids,omitempty" maxLength:"6000"`
+		Groups        string `json:"group_ids,omitempty" maxLength:"6000"`
 		Enabled       bool   `json:"enabled"`
 		HomeserverURL string `json:"homeserver_url,omitempty" maxLength:"2048" format:"uri"`
 		ServerName    string `json:"server_name" maxLength:"255"`
@@ -56,7 +62,7 @@ func supportChatConfigurationTag(ctx context.Context, config matrixchat.Config) 
 }
 
 func adminSupportChatConfiguration(c matrixchat.Config) AdminSupportChatConfiguration {
-	return AdminSupportChatConfiguration{Enabled: c.Enabled, HomeserverURL: c.HomeserverURL, ServerName: c.ServerName, BotUserID: c.BotUserID, ElementURL: c.ElementURL, WorkerURL: c.WorkerURL, HasWorkerKey: c.WorkerKey != "", HasAdmissionKey: c.AdmissionKey != ""}
+	return AdminSupportChatConfiguration{AccessMode: c.AccessMode, Users: c.Users, Groups: c.Groups, Enabled: c.Enabled, HomeserverURL: c.HomeserverURL, ServerName: c.ServerName, BotUserID: c.BotUserID, ElementURL: c.ElementURL, WorkerURL: c.WorkerURL, HasWorkerKey: c.WorkerKey != "", HasAdmissionKey: c.AdmissionKey != ""}
 }
 
 func registerAdminSupportChat(reg *Registry) {
@@ -79,7 +85,7 @@ func registerAdminSupportChat(reg *Registry) {
 			return nil, unavailable("Matrix support chat")
 		}
 		b := in.Body
-		config, err := reg.deps.MatrixSupport.ConfigureGuarded(ctx, matrixchat.Config{Enabled: b.Enabled, HomeserverURL: b.HomeserverURL, ServerName: b.ServerName, BotUserID: b.BotUserID, ElementURL: b.ElementURL, WorkerURL: b.WorkerURL, WorkerKey: b.WorkerKey, AdmissionKey: b.AdmissionKey}, func(current matrixchat.Config) error {
+		config, err := reg.deps.MatrixSupport.ConfigureGuarded(ctx, matrixchat.Config{AccessMode: b.AccessMode, Users: b.Users, Groups: b.Groups, Enabled: b.Enabled, HomeserverURL: b.HomeserverURL, ServerName: b.ServerName, BotUserID: b.BotUserID, ElementURL: b.ElementURL, WorkerURL: b.WorkerURL, WorkerKey: b.WorkerKey, AdmissionKey: b.AdmissionKey}, func(current matrixchat.Config) error {
 			if problem := EvaluateGuardedPreconditions(in.IfMatch, in.IfNoneMatch, supportChatConfigurationTag(ctx, current)); problem != nil {
 				return problem
 			}

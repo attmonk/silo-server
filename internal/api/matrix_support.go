@@ -14,7 +14,7 @@ func newMatrixSupportService(deps *Dependencies, settings serversettings.Setting
 	if !ok || deps.DB == nil || deps.SecretCipher == nil || deps.UserStoreProvider == nil {
 		return nil
 	}
-	return matrixchat.NewService(deps.DB, atomicSettings, http.DefaultClient, func(ctx context.Context, actor matrixchat.Actor) (int64, error) {
+	svc := matrixchat.NewService(deps.DB, atomicSettings, http.DefaultClient, func(ctx context.Context, actor matrixchat.Actor) (int64, error) {
 		user, err := users.GetByID(ctx, actor.UserID)
 		if err != nil {
 			return 0, err
@@ -35,4 +35,8 @@ func newMatrixSupportService(deps *Dependencies, settings serversettings.Setting
 		}
 		return profile.PINRevision, nil
 	})
+	if svc.PersistPilot(context.Background()) != nil {
+		return nil
+	}
+	return svc
 }

@@ -482,6 +482,38 @@ function PersonalChat() {
                   {t("web.attmonk.supportChat.trustRequired")}
                 </p>
               )}
+              {linked && room && (
+                <Button
+                  className="me-2"
+                  disabled={busy}
+                  onClick={() =>
+                    void action(async (value) => {
+                      const { binding_id, room_id, matrix_user_id } = value.connection;
+                      if (
+                        !binding_id ||
+                        !room_id ||
+                        !value.client ||
+                        !value.session ||
+                        matrix_user_id !== value.session.userId
+                      )
+                        return;
+                      const device = value.session.deviceId;
+                      await value.client.enroll(room_id, async (master, bot_master) => {
+                        if (!active() || current.current?.connection.binding_id !== binding_id)
+                          throw new SupportChatError("mismatch");
+                        await v2("POST /api/v2/support-chat/verify-device", {
+                          profileContext: context!,
+                          body: { binding_id, device, master, bot_master },
+                          retryAuthentication: false,
+                        });
+                      });
+                      changed();
+                    })
+                  }
+                >
+                  {t("web.attmonk.supportChat.enroll")}
+                </Button>
+              )}
               <Button variant="outline" disabled={busy} onClick={() => setVerification(true)}>
                 {t("web.attmonk.supportChat.verify")}
               </Button>
