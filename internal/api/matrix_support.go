@@ -38,5 +38,6 @@ func newMatrixSupportService(deps *Dependencies, settings serversettings.Setting
 	if svc.PersistPilot(context.Background()) != nil {
 		return nil
 	}
+	svc.EnableNative(deps.AppContext, deps.SecretCipher)
 	return svc
 }
