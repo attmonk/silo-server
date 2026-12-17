@@ -1227,6 +1227,9 @@ DELETE /api/v2/support-chat/connection	non-media
 GET /api/v2/support-chat/connection	non-media
 POST /api/v2/support-chat/connection	non-media
 POST /api/v2/support-chat/link-challenges	non-media
+DELETE /api/v2/support-chat/native	non-media
+GET /api/v2/support-chat/native	non-media
+POST /api/v2/support-chat/native	non-media
 POST /api/v2/support-chat/room	non-media
 POST /api/v2/support-chat/room-bindings/check	non-media
 POST /api/v2/support-chat/room-bindings/complete	non-media
@@ -2529,6 +2532,9 @@ DELETE /api/v2/support-chat/connection	non-media
 GET /api/v2/support-chat/connection	non-media
 POST /api/v2/support-chat/connection	non-media
 POST /api/v2/support-chat/link-challenges	non-media
+DELETE /api/v2/support-chat/native	non-media
+GET /api/v2/support-chat/native	non-media
+POST /api/v2/support-chat/native	non-media
 POST /api/v2/support-chat/room	non-media
 POST /api/v2/support-chat/room-bindings/check	non-media
 POST /api/v2/support-chat/room-bindings/complete	non-media

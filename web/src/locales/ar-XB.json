@@ -105932,10 +105932,22 @@
       "value": "\u200F\u202EThis browser cannot safely open encrypted chat. Use Element instead.\u202C"
     }
   ],
+  "web.attmonk.supportChat.clearNative": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EClear conversation\u202C"
+    }
+  ],
   "web.attmonk.supportChat.compare": [
     {
       "type": 0,
       "value": "\u200F\u202ECompare devices\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.confirmClear": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EClear this profile’s Silo conversation and start fresh? Your Matrix chat will stay unchanged.\u202C"
     }
   ],
   "web.attmonk.supportChat.confirmUnlink": [
@@ -106012,6 +106024,12 @@
       "value": "\u200F\u202ELoad earlier messages\u202C"
     }
   ],
+  "web.attmonk.supportChat.matrixTab": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EEncrypted Matrix chat\u202C"
+    }
+  ],
   "web.attmonk.supportChat.message": [
     {
       "type": 0,
@@ -106022,6 +106040,36 @@
     {
       "type": 0,
       "value": "\u200F\u202EThis Matrix account does not match the linked account. Sign out of chat and use the linked account.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.nativeIntro": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EWhat can I help you with?\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.nativeName": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESupportBot\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.nativeNotice": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EYou’re chatting with an AI assistant. Silo and SupportBot process this text outside Matrix encryption. Silo keeps this profile’s chat for 30 days. Don’t share passwords or access codes.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.nativeTab": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EChat with SupportBot\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.nativeYou": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EYou\u202C"
     }
   ],
   "web.attmonk.supportChat.numbersDiffer": [
@@ -106118,6 +106166,12 @@
       "value": "\u200F\u202EContinue your private conversation here or in Element.\u202C"
     }
   ],
+  "web.attmonk.supportChat.thinking": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESupportBot is replying…\u202C"
+    }
+  ],
   "web.attmonk.supportChat.title": [
     {
       "type": 0,
@@ -106182,6 +106236,12 @@
     {
       "type": 0,
       "value": "\u200F\u202EWaiting for your other device.\u202C"
+    }
+  ],
+  "web.attmonk.supportChat.waitingFailed": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ENo reply was confirmed. Refresh to check the conversation.\u202C"
     }
   ],
   "web.attmonk.supportChat.waitingRoom": [

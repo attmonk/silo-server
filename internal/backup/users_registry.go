@@ -70,6 +70,8 @@ const (
 var excludedUserTables = map[string]string{
 	"support_matrix_link_challenges": "Matrix linking challenges must not transfer between accounts",
 	"support_matrix_links":           "Matrix support admission grants require a fresh account link after restore",
+	"support_native_access":          "Silo bot support access an administrator grants per account",
+	"support_native_turns":           "Silo bot support chat, kept 30 days and left out of backups",
 	// Sessions, credentials, devices, and links to outside accounts.
 	"auth_sessions":                    "login sessions",
 	"auth_person_keys":                 "app keys: a full restore carries them; an account restored from a restore set enrolls again",
