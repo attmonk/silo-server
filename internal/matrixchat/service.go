@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/Silo-Server/silo-server/internal/secret"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -18,6 +19,7 @@ import (
 type Authorize func(context.Context, Actor) (pinRevision int64, err error)
 
 type Service struct {
+	cipher    *secret.Cipher
 	settings  Settings
 	store     *Store
 	matrix    *MatrixClient
@@ -249,7 +251,13 @@ func (s *Service) Unlink(ctx context.Context, a Actor) error {
 }
 
 func (s *Service) PurgeProfile(ctx context.Context, userID int, profileID string) error {
-	return s.store.unlink(ctx, Actor{UserID: userID, ProfileID: profileID})
+	a := Actor{UserID: userID, ProfileID: profileID}
+	if s.cipher != nil {
+		if err := s.deleteNative(ctx, a); err != nil {
+			return err
+		}
+	}
+	return s.store.unlink(ctx, a)
 }
 
 type RoomRequest struct {

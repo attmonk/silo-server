@@ -88,6 +88,7 @@ func registerSupportChat(reg *Registry) {
 		}
 		return &SupportChatCapabilitiesOutput{Body: Capability{State: configuredCapabilityState(enabled)}}, nil
 	})
+	registerNativeChat(reg)
 	registerSupportChatConnection(reg)
 	registerSupportDevice(reg)
 	registerSupportChatLinking(reg)

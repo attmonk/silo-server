@@ -99,6 +99,7 @@ export const v2Operations = {
   "DELETE /api/v2/subtitle-prefs/{series_id}": "deleteSubtitlePreference",
   "DELETE /api/v2/subtitles/stored/{id}": "deleteStoredSubtitle",
   "DELETE /api/v2/support-chat/connection": "unlinkSupportChatAccount",
+  "DELETE /api/v2/support-chat/native": "clearNativeSupportChat",
   "DELETE /api/v2/watch-providers/{provider}/connection": "deleteWatchProviderConnection",
   "DELETE /api/v2/watch-together/rooms/{room_id}": "closeWatchTogetherRoom",
   "DELETE /api/v2/watch-together/rooms/{room_id}/suggestions/{suggestion_id}":
@@ -554,6 +555,7 @@ export const v2Operations = {
   "GET /api/v2/subtitles/{media_file_id}/sync/{key}": "getSubtitleSync",
   "GET /api/v2/support-chat/capabilities": "getSupportChatCapabilities",
   "GET /api/v2/support-chat/connection": "getSupportChatConnection",
+  "GET /api/v2/support-chat/native": "getNativeSupportChat",
   "GET /api/v2/support-chat/worker-configuration": "getSupportChatWorkerConfiguration",
   "GET /api/v2/sync/progress/capabilities": "getProgressBootstrapCapabilities",
   "GET /api/v2/sync/progress/snapshots/{snapshot_id}": "getProgressBootstrapSnapshot",
@@ -897,6 +899,7 @@ export const v2Operations = {
   "POST /api/v2/support-chat/admission": "checkSupportChatAdmission",
   "POST /api/v2/support-chat/connection": "linkSupportChatAccount",
   "POST /api/v2/support-chat/link-challenges": "beginSupportChatLink",
+  "POST /api/v2/support-chat/native": "sendNativeSupportMessage",
   "POST /api/v2/support-chat/room": "createSupportChatRoom",
   "POST /api/v2/support-chat/room-bindings/check": "checkSupportChatRoomBinding",
   "POST /api/v2/support-chat/room-bindings/complete": "completeSupportChatRoomBinding",

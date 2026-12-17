@@ -36,6 +36,7 @@ import {
   onSupportChatForgotten,
   supportChatGeneration,
 } from "@/support/storage";
+import { SupportChoice } from "@/support/NativeChat";
 import { DeviceVerification } from "@/support/DeviceVerification";
 
 type Connection = V2Result<"GET /api/v2/support-chat/connection">;
@@ -65,13 +66,17 @@ export default function SupportChat() {
         <MessageCircle className="size-6" aria-hidden="true" />
         <h1 className="text-2xl font-semibold">{t("web.attmonk.supportChat.title")}</h1>
       </div>
-      <p className="text-muted-foreground mb-6 text-sm">{t("web.attmonk.supportChat.subtitle")}</p>
       {capability.isPending ? (
         <Skeleton className="h-40" />
       ) : capability.data?.state !== "available" || isImpersonating ? (
         <p>{t("web.attmonk.supportChat.unavailable")}</p>
       ) : (
-        <PersonalChat key={key} />
+        <SupportChoice key={key}>
+          <p className="text-muted-foreground mb-6 text-sm">
+            {t("web.attmonk.supportChat.subtitle")}
+          </p>
+          <PersonalChat />
+        </SupportChoice>
       )}
     </div>
   );
