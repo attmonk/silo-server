@@ -24,6 +24,7 @@ export function SupportChoice({ children }: { children: ReactNode }) {
   const end = useRef<HTMLDivElement>(null);
   const pending = history?.turns.find((turn) => turn.pending)?.id;
 
+  const latestReply = history?.turns[0]?.reply;
   useEffect(() => {
     if (!context) return;
     const id = ++sequence.current;
@@ -36,7 +37,7 @@ export function SupportChoice({ children }: { children: ReactNode }) {
         if (valid()) setHistory({ available: false, turns: [] });
       });
     return () => {
-      sequence.current++;
+      sequence.current = -id;
     };
   }, [context]);
 
@@ -62,7 +63,7 @@ export function SupportChoice({ children }: { children: ReactNode }) {
   }, [history, pending, context, busy, failed]);
   useEffect(() => {
     end.current?.scrollIntoView?.({ block: "nearest" });
-  }, [history?.turns.length, history?.turns[0]?.reply, matrix]);
+  }, [history?.turns.length, latestReply, matrix]);
 
   async function submit(clear: boolean) {
     if (!context || !isCapturedProfileAuthorityActive(context) || busy) return;
@@ -154,7 +155,7 @@ export function SupportChoice({ children }: { children: ReactNode }) {
             )}
             {[...history.turns].reverse().map((turn) => (
               <div key={turn.id} className="space-y-3">
-                <p className="bg-primary text-primary-foreground ml-auto w-fit max-w-[85%] rounded-xl p-3 wrap-anywhere whitespace-pre-wrap">
+                <p className="bg-primary text-primary-foreground ms-auto w-fit max-w-[85%] rounded-xl p-3 wrap-anywhere whitespace-pre-wrap">
                   <span className="sr-only">{t("web.attmonk.supportChat.nativeYou")} </span>
                   {turn.message}
                 </p>
