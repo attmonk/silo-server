@@ -91,12 +91,15 @@ test("custom Matrix setup sends the read validator and keeps issued keys out of 
   ] as const) {
     await userEvent.type(screen.getByLabelText(label), value);
   }
-  await userEvent.click(screen.getByRole("switch"));
+  await userEvent.selectOptions(screen.getByRole("combobox"), "all");
   await userEvent.click(screen.getByRole("button", { name: "Save" }));
   await screen.findByDisplayValue(workerKey);
   expect(new Headers(saved?.headers).get("If-Match")).toBe('"fixture-1"');
   expect(JSON.parse(String(saved?.body))).toMatchObject({
     enabled: true,
+    access_mode: "all",
+    user_ids: "",
+    group_ids: "",
     homeserver_url: configuration.homeserver_url,
     server_name: configuration.server_name,
     bot_user_id: configuration.bot_user_id,
@@ -128,14 +131,14 @@ test("an uncertain credential save is not retried and requires an explicit reloa
     throw new TypeError("Fixture response lost");
   });
   await screen.findByDisplayValue("https://matrix.other.test");
-  await userEvent.click(screen.getByRole("switch"));
+  await userEvent.selectOptions(screen.getByRole("combobox"), "all");
   await userEvent.click(screen.getByRole("button", { name: "Save" }));
   await screen.findByRole("alert");
   expect(writes).toBe(1);
   expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
   await userEvent.click(screen.getByRole("button", { name: "Reload settings" }));
-  await waitFor(() => expect(screen.getByRole("switch")).toBeEnabled());
-  expect(screen.getByRole("switch")).not.toBeChecked();
+  await waitFor(() => expect(screen.getByRole("combobox")).toBeEnabled());
+  expect(screen.getByRole("combobox")).toHaveValue("off");
   expect(writes).toBe(1);
 });
 
@@ -151,7 +154,7 @@ test("a save completed after leaving the admin profile never reveals its keys", 
     return pending;
   });
   await screen.findByDisplayValue(configuration.homeserver_url);
-  await userEvent.click(screen.getByRole("switch"));
+  await userEvent.selectOptions(screen.getByRole("combobox"), "all");
   await userEvent.click(screen.getByRole("button", { name: "Save" }));
   await waitFor(() => expect(writes).toBe(1));
   auth.profileID = "another-profile";
