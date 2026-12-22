@@ -321,7 +321,7 @@ describe("header", () => {
     expect(screen.queryAllByRole("button", { name: /^Set (a )?password$/ })).toHaveLength(0);
     expect(screen.getByText(/can't act as break-glass/)).toBeInTheDocument();
     expect(
-      screen.getByText("Ask the server owner to set a Silo password for your account."),
+      screen.getByText("Ask the server owner to set a ATTMonk Server password for your account."),
     ).toBeInTheDocument();
   });
 
