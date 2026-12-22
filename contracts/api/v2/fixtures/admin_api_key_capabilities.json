@@ -1,5 +1,5 @@
 {
-  "revision": "13effb742227fd004849e17c36c321de0e09b85e92b29e7bd4dd705c872c6964",
+  "revision": "bb3dafb928f06fa9ce7a12204c80659ab449d82b8c8ee4573a8bea12ba701f4a",
   "state": "available",
   "allowed": true,
   "available": true,
@@ -38,6 +38,11 @@
     {
       "name": "notifications",
       "description": "Read the profile's notifications as they arrive and mark them read. No delivery settings.",
+      "audience": "user"
+    },
+    {
+      "name": "notifications:send",
+      "description": "Create incoming notifications for the acting profile. No inbox reads or delivery settings.",
       "audience": "user"
     },
     {

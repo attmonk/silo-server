@@ -239,7 +239,7 @@ it("selects a delivery option when its card text is clicked", () => {
   fireEvent.click(screen.getByText("You share the link yourself, for example in a chat."));
   expect(screen.getByLabelText("Create link")).toBeChecked();
   expect(screen.getByLabelText("Create link")).toHaveFocus();
-  fireEvent.click(screen.getByText("Silo emails the link. You can copy it too."));
+  fireEvent.click(screen.getByText("ATTMonk Server emails the link. You can copy it too."));
   expect(screen.getByLabelText("Send email")).toBeChecked();
 });
 it("offers only link creation when email is not configured", () => {

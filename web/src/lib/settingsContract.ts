@@ -630,7 +630,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     defaultValue: null,
     label: "Preferred audio language",
     description:
-      "Choose which spoken language Silo plays first. Original language picks the language each title was made in.",
+      "Choose which spoken language ATTMonk Server plays first. Original language picks the language each title was made in.",
     category: "playback",
     control: "select",
     suggestedOptions: "playback_audio_languages",
@@ -693,7 +693,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     resolutionOrder: ["profile_device", "profile", "default"],
     defaultValue: false,
     label: "Auto-skip intros",
-    description: "Jump past intros automatically when Silo can detect them.",
+    description: "Jump past intros automatically when ATTMonk Server can detect them.",
     category: "playback",
     control: "switch",
   },
@@ -708,7 +708,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     resolutionOrder: ["profile_device", "profile", "default"],
     defaultValue: false,
     label: "Auto-skip recaps",
-    description: 'Skip "previously on" recaps automatically when Silo can detect them.',
+    description: 'Skip "previously on" recaps automatically when ATTMonk Server can detect them.',
     category: "playback",
     control: "switch",
   },
@@ -724,7 +724,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     defaultValue: "always",
     label: "Lower quality when buffering",
     description:
-      "What Silo does on Auto when playback keeps buffering. Silo always asks before lowering a quality you picked.",
+      "What ATTMonk Server does on Auto when playback keeps buffering. ATTMonk Server always asks before lowering a quality you picked.",
     category: "playback",
     control: "select",
     values: [
@@ -809,7 +809,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     defaultValue: "ask",
     label: "Skip intros",
     description:
-      "What Silo does when an intro starts: leave it alone, offer a Skip Intro button, or skip it and offer an undo.",
+      "What ATTMonk Server does when an intro starts: leave it alone, offer a Skip Intro button, or skip it and offer an undo.",
     category: "playback",
     control: "select",
     values: [
@@ -830,7 +830,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     defaultValue: null,
     label: "Maximum bitrate",
     description:
-      "Cap how much bandwidth playback may use. No cap means Silo picks for the chosen resolution.",
+      "Cap how much bandwidth playback may use. No cap means ATTMonk Server picks for the chosen resolution.",
     category: "playback",
     control: "select",
     unit: "kbps",
@@ -881,7 +881,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     resolutionOrder: ["profile_device", "profile", "default"],
     defaultValue: "auto",
     label: "Preferred quality",
-    description: "Pick the quality Silo should prefer.",
+    description: "Pick the quality ATTMonk Server should prefer.",
     category: "playback",
     control: "select",
     values: [
@@ -938,7 +938,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     defaultValue: false,
     label: "Show marker source",
     description:
-      "Show where the skip came from above the Skip Intro button: Silo's own detection, a person, or the provider that supplied the marker.",
+      "Show where the skip came from above the Skip Intro button: ATTMonk Server's own detection, a person, or the provider that supplied the marker.",
     category: "playback",
     control: "switch",
   },
@@ -995,7 +995,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     resolutionOrder: ["profile_series", "profile_library", "profile_device", "profile", "default"],
     defaultValue: null,
     label: "Preferred subtitle language",
-    description: "Choose which subtitle language Silo should prefer first.",
+    description: "Choose which subtitle language ATTMonk Server should prefer first.",
     category: "playback",
     control: "select",
     suggestedOptions: "playback_subtitle_languages",
@@ -1012,7 +1012,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     resolutionOrder: ["profile_series", "profile_library", "profile_device", "profile", "default"],
     defaultValue: "auto",
     label: "Subtitles",
-    description: "When Silo should turn subtitles on.",
+    description: "When ATTMonk Server should turn subtitles on.",
     category: "playback",
     control: "select",
     values: [
@@ -1190,7 +1190,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     defaultValue: 3,
     label: "Still watching prompt",
     description:
-      "How many episodes auto-play before Silo asks whether you are still watching. 0 never asks.",
+      "How many episodes auto-play before ATTMonk Server asks whether you are still watching. 0 never asks.",
     category: "player",
     control: "stepper",
     unit: "episodes",
@@ -1428,7 +1428,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     resolutionOrder: ["client_local", "default"],
     defaultValue: false,
     label: "Match device caption settings",
-    description: "Use the operating system's caption style instead of Silo's.",
+    description: "Use the operating system's caption style instead of ATTMonk Server's.",
     category: "playback",
     control: "switch",
     platforms: ["ios", "tvos", "macos", "android", "android_tv"],
@@ -1808,7 +1808,7 @@ export const SETTING_DEFINITIONS: Record<SettingKey, SettingDefinition> = {
     resolutionOrder: ["profile_device", "profile", "default"],
     defaultValue: "midnight-cinema",
     label: "Theme",
-    description: "Colour theme for the Silo interface.",
+    description: "Colour theme for the ATTMonk Server interface.",
     category: "appearance",
     control: "select",
     platforms: ["web"],

@@ -1828,6 +1828,8 @@ func fixtureCases() []fixtureCase {
 		headers: with(bearer(householdToken), "X-Profile-Id", "p-kid"),
 		status:  http.StatusForbidden, assertHeaders: []string{"Content-Type"}, schema: "#/components/schemas/Problem"})
 	cases = append(cases, adminDeviceAccountFixtureCases()...)
+	cases = append(cases, premiereFixtureCases()...)
+	cases = append(cases, notificationIncomingFixtureCases()...)
 	return cases
 }
 
@@ -2370,6 +2372,7 @@ func fixtureDeps() Dependencies {
 	deps.Invitations = fixtureInvitations()
 	deps.PasswordResets = fixturePasswordResets()
 	deps.NotificationInbox = fixtureNotificationInbox()
+	deps.NotificationIncoming = new(fixtureIncomingNotifications)
 	deps.AdminNotificationPush = new(fakeAdminNotificationPush)
 	deps.AdminNotificationDiscord = new(fakeAdminNotificationDiscord)
 	deps.NotificationDestinationTests = new(fakeNotificationDestinationTests)

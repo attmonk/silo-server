@@ -2383,6 +2383,7 @@
 # keeps every cataloged file.
 ./internal/scanner TestFullScanWithNoUsableRootKeepsCatalogDB
 
+./internal/notifications TestPremiereSchedulePersistenceAndIsolation
 # Frame posters list only movies whose poster slot is empty with nothing on its
 # way, and a frame is saved only while the slot is still empty with the source read.
 ./internal/catalog TestFramePostersListOnlyEmptySlotsAndSaveOnlyOverThemDB
@@ -2830,3 +2831,7 @@
 
 # Replacing the activity log indexes keeps every lookup they served indexed.
 ./internal/activitylog TestReplaceIndexesKeepsLookupsIndexedDB
+
+# Incoming notifications deduplicate within an account/profile, preserve read state,
+# and commit inbox and channel enqueue together.
+./internal/notifications TestIncomingNotificationPersistenceAndIsolation

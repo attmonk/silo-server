@@ -340,7 +340,7 @@ describe("AdminUserSignIn linking by subject", () => {
   });
 
   it.each([
-    ["identity_linked_elsewhere", 409, "already connected to another Silo account"],
+    ["identity_linked_elsewhere", 409, "already connected to another ATTMonk Server account"],
     [
       "permission_denied",
       403,

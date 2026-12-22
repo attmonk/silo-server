@@ -285,6 +285,9 @@ func (s *pushSender) processAttempt(ctx context.Context, attempt PushDeliveryAtt
 		if row == nil {
 			return s.failLocally(ctx, attempt, "delivery_missing", "delivery row missing")
 		}
+		if deliveryExpired(*row, time.Now()) {
+			return s.failLocally(ctx, attempt, "delivery_expired", "notification expired")
+		}
 		// A device re-registered under another profile, or under one with the
 		// same ID on another account, no longer gets the old owner's delivery.
 		if row.UserID != device.UserID || row.ProfileID != device.ProfileID {
