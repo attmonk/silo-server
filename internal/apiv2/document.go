@@ -625,6 +625,7 @@ func registerAll(reg *Registry) {
 	registerPreferences(reg)
 	registerHome(reg)
 	registerAdminHomeDismissals(reg)
+	registerPremieres(reg)
 	registerFavorites(reg)
 	registerNotInterested(reg)
 	registerTitleAllowances(reg)

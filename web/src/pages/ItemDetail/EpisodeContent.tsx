@@ -1,3 +1,4 @@
+import PremiereShortcut from "@/components/calendar/PremiereShortcut";
 import { lazy, Suspense, useCallback, useMemo, useState } from "react";
 import { episodeAirDateLabel, episodeSubtitle, formatEpisodeCode } from "@/lib/episodeCardLabels";
 import { useNavigate } from "react-router";
@@ -444,6 +445,13 @@ export default function EpisodeContent({
           />
         }
       />
+
+      <div className="page-shell py-3">
+        <PremiereShortcut
+          itemId={item.content_id}
+          explainExpired={new URLSearchParams(window.location.search).get("premiere") === "1"}
+        />
+      </div>
 
       {canCurateMetadata && editOpen && (
         <ItemMetadataDialogLoader

@@ -43,6 +43,10 @@ function notification(
       "target_kind",
       "episode_title",
       "note",
+      "source",
+      "event_id",
+      "message",
+      "url",
     ] as const)
       if (key in raw && typeof raw[key] === "string") reasonFlags[key] = raw[key];
     for (const key of ["tmdb_id", "year", "season_number", "episode_number"] as const)

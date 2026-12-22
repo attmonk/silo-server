@@ -175,6 +175,8 @@ func buildDiscordDigestEntry(row DeliveryRow, test bool) discordDigestEntry {
 
 	overview := row.SeriesOverview
 	switch {
+	case row.Type == DeliveryTypePremiere || row.Type == DeliveryTypeIncoming:
+		overview = noticeFlags(row).Message
 	case row.Type == DeliveryTypeEpisodeAvailable && row.EpisodeOverview != "":
 		overview = row.EpisodeOverview
 	case isIssueDeliveryType(row.Type):
@@ -250,6 +252,8 @@ func buildDiscordDigestEntry(row DeliveryRow, test bool) discordDigestEntry {
 
 func discordEmbedTitle(row DeliveryRow) string {
 	switch row.Type {
+	case DeliveryTypePremiere, DeliveryTypeIncoming:
+		return noticeFlags(row).Title
 	case DeliveryTypeRequestFulfilled:
 		if row.SeriesTitle != "" {
 			return titleWithYear(row.SeriesTitle, row.Year)

@@ -1,3 +1,5 @@
+import PremiereShortcut from "@/components/calendar/PremiereShortcut";
+import PremiereSettings from "@/components/calendar/PremiereSettings";
 import { lazy, Suspense, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import type { EpisodesResponse, ItemDetail } from "@/api/types";
@@ -331,44 +333,55 @@ export default function SeriesContent({
                         />
                       }
                       actions={
-                        <MediaUserActionBar
-                          compactMobile
-                          item={item}
-                          contentId={item.content_id}
-                          reportKind="series"
-                          watchTogether={watchTogether.menu}
-                          playHref={primaryAction.href}
-                          playLabel={primaryAction.label}
-                          playProgress={
-                            playTarget ? resolveLeafPrimaryAction(playTarget).progress : undefined
-                          }
-                          onRefresh={
-                            canCurateMetadata
-                              ? (mode) =>
-                                  refreshMetadataMutation.mutate({
-                                    item: scopedItem,
-                                    mode,
-                                    onReplaced: followReplacedItem,
-                                  })
-                              : undefined
-                          }
-                          isRefreshing={refreshMetadataMutation.isPending}
-                          isAdmin={isAdmin}
-                          canManageTrickplay={canManageTrickplay}
-                          canCurateMetadata={canCurateMetadata}
-                          onEditMetadata={canCurateMetadata ? () => setEditOpen(true) : undefined}
-                          onMatchItem={canCurateMetadata ? () => setMatchOpen(true) : undefined}
-                          onSplitItem={canCurateMetadata ? () => setSplitOpen(true) : undefined}
-                          onArrangeSeries={canCurateMetadata ? () => setOrderOpen(true) : undefined}
-                          onRequestSeasons={
-                            canRequestSeasons ? () => setRequestSeasonsOpen(true) : undefined
-                          }
-                          onShuffle={
-                            episodeCount > 1
-                              ? () => startShuffle({ kind: "series", id: item.content_id })
-                              : undefined
-                          }
-                        />
+                        <>
+                          <MediaUserActionBar
+                            compactMobile
+                            item={item}
+                            contentId={item.content_id}
+                            reportKind="series"
+                            watchTogether={watchTogether.menu}
+                            playHref={primaryAction.href}
+                            playLabel={primaryAction.label}
+                            playProgress={
+                              playTarget ? resolveLeafPrimaryAction(playTarget).progress : undefined
+                            }
+                            onRefresh={
+                              canCurateMetadata
+                                ? (mode) =>
+                                    refreshMetadataMutation.mutate({
+                                      item: scopedItem,
+                                      mode,
+                                      onReplaced: followReplacedItem,
+                                    })
+                                : undefined
+                            }
+                            isRefreshing={refreshMetadataMutation.isPending}
+                            isAdmin={isAdmin}
+                            canManageTrickplay={canManageTrickplay}
+                            canCurateMetadata={canCurateMetadata}
+                            onEditMetadata={canCurateMetadata ? () => setEditOpen(true) : undefined}
+                            onMatchItem={canCurateMetadata ? () => setMatchOpen(true) : undefined}
+                            onSplitItem={canCurateMetadata ? () => setSplitOpen(true) : undefined}
+                            onArrangeSeries={
+                              canCurateMetadata ? () => setOrderOpen(true) : undefined
+                            }
+                            onRequestSeasons={
+                              canRequestSeasons ? () => setRequestSeasonsOpen(true) : undefined
+                            }
+                            onShuffle={
+                              episodeCount > 1
+                                ? () => startShuffle({ kind: "series", id: item.content_id })
+                                : undefined
+                            }
+                          />
+                          <div className="flex flex-wrap items-center gap-2 pt-2">
+                            <PremiereShortcut itemId={item.content_id} series />
+                            <PremiereSettings
+                              seriesId={item.content_id}
+                              broadcaster={item.networks?.[0]}
+                            />
+                          </div>
+                        </>
                       }
                     />
                     {canRequestSeasons && requestSeasonsMounted ? (

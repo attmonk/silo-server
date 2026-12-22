@@ -462,7 +462,7 @@ describe("ProvidersSettings", () => {
     const panel = screen.getByRole("group", { name: "SubSource" });
     await user.click(within(panel).getByRole("button", { name: "Disconnect" }));
     expect(
-      screen.getByText(/Silo shows whether this server applied the change/),
+      screen.getByText(/ATTMonk Server shows whether this server applied the change/),
     ).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Clear and turn off" }));
     expect(mocks.updateProvider).toHaveBeenCalledWith(
