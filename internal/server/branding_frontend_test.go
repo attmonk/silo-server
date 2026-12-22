@@ -46,8 +46,8 @@ func withBranding(t *testing.T, settings fakeSettings) {
 	prevFS, prevBranding := WebDistFS, Branding
 	WebDistFS = fstest.MapFS{
 		"index.html": &fstest.MapFile{Data: []byte(
-			`<!doctype html><html lang="en" data-theme="midnight-cinema"><head><title>Silo</title>` +
-				`<link rel="icon" href="/favicon.ico" sizes="any" /></head><body></body></html>`)},
+			`<!doctype html><html lang="en" data-theme="midnight-cinema"><head><title>ATTMonk Server</title>` +
+				`<link rel="icon" href="/favicon.ico?v=attmonk" sizes="any" /></head><body></body></html>`)},
 		"favicon.ico": &fstest.MapFile{Data: []byte("STATIC_ICO")},
 	}
 	Branding = branding.NewService(settings, nil) // no S3: text branding only
