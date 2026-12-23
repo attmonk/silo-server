@@ -1070,3 +1070,57 @@ func TestSetGlobalConfigClearsUseAdminFormSecrets(t *testing.T) {
 		t.Fatalf("saved = %#v, want %#v", store.puts, want)
 	}
 }
+
+// A plugin-defined check gets the merged draft through TestConfiguration only.
+// The temporary process shares the running plugin's data directory, so a draft
+// that reached Configure could replace the live plugin's saved state.
+func TestPluginConfigurationCheckDraftIsolation(t *testing.T) {
+	for _, tc := range []struct {
+		name, replacement, wantSecret, message string
+		clear                                  []string
+		response                               *pluginv1.TestConfigurationResponse
+		rpcError                               error
+	}{
+		{name: "blank preserves secret", wantSecret: "saved-secret", response: &pluginv1.TestConfigurationResponse{Ok: true}},
+		{name: "replacement", replacement: "draft-secret", wantSecret: "draft-secret", response: &pluginv1.TestConfigurationResponse{Ok: true}},
+		{name: "clear", clear: []string{"api_key"}, response: &pluginv1.TestConfigurationResponse{Message: "Enter an API key"}, message: "Enter an API key"},
+		{name: "missing service", wantSecret: "saved-secret", rpcError: status.Error(codes.Unimplemented, "missing"), message: "not supported"},
+		{name: "transport error", wantSecret: "saved-secret", rpcError: status.Error(codes.Internal, "saved-secret"), message: "could not complete"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			manifest := connectionTestManifest(t, "silo.checks", "0.1.0")
+			manifest.Metadata = &structpb.Struct{Fields: map[string]*structpb.Value{"configuration_check": structpb.NewBoolValue(true)}}
+			manifest.GlobalConfigSchema[0].JsonSchema = `{"type":"object","properties":{"api_key":{"type":"string","format":"password"}},"additionalProperties":false}`
+			store := &fakeServiceConfigStore{configsByInstallation: map[int][]*RuntimeConfig{
+				7: {{InstallationID: 7, Key: "connection", Value: map[string]any{"api_key": "saved-secret"}}, {InstallationID: 7, Key: "other", Value: map[string]any{"enabled": true}}},
+			}}
+			rpc := &fakeConfigurationChecksClient{resp: tc.response, err: tc.rpcError}
+			client := &fakePluginClient{manifest: manifest, configurationChecks: pluginhost.NewConfigurationChecksClient(rpc)}
+			host := &fakeServiceHost{startResult: client}
+			service := &Service{installations: installedPluginStore(t, 7, manifest), configs: store, host: host}
+			err := service.TestGlobalConfigWithClears(t.Context(), 7, "connection", map[string]any{"api_key": tc.replacement}, tc.clear)
+			if tc.message == "" && err != nil || tc.message != "" && (err == nil || !strings.Contains(err.Error(), tc.message)) {
+				t.Fatalf("connection check result = %v, want %q", err, tc.message)
+			}
+			if err != nil && strings.Contains(err.Error(), "saved-secret") {
+				t.Fatal("transport error exposed a secret")
+			}
+			if len(host.started) != 1 || len(host.stopped) != 1 || host.stopped[0] != host.started[0].InstallationID {
+				t.Fatal("check did not clean up its temporary process")
+			}
+			if len(host.started[0].Config) != 0 {
+				t.Fatal("draft reached Configure instead of only the plugin check")
+			}
+			values := map[string]map[string]any{}
+			for _, entry := range rpc.lastReq.GetConfig() {
+				values[entry.GetKey()] = entry.GetValue().AsMap()
+			}
+			if secret, _ := values["connection"]["api_key"].(string); secret != tc.wantSecret || values["other"]["enabled"] != true {
+				t.Fatal("check did not receive the merged draft and other saved entries")
+			}
+			if len(store.puts) != 0 || store.configsByInstallation[7][0].Value["api_key"] != "saved-secret" {
+				t.Fatal("connection check changed the saved configuration")
+			}
+		})
+	}
+}
