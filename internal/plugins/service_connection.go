@@ -149,6 +149,15 @@ func (s *Service) TestGlobalConfigWithClears(
 		return err
 	}
 
+	// attmonk fork: a plugin-defined check receives drafts only through
+	// TestConfiguration. Configure must never persist a staged endpoint or
+	// start background work against it while this temporary process starts: it
+	// shares the running plugin's data directory.
+	startupConfig := configEntries
+	if sdkmanifest.SupportsConfigurationCheck(manifest) {
+		startupConfig = nil
+	}
+
 	binaryPath, err := s.localInstallPath(installation)
 	if err != nil {
 		return err
@@ -158,7 +167,7 @@ func (s *Service) TestGlobalConfigWithClears(
 		InstallationID: testInstallationID,
 		BinaryPath:     binaryPath,
 		Manifest:       manifest,
-		Config:         configEntries,
+		Config:         startupConfig,
 	})
 	if err != nil {
 		return &ConnectionTestError{
@@ -550,8 +559,9 @@ func runConfigurationCheck(
 		if status.Code(err) == codes.Unimplemented {
 			return &ConnectionTestError{Message: connectionCheckUnsupportedMessage, Cause: ErrConnectionTestUnsupported}
 		}
+		// Transport messages can contain credentials or upstream response bodies.
 		return &ConnectionTestError{
-			Message: "Connection check failed: " + status.Convert(err).Message(),
+			Message: "The plugin could not complete the connection check. Check its settings and try again.",
 			Cause:   err,
 		}
 	}
