@@ -34,7 +34,7 @@ jobs:
       image_version: ${{ steps.identity.outputs.image_version }}
     if: >-
       (github.repository != 'attmonk/silo-server' ||
-       (github.event.workflow_run.head_branch || github.ref_name) == 'feat/web-premiere-deploy') &&
+       contains(fromJSON('["main","feat/web-premiere-deploy"]'), github.event.workflow_run.head_branch || github.ref_name)) &&
       ((github.event_name == 'workflow_dispatch' &&
        contains(fromJSON('["refs/heads/main","refs/heads/apiv2","refs/heads/feat/web-premiere-deploy"]'), github.ref)) ||
       (github.event_name == 'workflow_run' &&
