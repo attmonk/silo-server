@@ -6,28 +6,35 @@ import (
 	"strings"
 )
 
+// Access modes of the support configuration.
+const (
+	accessModeAll      = "all"
+	accessModeSelected = "selected"
+)
+
 // Access is part of the encrypted, ETag-guarded support configuration.
 // Keep the pre-roster pilot as the default for existing installations.
-func (c *Config) applyDefaults() {
+func (c Config) withDefaults() Config {
 	if c.AccessMode != "" {
-		return
+		return c
 	}
 	if pilotPair == "" {
-		c.AccessMode = "all"
-		return
+		c.AccessMode = accessModeAll
+		return c
 	}
-	c.AccessMode = "selected"
+	c.AccessMode = accessModeSelected
 	var ids []string
 	for _, entry := range strings.Split(pilotPair, ";") {
 		id, _, _ := strings.Cut(entry, ",")
 		uid, _ := strconv.Atoi(id)
 		if !allowsPair(pilotPair, uid, "") {
 			c.Users = ""
-			return
+			return c
 		}
 		ids = append(ids, id)
 	}
 	c.Users = strings.Join(ids, ",")
+	return c
 }
 
 func parseIDs(value string) (map[int64]bool, error) {
@@ -46,7 +53,7 @@ func parseIDs(value string) (map[int64]bool, error) {
 }
 
 func (c Config) validateAccess() error {
-	c.applyDefaults()
+	c = c.withDefaults()
 	u, e := parseIDs(c.Users)
 	if e != nil {
 		return e
@@ -55,14 +62,14 @@ func (c Config) validateAccess() error {
 	if e != nil {
 		return e
 	}
-	if c.AccessMode != "selected" && c.AccessMode != "all" || c.Enabled && c.AccessMode == "selected" && len(u)+len(g) == 0 {
+	if c.AccessMode != accessModeSelected && c.AccessMode != accessModeAll || c.Enabled && c.AccessMode == accessModeSelected && len(u)+len(g) == 0 {
 		return ErrInvalidConfig
 	}
 	return nil
 }
 
 func (s *Service) allowed(ctx context.Context, c Config, id int, mxid string) bool {
-	c.applyDefaults()
+	c = c.withDefaults()
 	if !c.Enabled || c.validateAccess() != nil {
 		return false
 	}
@@ -70,7 +77,7 @@ func (s *Service) allowed(ctx context.Context, c Config, id int, mxid string) bo
 	if mxid != "" && pilotPair != "" && allowsPair(pilotPair, id, "") && !allowsPair(pilotPair, id, mxid) {
 		return false
 	}
-	if c.AccessMode == "all" {
+	if c.AccessMode == accessModeAll {
 		return true
 	}
 	users, _ := parseIDs(c.Users)

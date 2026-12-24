@@ -66,7 +66,7 @@ func decodeConfig(value string) (Config, error) {
 	if value != "" && json.Unmarshal([]byte(value), &config) != nil {
 		return Config{}, ErrUnavailable
 	}
-	config.applyDefaults()
+	config = config.withDefaults()
 	return config, nil
 }
 

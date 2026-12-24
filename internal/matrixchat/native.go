@@ -213,10 +213,7 @@ func (s *Service) NativeMessage(ctx context.Context, a Actor, id, text string, p
 	if err != nil {
 		return empty, ErrUnavailable
 	}
-	data, err := json.Marshal(job)
-	if err != nil {
-		return empty, ErrUnavailable
-	}
+	data, _ := json.Marshal(job) // a struct of strings always encodes
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, n.config.WorkerURL+"/native-chat", bytes.NewReader(data))
 	if err != nil {
 		return empty, ErrUnavailable

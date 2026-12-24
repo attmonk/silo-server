@@ -10,10 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Silo-Server/silo-server/internal/secret"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"github.com/Silo-Server/silo-server/internal/secret"
 )
 
 type Authorize func(context.Context, Actor) (pinRevision int64, err error)
@@ -435,10 +436,7 @@ func (s *Service) EnrollDevice(ctx context.Context, a Actor, binding, device, ma
 		return ErrDenied
 	}
 	proof := Enrollment{"verify-device", binding, link.RoomID, link.MatrixUserID, device, master, botMaster}
-	data, err := json.Marshal(proof)
-	if err != nil {
-		return ErrUnavailable
-	}
+	data, _ := json.Marshal(proof) // a struct of strings always encodes
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, config.WorkerURL+"/room-bindings", bytes.NewReader(data))
 	if err != nil {
 		return ErrUnavailable
@@ -449,7 +447,7 @@ func (s *Service) EnrollDevice(ctx context.Context, a Actor, binding, device, ma
 	if err != nil {
 		return ErrUnavailable
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode == http.StatusForbidden {
 		return ErrDenied
 	}
@@ -481,7 +479,7 @@ func (s *Service) PersistPilot(ctx context.Context) error {
 		if c.AccessMode != "" {
 			return nil, nil
 		}
-		c.applyDefaults()
+		c = c.withDefaults()
 		if c.validateAccess() != nil {
 			return nil, ErrInvalidConfig
 		}

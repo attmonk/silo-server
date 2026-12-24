@@ -9,13 +9,14 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/google/uuid"
+
 	"github.com/Silo-Server/silo-server/internal/matrixchat"
 	"github.com/Silo-Server/silo-server/internal/secret"
 	"github.com/Silo-Server/silo-server/internal/serversettings"
-	"github.com/google/uuid"
 )
 
-func TestNativeSupportDB(t *testing.T) {
+func TestNativeSupportDB(t *testing.T) { //nolint:gocyclo // one ordered scenario against a shared database
 	ctx := t.Context()
 	pool := supportTestPool(t)
 	migration, err := os.ReadFile("../../migrations/sql/20261217071108_add_native_support.sql")

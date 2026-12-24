@@ -66,12 +66,12 @@ INSERT INTO users VALUES (1),(2);`)
 	return pool
 }
 
-func TestVerifiedRoomAdmissionAndRevocationDB(t *testing.T) {
+func TestVerifiedRoomAdmissionAndRevocationDB(t *testing.T) { //nolint:funlen,gocyclo // one ordered scenario with a fake worker
 	pool := supportTestPool(t)
 	var request matrixchat.RoomRequest
 	var workerKey string
 	hs := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/room-bindings" {
+		if r.URL.Path == "/room-bindings" { //nolint:nestif // the fake worker checks each enrollment field in turn
 			workerKey = r.Header.Get("X-Silo-Support-Worker-Key")
 			var raw json.RawMessage
 			if err := json.NewDecoder(r.Body).Decode(&raw); err != nil {
