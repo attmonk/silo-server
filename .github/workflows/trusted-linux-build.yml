@@ -61,6 +61,8 @@ jobs:
             !/web/assets-source/
             ${{ github.event_name == 'workflow_run' && '!/web/' || '' }}
             /web/embed.go
+            # attmonk fork: the Dockerfile's node_darwin stage builds the unsigned darwin node.
+            /web/embed_node.go
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
