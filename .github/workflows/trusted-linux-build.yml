@@ -22,7 +22,8 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository == 'attmonk/silo-server' && 'attmonk/attmonk-server' || github.repository }}
+  # attmonk fork: publishes to the public ghcr.io/attmonk/silo-server package.
+  IMAGE_NAME: ${{ github.repository }}
   GOPROXY: https://proxy.golang.org,direct
   GOPRIVATE: github.com/Silo-Server/*
   GONOSUMDB: github.com/Silo-Server/*
