@@ -24,7 +24,7 @@ env:
   # Published build numbers belong to this workflow. Keep it as the sole owner
   # of the sequence; raise the offset if the workflow counter ever loses
   # continuity so a new build remains greater than every existing build tag.
-  BUILD_NUMBER_OFFSET: 0
+  BUILD_NUMBER_OFFSET: ${{ github.repository == 'attmonk/silo-server' && '37' || '0' }}
   GOPROXY: https://proxy.golang.org,direct
   GOPRIVATE: github.com/Silo-Server/*
   GONOSUMDB: github.com/Silo-Server/*
@@ -691,6 +691,11 @@ jobs:
   publish:
     name: Publish image
     needs: [ci, identity, image]
+    if: >-
+      ${{ !cancelled() &&
+      needs.ci.result == 'success' &&
+      needs.identity.result == 'success' &&
+      needs.image.result == 'success' }}
     # A re-run can overlap the current run; only one at a time may move latest.
     concurrency:
       group: docker-publish
