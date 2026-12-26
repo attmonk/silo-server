@@ -735,8 +735,10 @@ type ScrobbleSession struct {
 	StopSentAt          *time.Time
 	HistoryReconciledAt *time.Time
 	LastError           string
-	// HistoryWatchedAt is the original watch time saved before provider I/O.
-	HistoryWatchedAt *time.Time
+	// EndedAt is when the play ended, and ListedAt when listEndedScrobbles read
+	// it. Only that sets them.
+	EndedAt  time.Time
+	ListedAt time.Time
 }
 
 type ExportResult struct {

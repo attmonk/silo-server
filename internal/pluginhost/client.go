@@ -33,8 +33,6 @@ type Client struct {
 	unhealthy bool
 }
 
-func (c *Client) StartSeq() uint64 { return c.startSeq }
-
 type MetadataProviderClient struct {
 	client pluginv1.MetadataProviderClient
 	// orders serves ListEpisodeOrders; nil when the capability does not
@@ -194,12 +192,6 @@ func (c *Client) ImageResolver(capabilityID string) (*ImageResolverClient, error
 		client:  c.rpc.ImageResolver(),
 		timeout: DefaultMetadataTimeout,
 	}, nil
-}
-
-// NewMarkerProviderClient wraps a marker provider connection with the default
-// call timeout, for callers that hold the gRPC client directly.
-func NewMarkerProviderClient(client pluginv1.MarkerProviderClient) *MarkerProviderClient {
-	return &MarkerProviderClient{client: client, timeout: DefaultMarkerProviderTimeout}
 }
 
 func (c *Client) MarkerProvider(capabilityID string) (*MarkerProviderClient, error) {
