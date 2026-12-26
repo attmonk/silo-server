@@ -39,6 +39,7 @@ const (
 // liveProgramDTO is a Jellyfin BaseItemDto for a guide Program.
 type liveProgramDTO struct {
 	Name                    string            `json:"Name"`
+	EpisodeTitle            string            `json:"EpisodeTitle,omitempty"`
 	ServerID                string            `json:"ServerId,omitempty"`
 	ID                      string            `json:"Id"`
 	Type                    string            `json:"Type"`
@@ -85,6 +86,7 @@ var liveProgramImageAspect = 16.0 / 9.0
 func mapLiveProgram(p liveGuideProgram, serverID string) liveProgramDTO {
 	dto := liveProgramDTO{
 		Name:              p.Title,
+		EpisodeTitle:      p.SubTitle,
 		ServerID:          serverID,
 		ID:                p.EncodedID,
 		Type:              liveProgramItemType,
@@ -106,6 +108,8 @@ func mapLiveProgram(p liveGuideProgram, serverID string) liveProgramDTO {
 		IsNews:            p.IsNews,
 		IsKids:            p.IsKids,
 		IsLive:            p.IsLive,
+		IsPremiere:        p.IsPremiere,
+		IsRepeat:          p.IsRepeat,
 		PlayAccess:        liveTVPlayAccess,
 		UserData:          &itemUserDataDTO{Key: p.EncodedID, ItemID: p.EncodedID},
 	}

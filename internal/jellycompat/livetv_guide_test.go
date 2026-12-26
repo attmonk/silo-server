@@ -30,8 +30,8 @@ func newLiveGuideTestEnv(t *testing.T) *liveGuideTestEnv {
 	env.now = env.bridge.now().Unix()
 	n := env.now
 	body := fmt.Sprintf(`{"programs":[
-		{"id":"p1","channelId":"m3u:news.hd","title":%q,"summary":"Headlines.","startUnix":%d,"endUnix":%d,"imageUrl":"https://img.example.test/news.jpg","categories":["News"],"isMovie":false,"isSports":false,"isNews":true,"isKids":false,"isSeries":false,"isLive":false},
-		{"id":"p2","channelId":"m3u:news.hd","title":%q,"summary":"","startUnix":%d,"endUnix":%d,"imageUrl":"","categories":["Movie"],"isMovie":true,"isSports":false,"isNews":false,"isKids":false,"isSeries":false,"isLive":false},
+		{"id":"p1","channelId":"m3u:news.hd","title":%q,"subTitle":"Special Report","summary":"Headlines.","startUnix":%d,"endUnix":%d,"imageUrl":"https://img.example.test/news.jpg","categories":["News"],"isMovie":false,"isSports":false,"isNews":true,"isKids":false,"isSeries":false,"isLive":false,"isPremiere":true,"isRepeat":false},
+		{"id":"p2","channelId":"m3u:news.hd","title":%q,"summary":"","startUnix":%d,"endUnix":%d,"imageUrl":"","categories":["Movie"],"isMovie":true,"isSports":false,"isNews":false,"isKids":false,"isSeries":false,"isLive":false,"isRepeat":true},
 		{"id":"p3","channelId":"xtream:42","title":%q,"summary":"","startUnix":%d,"endUnix":%d,"imageUrl":"","categories":[],"isMovie":false,"isSports":false,"isNews":true,"isKids":false,"isSeries":false,"isLive":false},
 		{"id":"p4","channelId":"m3u:sports.one","title":%q,"summary":"","startUnix":%d,"endUnix":%d,"imageUrl":"","categories":["Sports event"],"isMovie":false,"isSports":true,"isNews":false,"isKids":false,"isSeries":false,"isLive":true,"featured":true},
 		{"id":"p5","channelId":"m3u:unknown","title":"Orphan","summary":"","startUnix":%d,"endUnix":%d,"imageUrl":"","categories":[],"isMovie":false,"isSports":false,"isNews":false,"isKids":false,"isSeries":false,"isLive":false}
@@ -79,8 +79,11 @@ func TestLiveTVProgramsGuideGrid(t *testing.T) {
 	if first.Type != "Program" || first.ChannelID != sports || first.ChannelName == "" || !first.IsSports || !first.IsLive || first.StartDate == "" || first.RunTimeTicks != 3*3600*10_000_000 {
 		t.Errorf("game dto = %+v", first)
 	}
-	if res.Items[1].ImageTags[compatImagePrimary] == "" || res.Items[1].Overview != "Headlines." || res.Items[1].Genres[0] != "News" {
+	if res.Items[1].ImageTags[compatImagePrimary] == "" || res.Items[1].Overview != "Headlines." || res.Items[1].Genres[0] != "News" || res.Items[1].EpisodeTitle != "Special Report" || !res.Items[1].IsPremiere || res.Items[1].IsRepeat {
 		t.Errorf("evening dto = %+v", res.Items[1])
+	}
+	if !res.Items[2].IsRepeat || res.Items[2].IsPremiere || res.Items[2].EpisodeTitle != "" {
+		t.Errorf("movie dto = %+v", res.Items[2])
 	}
 
 	calls := env.routes.callsTo(liveTVPathPrograms)

@@ -101,6 +101,7 @@ type liveTVProgram struct {
 	ID         string   `json:"id"`
 	ChannelID  string   `json:"channelId"`
 	Title      string   `json:"title"`
+	SubTitle   string   `json:"subTitle"`
 	Summary    string   `json:"summary"`
 	StartUnix  int64    `json:"startUnix"`
 	EndUnix    int64    `json:"endUnix"`
@@ -112,6 +113,8 @@ type liveTVProgram struct {
 	IsKids     bool     `json:"isKids"`
 	IsSeries   bool     `json:"isSeries"`
 	IsLive     bool     `json:"isLive"`
+	IsPremiere bool     `json:"isPremiere"`
+	IsRepeat   bool     `json:"isRepeat"`
 	// Featured marks a program the provider matched to a real event, such
 	// as a game in its sports guide.
 	Featured bool `json:"featured"`
