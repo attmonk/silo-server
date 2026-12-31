@@ -3125,6 +3125,7 @@ export interface EventsRejectedChannel {
 
 export interface EventsSubscribedMessage {
   type: "subscribed";
+  user_state_marker?: string;
   request_id?: string;
   channels: EventChannel[];
   rejected?: EventsRejectedChannel[];
@@ -3348,7 +3349,7 @@ export interface Library {
   trickplay_generate?: boolean;
   /** The server can generate seek-bar previews (public asset storage is configured). Absent from servers without seek previews. */
   trickplay_supported?: boolean;
-  /** Send the library's subtitle text to the server's AI text provider for Watch Companion recaps. Absent from servers without recaps. */
+  /** Send the library's subtitle text to the server's AI text provider for Understory. Absent from servers without recaps. */
   dialogue_processing_enabled?: boolean;
   /** Gather movies of one TMDB collection into a box set for movie pages and search. Absent from servers without box sets. */
   box_sets_enabled?: boolean;
@@ -3483,6 +3484,19 @@ export interface UpsertLibraryRootOverrideRequest extends LibraryRootOverride {
 export interface DeleteLibraryRootOverrideRequest {
   library_id: number;
   root_path: string;
+}
+
+/** A file that belongs to a series but to no episode. */
+export interface UnlinkedEpisodeFile {
+  file_id: string;
+  library_id: string;
+  /** The series the file belongs to. */
+  content_id: string;
+  title: string;
+  /** 0 when unknown. */
+  year: number;
+  library_name: string;
+  file_path: string;
 }
 
 export interface StaleMediaID {
@@ -3622,11 +3636,20 @@ export type StorageTransitionFailureCategory =
   | "commit_failed"
   | "unknown";
 
+export type StorageTransitionFailureReason =
+  | "not_writable"
+  | "read_only"
+  | "storage_full"
+  | "unreachable"
+  | "access_denied"
+  | "bucket_not_found";
+
 export interface StorageTransitionJobResult {
   manual_restart_required?: boolean;
   phase?: StorageTransitionPhase;
   verified_objects?: number;
   failure_category?: StorageTransitionFailureCategory;
+  failure_reason?: StorageTransitionFailureReason;
 }
 
 export interface LibraryRefreshJobRequest {
@@ -4204,7 +4227,7 @@ export interface NodePathMapping {
 
 /** A node's build identity as reported on its health response. */
 export interface NodeBuildInfo {
-  /** Short revision, `+dirty` when built from a modified tree, or "unavailable". */
+  /** Release version on a release image, otherwise the short revision; `+dirty` when built from a modified tree, or "unavailable". */
   display?: string;
   revision?: string;
   dirty?: boolean;
@@ -4562,6 +4585,8 @@ export interface ResolvedSectionLayout extends SectionTitleKey {
 
 export interface HomeLayoutResponse {
   sections: ResolvedSectionLayout[];
+  /** Opaque response header for the initial user_state subscription. */
+  userStateMarker?: string;
 }
 
 export interface LibraryLayoutResponse {
@@ -4982,6 +5007,8 @@ export interface AdminServerStatus {
 export interface AdminArtworkStorageStatus {
   backend?: string;
   locked: boolean;
+  /** False when the lock state could not be read; then `locked: false` permits nothing. */
+  status_known?: boolean;
   private_locked?: boolean;
 }
 

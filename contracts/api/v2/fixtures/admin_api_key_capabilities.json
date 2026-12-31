@@ -1,5 +1,5 @@
 {
-  "revision": "24785ddeee83339f24bff9b0eb5306f06ec8fbc88f752e1ae8b6f17e68fba98c",
+  "revision": "2d9ffe8bb105459ab093d787f21a7c30d03d7ef9a65a042576505f27b21f53e9",
   "state": "available",
   "allowed": true,
   "available": true,
@@ -57,7 +57,7 @@
     },
     {
       "name": "admin:monitor:read",
-      "description": "Monitor the server read-only: live sessions, playback history, activity stats, accounts, devices, downloads, node and host health, the catalog listing, and media requests. Never exposes filesystem paths, node addresses, storage keys, setting values or credentials.",
+      "description": "Monitor the server read-only: live sessions, live TV viewers, playback history, activity stats, accounts, devices, downloads, node and host health, the catalog listing, and media requests. Never exposes filesystem paths, node addresses, storage keys, setting values or credentials.",
       "audience": "admin"
     },
     {
@@ -67,7 +67,7 @@
     },
     {
       "name": "admin:sessions:control",
-      "description": "Pause, resume, stop, message and terminate live playback sessions.",
+      "description": "Pause, resume, stop, message and terminate live playback sessions, and stop live TV streams for everyone watching.",
       "audience": "admin"
     },
     {
