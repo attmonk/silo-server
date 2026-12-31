@@ -42,13 +42,13 @@ it("keeps keyboard navigation inside the recap and closes it when a different ac
   fireEvent.click(await screen.findByRole("button"));
   await screen.findByRole("button", { name: "Next scene" });
   fireEvent.keyDown(document.activeElement ?? document.body, { key: "ArrowRight" });
-  await screen.findByText("First recorded stream on Silo");
+  await screen.findByText("First recorded stream on ATTMonk Server");
   const previous = screen.getByRole("button", { name: "Previous scene" });
   previous.focus();
   fireEvent.click(previous);
   expect(document.activeElement).not.toBe(previous);
   fireEvent.keyDown(document.activeElement ?? document.body, { key: "ArrowRight" });
-  await screen.findByText("First recorded stream on Silo");
+  await screen.findByText("First recorded stream on ATTMonk Server");
   const picker = screen.getByRole("combobox");
   picker.focus();
   fireEvent.change(picker, { target: { value: String(new Date().getFullYear() - 1) } });

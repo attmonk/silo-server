@@ -315,7 +315,7 @@ describe("StorageSettings", () => {
   });
 
   it.each([
-    ["not_writable", /Silo can’t write to the new folder/],
+    ["not_writable", /ATTMonk Server can’t write to the new folder/],
     ["from_a_newer_server", /Couldn’t verify the destination storage/],
   ])("explains a failed migration with reason %s", (failure_reason, text) => {
     transitionJobs.data = [
